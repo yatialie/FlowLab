@@ -1,0 +1,12 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.9",
+  "Category": "Animation",
+  "Modules": [{"Name":"FlowBridge","Type":"Runtime","LoadingPhase":"Default"}],
+  "Plugins": [
+    {"Name":"PythonScriptPlugin","Enabled":true},
+    {"Name":"EditorScriptingUtilities","Enabled":true},
+    {"Name":"ControlRig","Enabled":true},
+    {"Name":"AndroidFileServer","Enabled":false}
+  ]
+}

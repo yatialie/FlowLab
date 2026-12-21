@@ -1,0 +1,3 @@
+#include "FlowBridge.h"
+#include "Modules/ModuleManager.h"
+IMPLEMENT_PRIMARY_GAME_MODULE(FDefaultGameModuleImpl, FlowBridge, "FlowBridge");

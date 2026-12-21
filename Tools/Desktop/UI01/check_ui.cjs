@@ -1,0 +1,145 @@
+// Regression for the running, local FlowHMR service. No inference, job deletion or UE launch.
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const {chromium} = require(process.env.PLAYWRIGHT_CORE || 'playwright-core');
+const lab = path.resolve(__dirname, '../../..');
+const port = Number(fs.readFileSync(path.join(lab, 'FlowHMR/.cache/desktop-port.txt'), 'utf8').trim());
+const url = 'http://127.0.0.1:' + port;
+const report = path.join(lab,'Project/Next/UI01');
+const clip = path.join(lab,'Hands/AutoHands8/Tests/Outlast-Smoke.mp4');
+fs.mkdirSync(report, {recursive:true});
+
+(async () => {
+  const browser = await chromium.launch({
+    executablePath:process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe',
+    headless:true, args:['--disable-background-networking','--disable-sync','--disable-gpu','--enable-unsafe-swiftshader']
+  });
+  try {
+    const context=await browser.newContext({viewport:{width:1600,height:940}});
+    const p=await context.newPage();
+    const status={checks:[],errors:[]};
+    p.on('pageerror',e=>{console.error(e.message);status.errors.push(e.message);});
+    p.setDefaultTimeout(15000);
+    const click=sel=>p.locator(sel).click();
+    const wait=fn=>p.waitForFunction(fn);
+    const check=msg=>{status.checks.push(msg);console.log('OK',msg);};
+    const val=sel=>p.locator(sel).inputValue();
+    const shot=name=>p.screenshot({path:path.join(report,name+'.png')});
+    const movieReady=()=>wait(()=>hMovie.readyState>=2&&!hMovie.seeking&&hMovie.videoWidth>0);
+    const fit=async ()=>{
+      const result=await p.evaluate(()=>{
+        const items=['.topbar','#hHistory','#hProps','#hView','#hSource','#hTimeline','#hFooter'];
+        const overflow=items.filter(id=>{const b=document.querySelector(id);return b.scrollWidth>b.clientWidth+2});
+        const bounds=items.filter(id=>{const b=document.querySelector(id).getBoundingClientRect();return b.left<0||b.bottom>innerHeight+1||b.right>innerWidth+1||b.width<1});
+        return {overflow,bounds};
+      });
+      assert.deepEqual(result,{overflow:[],bounds:[]});
+    };
+    await p.goto(url+'/',{waitUntil:'domcontentloaded'});
+    await wait(()=>!btnPlay.disabled && previewVideo.readyState>=2 && !previewVideo.seeking);
+    const prev=await p.locator('#frameLabel').innerText();
+    await shot('FullHD-Body');
+    await click('#flHands');
+    await wait(()=>hRuns.querySelector('.run-state.done'));
+    await p.locator('#hRuns button.run').filter({hasText:'Outlast-Smoke.mp4'}).filter({hasText:'已完成'}).first().click();
+    await wait(()=>document.querySelector('#hCanvas canvas')&&hOverlay.hidden&&hSourceVideo.readyState>=2&&!hSourceVideo.seeking);
+    assert.equal(await p.locator('#resultCard').isVisible(),false);
+    assert.equal(await p.locator('#hSeek').getAttribute('max'),'149');
+    assert.equal(await p.locator('#hError').isVisible(),false);
+    await fit();
+    await click('#hBones');
+    await wait(()=>hBones.getAttribute('aria-pressed')==='true');
+    await wait(()=>!hPointsLabel.hidden&&hSourceOverlay.width>1);
+    const drawn=()=>p.evaluate(()=>{const c=hSourceOverlay;return c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(v=>v);});
+    assert.equal(await drawn(),true);
+    await click('#hPoints');
+    assert.equal(await drawn(),false);
+    await click('#hPoints');
+    await shot('FullHD-Hands');
+    check('Existing 150 frame job / AHP viewer / skeleton / original landmarks');
+    await click('[data-screen=source]');await movieReady();
+    await click('#hMax');
+    await wait(()=>hMainOverlay.width>=innerWidth-14);
+    await p.keyboard.press('Escape');
+    await click('[data-screen=mesh]');
+    await click('#hFollow');await click('#hFollow');
+    await click('#hRepeat');await click('[data-jump=last]');await click('[data-jump=previous]');
+    await click('#h_btnPlay');
+    await wait(()=>Number(hSeek.value)<60);
+    await click('#h_btnPlay');await click('#hRepeat');
+    check('Maximized source preview and looping over last frame');
+    const first=await val('#hSeek');
+    await click('#flBody');
+    assert.equal(await p.locator('#frameLabel').innerText(),prev);
+    assert.equal(await p.locator('#hView').isVisible(),false);
+    await click('#flHands');
+    assert.equal(await val('#hSeek'),first);
+    await p.keyboard.press('ArrowRight');
+    assert.equal(Number(await val('#hSeek')),Number(first)+1);
+    assert.equal(await p.locator('#frameLabel').textContent(),prev);
+    check('Mode switch preserves both timelines, routing of arrow keys');
+    await click('#hInferred');
+    assert.ok(await p.locator('#hHands').innerText().then(s=>s.includes('跨帧推算')));
+    await click('[data-screen=compare]');await movieReady();
+    const sync=await p.evaluate(()=>[hMovie.currentTime,hSourceVideo.currentTime,Number(hSeek.value)/30]);
+    assert.ok(Math.abs(sync[0]-sync[2])<1/30&&Math.abs(sync[1]-sync[2])<1/30,JSON.stringify(sync));
+    await shot('FullHD-Compare');
+    await click('[data-screen=ue]');await movieReady();
+    const initial=Number(await val('#hSeek'));
+    await click('#h_btnPlay');
+    await p.waitForFunction(f=>Number(hSeek.value)>f+2,initial);
+    await click('#h_btnPlay');
+    await wait(()=>hMovie.paused&&hSourceVideo.paused);
+    await click('[data-screen=mesh]');
+    await click('[data-jump=first]');assert.equal(await val('#hSeek'),'0');
+    await click('[data-jump=last]');assert.equal(await val('#hSeek'),'149');
+    await click('[data-side=L]');
+    await wait(()=>!hOverlay.hidden && hOverlay.innerText.includes('没有输出'));
+    await click('[data-jump=first]');await wait(()=>hOverlay.hidden);
+    await click('[data-side=R]');await wait(()=>!hOverlay.hidden && hOverlay.innerText.includes('没有输出'));
+    await click('[data-side=both]');
+    check('Measured/inferred/absent timeline, left & right isolation, UE playback and synchronized seek');
+    await click('#hExport');
+    assert.ok(await p.locator('#hLinks a').count()>=7);
+    const href=await p.locator('#hLinks a').filter({hasText:'FBX'}).getAttribute('href');
+    const file=await context.request.get(url+href,{headers:{Range:'bytes=0-31'}});
+    assert.equal(file.status(),206);
+    assert.match(file.headers()['content-disposition'],/^attachment/);
+    assert.equal((await file.body()).length,32);
+    await p.keyboard.press('Escape');
+    check('Export dialog and ranged FBX file');
+    await click('#hClear');
+    await p.locator('#fileInput').setInputFiles(clip);
+    await wait(()=>hSourceVideo.videoWidth===1920&&!hStart.disabled&&hMovie.readyState>=2);
+    assert.ok((await p.locator('#hName').innerText()).endsWith('Smoke.mp4'));
+    await p.selectOption('#hPreset','real');
+    await p.selectOption('#hQuality','fast');
+    assert.equal(await p.locator('#hBlend').isDisabled(),false);
+    await p.fill('#hFov','160');
+    assert.equal(await p.locator('#hForm').evaluate(x=>x.checkValidity()),false);
+    await p.fill('#hFov','110');
+    assert.equal(await p.locator('#hForm').evaluate(x=>x.checkValidity()),true);
+    await click('#flBody');
+    assert.equal(await p.locator('#frameLabel').innerText(),prev);
+    await click('#flHands');
+    assert.equal(await val('#hFov'),'110');
+    await click('#hDefaults');assert.equal(await val('#hPreset'),'near');
+    assert.equal(await p.locator('#hBlend').isDisabled(),true);
+    check('File input, real/game presets, FOV limits, defaults and cross-mode draft');
+    await p.locator('#hRuns button.run').filter({hasText:'8.1'}).first().click();
+    await wait(()=>hSeek.max==='383'&&hOverlay.hidden);
+    await click('[data-theme-choice=light]');
+    for(const [width,height] of [[960,640],[1280,720],[1920,1080]]) {
+      await p.setViewportSize({width,height});
+      await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+      await fit();
+    }
+    await click('[data-theme-choice=dark]');
+    check('8.1 history and resized light/dark editor, 960x640 to 1920x1080');
+    assert.deepEqual(status.errors,[]);
+    fs.writeFileSync(path.join(report,'ui-check.json'),JSON.stringify(status,null,2));
+  } finally {
+    await browser.close();
+  }
+})().catch(e=>{console.error(e);process.exitCode=1});

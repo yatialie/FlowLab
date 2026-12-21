@@ -1,0 +1,200 @@
+{
+  "before": {
+    "atLeast": 23,
+    "matched": 22,
+    "visible": 39,
+    "both": 4,
+    "correctBoth": 3,
+    "moreVisible": 0,
+    "lessVisible": 17,
+    "empty": 135,
+    "falseOnEmpty": 6,
+    "excluded": 36,
+    "detectedHandFrames": 26,
+    "estimatedHandFrames": 0,
+    "validFrames": 1025,
+    "n": 6300,
+    "bothFrames": 72,
+    "obs": [
+      552,
+      464
+    ],
+    "estimated": [
+      38,
+      43
+    ]
+  },
+  "current": {
+    "atLeast": 29,
+    "matched": 28,
+    "visible": 39,
+    "both": 4,
+    "correctBoth": 3,
+    "moreVisible": 0,
+    "lessVisible": 11,
+    "empty": 135,
+    "falseOnEmpty": 1,
+    "excluded": 36,
+    "detectedHandFrames": 29,
+    "estimatedHandFrames": 3,
+    "validFrames": 1139,
+    "n": 6300,
+    "bothFrames": 48,
+    "obs": [
+      601,
+      429
+    ],
+    "estimated": [
+      70,
+      87
+    ]
+  },
+  "screen": {
+    "0.05": {
+      "hits": 24,
+      "points": 43,
+      "inferred": 2,
+      "framesBothCriteria": 20,
+      "sourcePositives": 39,
+      "noneMatched": 17
+    },
+    "0.08": {
+      "hits": 31,
+      "points": 43,
+      "inferred": 3,
+      "framesBothCriteria": 27,
+      "sourcePositives": 39,
+      "noneMatched": 10
+    },
+    "0.12": {
+      "hits": 32,
+      "points": 43,
+      "inferred": 3,
+      "framesBothCriteria": 28,
+      "sourcePositives": 39,
+      "noneMatched": 10
+    }
+  },
+  "beforeScreenImage": {
+    "0.05": {
+      "hits": 20,
+      "points": 43,
+      "inferred": 0,
+      "framesBothCriteria": 16,
+      "sourcePositives": 39,
+      "noneMatched": 21
+    },
+    "0.08": {
+      "hits": 25,
+      "points": 43,
+      "inferred": 0,
+      "framesBothCriteria": 21,
+      "sourcePositives": 39,
+      "noneMatched": 16
+    },
+    "0.12": {
+      "hits": 26,
+      "points": 43,
+      "inferred": 0,
+      "framesBothCriteria": 22,
+      "sourcePositives": 39,
+      "noneMatched": 16
+    }
+  },
+  "screenImage": {
+    "0.05": {
+      "hits": 23,
+      "points": 43,
+      "inferred": 1,
+      "framesBothCriteria": 19,
+      "sourcePositives": 39,
+      "noneMatched": 18
+    },
+    "0.08": {
+      "hits": 31,
+      "points": 43,
+      "inferred": 3,
+      "framesBothCriteria": 27,
+      "sourcePositives": 39,
+      "noneMatched": 10
+    },
+    "0.12": {
+      "hits": 32,
+      "points": 43,
+      "inferred": 3,
+      "framesBothCriteria": 28,
+      "sourcePositives": 39,
+      "noneMatched": 10
+    }
+  },
+  "checks": {
+    "visible": [
+      671,
+      516
+    ],
+    "measured": [
+      601,
+      429
+    ],
+    "inferred": [
+      70,
+      87
+    ],
+    "handFrameRows": 12600,
+    "visibleEither": 1139,
+    "trackedBoth": 48,
+    "withoutOutput": 5161
+  },
+  "kinematic": {
+    "flagged": 0,
+    "eligible": 998,
+    "degrees": {
+      "count": 15585,
+      "median": 1.679189175269128,
+      "p95": 9.386845189993236,
+      "p99": 16.95958646397281,
+      "peak": 31.193810965825886
+    },
+    "tipMm": {
+      "count": 5195,
+      "median": 6.406716346740723,
+      "p95": 27.02137794494629,
+      "p99": 37.99976242065433,
+      "peak": 61.673545837402344
+    }
+  },
+  "peakPhalanxSpanMm": 0.0001239776611328125,
+  "jointOverlap": [
+    {
+      "offset": 0.0,
+      "tested": 6300,
+      "hitFrames": 0,
+      "peakPairs": 0
+    },
+    {
+      "offset": 0.25,
+      "tested": 6281,
+      "hitFrames": 0,
+      "peakPairs": 0
+    },
+    {
+      "offset": 0.5,
+      "tested": 6281,
+      "hitFrames": 0,
+      "peakPairs": 0
+    },
+    {
+      "offset": 0.75,
+      "tested": 6281,
+      "hitFrames": 0,
+      "peakPairs": 0
+    }
+  ],
+  "locations": {
+    "pointsSha": "d793a594804c7011ab3769aa240c5ce954e8a57aa4b0a5ba99fad41fda171ede",
+    "when": "2026-12-21T01:28:39.664131+00:00"
+  },
+  "observationsSha": "eafc8176dfd9dd6663807062d2954fa86018228d560134801e4d2cd2edb6d83b",
+  "motionSha": "d479e4954a8aca1f0c47f7a79fdffde26e8ef37fe3d2e46000180fd6d3f5da2e",
+  "gradeTime": "2026-12-21T01:42:19.486021+00:00"
+}

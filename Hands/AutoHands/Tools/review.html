@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoHands · 第一人称同步审片</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1116;--panel:#151e26;--box:#10171e;--line:#2b3844;--main:#edf2f4;--dim:#a4b4bf;--focus:#73e1c4;--hint:#ffc07c;--rose:#fa8d77;--mono:'Cascadia Mono',Consolas,monospace}
+*{box-sizing:border-box}
+body{background:var(--bg);margin:0;font:15px/1.55 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;color:var(--main)}
+button,select,a{color:inherit;font:inherit;cursor:pointer}
+a{color:var(--focus);text-decoration:none}a:hover{text-decoration:underline}
+button,select{border:1px solid transparent;background:transparent;border-radius:6px;padding:7px 10px;line-height:1.3;min-height:36px}
+button:hover,select:hover,button:focus-visible,select:focus-visible{background:#23323c}
+button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--hint);outline-offset:2px}
+button[aria-pressed=true]{background:#193b36;color:var(--focus)}
+button:disabled{opacity:.5;cursor:default}
+select{background:var(--box);border-color:var(--line);font-size:14px}option{background:var(--box)}
+#shell{max-width:1900px;margin:auto;padding:0 clamp(12px,2.25vw,46px) 28px}
+header,.row,.foot,.nav,.mode,.controls,.live{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header{justify-content:space-between;padding:19px 0 14px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{color:var(--focus)}
+strong{font-size:21px;letter-spacing:-.6px}h1{font-size:16px;font-weight:500;margin:0;color:var(--dim);border-left:1px solid var(--line);padding-left:14px}
+.muted,.foot,small{color:var(--dim);font-size:13px}
+.num{font:14px var(--mono);font-variant-numeric:tabular-nums}
+.nav{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-block:1px solid var(--line);gap:0;overflow-x:auto;scrollbar-width:thin}
+.nav button{border-radius:0;display:flex;align-items:baseline;gap:8px;padding:14px 12px;white-space:nowrap;justify-content:space-between;font-weight:500;border-bottom:2px solid transparent}
+.nav button[aria-pressed=true]{background:#112a29;border-bottom-color:var(--focus);color:var(--main)}
+.nav .num{font-size:12px;color:var(--dim)}
+.section{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:13px 0;flex-wrap:wrap}
+h2{margin:0;font-size:18px;font-weight:550}
+.smallcap{font-size:12px;color:var(--focus);background:#132e2b;padding:3px 8px;border-radius:4px}
+.mode{gap:2px;background:#111920;padding:3px;border-radius:7px}
+.mode button{min-height:31px;font-size:13px;padding:5px 14px}
+#deck{background:var(--box);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+#deck:fullscreen{display:flex;flex-direction:column;justify-content:center;border:0;border-radius:0}
+#deck:fullscreen #screen{max-height:calc(100vh - 145px)}
+#screen{position:relative;display:flex;background:#040609;align-items:center;justify-content:center;line-height:0;cursor:pointer;overflow:hidden}
+#screen video,#screen canvas{width:100%;height:auto;max-height:65vh;object-fit:contain}
+#deck:fullscreen #screen video,#deck:fullscreen #screen canvas{max-height:calc(100vh - 145px)}
+#screen video.proxy{position:absolute;inset:0;opacity:0;pointer-events:none}
+#fail{position:absolute;inset:auto 0 0;background:var(--bg);line-height:1.6;padding:15px;color:var(--hint)}
+#transport{padding:4px 16px 12px;background:var(--panel)}
+#rail{height:32px;position:relative;display:flex;align-items:center;margin:0 6px}
+#base,#progress,#ticks{height:5px;border-radius:2px;position:absolute;left:0;width:100%;background:#354551}
+#progress{background:var(--focus);width:0}
+#ticks{background:none}
+#ticks i{position:absolute;background:var(--hint);width:2px;height:12px;top:-3px}
+#thumb{width:12px;height:12px;border-radius:50%;position:absolute;background:var(--main);transform:translateX(-50%)}
+#scrub{position:absolute;top:0;bottom:0;left:-6px;right:-6px;width:calc(100% + 12px);margin:0;opacity:0;cursor:pointer}
+#rail:focus-within{outline:1px dashed var(--dim)}
+.controls{justify-content:space-between;gap:6px 14px}
+.controls>div{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.controls button svg{width:18px;height:18px;vertical-align:middle}
+#play{background:var(--focus);color:#0d2925;min-width:45px;border:0}
+#clock{color:var(--main);margin:0 6px;white-space:nowrap}#frame{font:13px var(--mono);color:var(--dim);margin-right:6px}
+#mark{border:1px solid #675340;color:var(--hint);font-size:14px;white-space:nowrap}
+#cue{max-width:min(300px,38vw);overflow:hidden;text-overflow:ellipsis}
+#current{padding:12px 0;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.hand{display:grid;grid-template-columns:46px 1fr auto;align-items:center;border-bottom:1px solid var(--line);padding:3px 4px 12px;gap:10px}
+.hand>span:first-child{font-weight:600}
+.hand .status{color:var(--focus);font-size:14px}
+.hand .status[data-weak="1"]{color:var(--hint)}
+.hand .num{font-size:15px;margin-left:7px}
+details{color:var(--dim);font-size:14px;border-bottom:1px solid var(--line);padding-block:4px 12px}
+summary{cursor:pointer;color:var(--main);width:fit-content}
+details p{max-width:80em;margin:8px 0}
+.foot{justify-content:space-between;padding-top:14px}
+.foot .row{gap:18px}
+kbd{font:12px var(--mono);background:var(--panel);color:var(--main);padding:3px 6px;border-radius:4px}
+@media(max-width:1100px){.nav button{padding:12px 10px}.nav .num{display:none}.controls{font-size:14px}#cue{max-width:210px}.foot .row{gap:10px}#frame{display:none}}
+@media(max-width:760px){header{padding-block:12px}.brand{gap:8px}.brand strong{font-size:18px}h1{font-size:14px;padding-left:8px}.nav{display:flex;overflow:auto;flex-wrap:nowrap}.nav button{flex:1}.section{padding-block:10px}#current{grid-template-columns:1fr;gap:8px}#transport{padding:3px 8px 10px}#cue{max-width:200px}#screen video,#screen canvas{min-height:30vw}#mark{font-size:13px}.hand{gap:6px;padding:5px 0}.controls>div{gap:3px}#clock{font-size:12px}.controls button{padding:8px}}
+@media(max-width:480px){.mode{width:100%}.mode button{flex:1;padding-inline:6px}#current .num{font-size:12px}#statusName{font-size:11px}.hand{grid-template-columns:34px 1fr auto}.hand .status{font-size:12px}#clock{font-size:11px;margin:0}#cue{max-width:150px}.foot .shortcuts{display:none}}
+#notice:not([hidden]){background:#30251e;color:#ffd7aa;border-radius:6px;text-align:left;font-size:14px;padding:8px 13px;margin-bottom:10px}
+#refbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:8px 0 13px;margin-bottom:8px}
+#refbar[hidden]{display:none}
+#refbar label{color:var(--dim);font-size:13px}
+#refbar select{margin-left:auto;max-width:100%}
+#refvalue{font:14px var(--mono);color:var(--main)}
+@media(max-width:810px){#refbar select{margin-left:0;max-width:100%;width:100%}}
+@media(min-width:1101px) and (max-width:1320px){.nav .num{display:none}}
+#switcher{display:none;width:100%}
+@media(max-width:880px){#tabs{display:none}#switcher:not([hidden]){display:block;margin-top:3px}}
+@media(min-width:1321px) and (max-width:1519px){.nav button{padding:12px 9px;font-size:14px}}
+@media(max-width:480px){.hand .status{font-size:12px;line-height:1.5;max-width:150px}#refbar{gap:5px}}
+</style></head>
+<body><div id="shell">
+<header><div class="brand"><svg width="32" height="32" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 13V5h8m12 0h8v8M4 23v8h8m12 0h8v-8M9 21l6-9 6 11 6-9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="12" r="2"/><circle cx="21" cy="23" r="2"/></svg><strong>AutoHands</strong><h1>第一人称同步审片</h1></div><span id="count" class="muted"></span></header>
+<nav class="nav" id="tabs" aria-label="选择实录"></nav><select id="switcher" aria-label="选择实录"></select>
+<div class="section"><div class="row"><h2 id="title"></h2><span id="phase" class="smallcap"></span><span class="muted" id="statusName"></span></div>
+<div class="mode" role="group" aria-label="画面范围"><button data-v="all" aria-pressed="true">全景对照</button><button data-v="left">左手放大</button><button data-v="right">右手放大</button><button data-v="ue">UE 单画面</button></div></div>
+<div id="notice" hidden role="status"></div>
+<section id="deck" aria-label="播放和帧检查">
+<div id="screen"><video id="movie" muted preload="auto" playsinline aria-label="左侧为输入视频，右侧为 UE 视口录制"></video><canvas hidden id="zoom"></canvas><div id="fail" role="alert" hidden>无法播放，请下载完整目录后用本机 Edge 或 Chrome 打开。</div></div>
+<div id="transport">
+<div id="rail"><div id="base"></div><div id="progress"></div><div id="ticks"></div><div id="thumb"></div><input type="range" min="0" max="100" value="0" step="1" id="scrub" aria-label="当前帧"></div>
+<div class="controls">
+<div><button id="play" aria-label="播放"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3l15 9-15 9z"/></svg></button>
+<button id="prev" aria-label="上一帧"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h2v16H4zM20 4L8 12l12 8z"/></svg></button>
+<button id="next" aria-label="下一帧"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 4h2v16h-2zM4 4l12 8-12 8z"/></svg></button>
+<span id="clock" class="num"></span><span id="frame"></span>
+<select id="speed" aria-label="播放速度"><option value="1">1×</option><option value=".5">0.5×</option><option value=".25">0.25×</option></select></div>
+<div><select id="cue" aria-label="复查时间点"></select><button id="mark">下一处复查</button>
+<button id="full" aria-label="全屏"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button></div>
+</div></div></section>
+<div id="current">
+<div class="hand"><span>左手</span><span id="ls" class="status"></span><span class="muted">拇指与食指 <span class="num" id="lg"></span></span></div>
+<div class="hand"><span>右手</span><span id="rs" class="status"></span><span class="muted">拇指与食指 <span class="num" id="rg"></span></span></div>
+</div>
+<div id="refbar" hidden><label for="refcue">设备事后核对 · 本帧指尖误差中位数</label><span id="refvalue">—</span><span id="refn" class="muted"></span><select id="refcue" aria-label="参考偏差较大的时刻"></select></div>
+<details><summary>怎么看检测结果</summary>
+<p id="summary"></p>
+<p>橙色竖线表示建议复查的时间点。两侧画面来自同一条合成视频，左侧为输入，右侧为 UE 5.9 独立程序逐帧录制。手指间距是单目估计值。双向检出表示正向和反向都给出了候选。黄字提示短时插值、腕部画外、缺失或内部跟踪分低于 0.50。跟踪分不是关节正确率。</p>
+<p>右侧只显示双手和前臂，道具和接触力未重建。放大取景随识别位置移动，左右画面使用相同裁切，方便比较轮廓。离开画面与被遮挡都可能导致跟踪缺失。</p>
+<p id="bench"></p><p id="whyref">设备核对仅用于事后评估，不是软件预测的准确度。按同侧手腕对齐后，计算本帧有参考的指尖位置差。没有可靠参考时留空。右侧菜单每段至多列出六处较大的局部偏差，要求至少三个可对照的指尖。它与橙色自动复查点分开记录。</p></details>
+<footer class="foot"><span class="shortcuts"><kbd>空格</kbd> 播放　<kbd>←</kbd> <kbd>→</kbd> 逐帧　<kbd>E</kbd> 复查　<kbd>F</kbd> 慢放</span>
+<div class="row"><a id="pair" target="_blank">打开对比视频</a><a id="raw" target="_blank">UE 原片</a><a id="csv">复查清单</a></div></footer>
+</div>
+<script type="application/json" id="dataset">__CASES__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),cases=JSON.parse($('dataset').textContent);
+const v=$('movie'),z=$('zoom'),g=z.getContext('2d'),tabs=$('tabs'),cue=$('cue'),scrub=$('scrub');
+let c,frame=0,mode='all',serial=0,queued=-1;
+const pad=(n,l=2)=>String(n).padStart(l,'0'),time=t=>pad(Math.floor(t/60))+':'+pad(Math.floor(t%60));
+const srcLabels=['未跟踪或画外','正向检出','反向恢复','双向检出','短时插值'];
+function statusText(n){
+ const core=srcLabels[n%5];
+ return (n>=10?'低置信度 · '+core:core)+(n%10>=5?' · 腕部画外':'');
+}
+function setHand(h,letter){
+ const k=c.trace[frame*2+h],state=k[0];
+ $(letter+'s').textContent=statusText(state);
+ $(letter+'s').dataset.weak=state===0||state>=4?'1':'0';
+ $(letter+'g').textContent=k[1]<0?'—':k[1]+' mm';
+}
+function draw(){
+ if(mode==='all'||v.readyState<2||v.seeking||!v.videoWidth)return;
+ const W=v.videoWidth/2,H=v.videoHeight-c.band;
+ if(mode==='ue'){
+  if(z.width!==W||z.height!==H){z.width=W;z.height=H}
+  g.drawImage(v,W,c.band,W,H,0,0,W,H);
+  return;
+ }
+ const side=(mode==='left'?0:1),target=c.trace[frame*2+side],aspect=W/H;
+ const portrait=innerWidth<780;
+ const panelW=portrait?980:1280,panelH=portrait?580:760;
+ const top=62,w2=panelW*(portrait?1:2),h2=(panelH+top)*(portrait?2:1);
+ if(z.width!==w2||z.height!==h2){z.width=w2;z.height=h2}
+ const X=target[2]<0?.5:target[2]/1000,Y=target[3]<0?.56:target[3]/1000;
+ let cropW=Math.min(W,W*Math.max(.35,target[4]/1000)),cropH=cropW*panelH/panelW;
+ if(cropH>H){cropH=H;cropW=cropH*panelW/panelH}
+ const x=Math.max(0,Math.min(W-cropW,W*X-cropW*.5)),y=Math.max(0,Math.min(H-cropH,H*Y-cropH*.5));
+ g.fillStyle='#141e27';g.fillRect(0,0,w2,h2);
+ for(let j=0;j<2;j++){
+  const ox=portrait?0:j*panelW,oy=portrait?j*(panelH+top):0;
+  g.drawImage(v,j*W+x,c.band+y,cropW,cropH,ox,oy+top,panelW,panelH);
+  g.font='500 27px "Microsoft YaHei UI",sans-serif';g.fillStyle=j?'#78dfc6':'#ebba87';
+  g.fillText((j?'UE 5.9':'原始视频')+'    /    '+(side?'右手':'左手')+'    ·    '+statusText(target[0]),ox+24,oy+42);
+  g.font='25px Consolas,monospace';g.fillStyle='#c9d6df';g.fillText('F '+pad(frame,5),ox+panelW-146,oy+41);
+ }
+}
+function show(i){
+ if(!c)return;
+ frame=Math.min(c.n-1,Math.max(0,Math.floor(i)));
+ scrub.value=frame;const percent=(frame/Math.max(1,c.n-1)*100)+'%';
+ $('progress').style.width=percent;$('thumb').style.left=percent;
+ $('clock').textContent=time(frame/c.fps)+' / '+time(c.n/c.fps);
+ $('frame').textContent='F '+pad(frame,5);setHand(0,'l');setHand(1,'r');
+ if(c.ref){
+  const measurement=c.ref.frameStats[frame];
+  $('refvalue').textContent=measurement[1]<0?'—':measurement[1]+' mm';
+  $('refn').textContent=measurement[0]?measurement[0]+' 个指尖':'本帧缺少参考';
+  $('refcue').value=String(c.ref.checks.findIndex(m=>m[0]===frame));
+ }
+ const a=c.marks.findIndex(m=>m[0]===frame);cue.value=a<0?'-1':String(a);
+ draw();
+}
+function seek(i,stop=true){
+ if(!c)return;
+ if(stop)v.pause();
+ const f=Math.max(0,Math.min(c.n-1,Math.round(i)));
+ queued=f;show(f);
+ if(v.readyState>=1)v.currentTime=(f+.16)/c.fps;
+}
+function nextMark(){
+ if(!c.marks.length)return;
+ const target=c.marks.find(a=>a[0]>frame+1)||c.marks[0];seek(target[0]);
+}
+function setMode(next){
+ mode=next;document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===mode));
+ v.classList.toggle('proxy',mode!=='all');z.hidden=mode==='all';draw();
+}
+function load(idx){
+ v.pause();serial++;c=cases[idx];queued=-1;$('fail').hidden=true;
+ $('switcher').value=String(idx);tabs.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',idx===i));
+ $('notice').hidden=!c.notice;$('notice').textContent=c.notice||'';
+ $('title').textContent=c.title;$('phase').textContent=c.phase;
+ $('statusName').textContent=c.n.toLocaleString('zh-CN')+' 帧  ·  '+Number(c.fps.toFixed(2))+' fps  ·  '+c.marks.length+' 处复查';
+ $('summary').textContent=c.text;$('bench').textContent=c.bench;
+ $('pair').href=c.file;$('raw').href=c.clean;$('csv').href=c.csv;
+ $('ticks').replaceChildren();cue.replaceChildren(new Option('复查时间点 ('+c.marks.length+')','-1'));
+ c.marks.forEach(([i,label],k)=>{
+  const tick=document.createElement('i');tick.style.left=(i/Math.max(1,c.n-1)*100)+'%';$('ticks').appendChild(tick);
+  cue.add(new Option(time(i/c.fps)+' · '+label+'  F'+i,String(k)));
+ });
+ cue.disabled=$('mark').disabled=!c.marks.length;
+ $('refbar').hidden=$('whyref').hidden=!c.ref;
+ $('refcue').replaceChildren(new Option('跳到参考偏差较大的时刻','-1'));
+ if(c.ref)c.ref.checks.forEach(([i,mm,num],idx)=>$('refcue').add(new Option(time(i/c.fps)+' · '+mm+' mm   F'+i,String(idx))));
+ scrub.max=c.n-1;v.src=c.file;v.load();show(0);
+}
+function toggle(){
+ if(v.paused){if(v.ended||frame>=c.n-1)seek(0);v.play().catch(e=>{if(e.name!=='AbortError')$('fail').hidden=false});}else v.pause();
+}
+function state(){
+ const active=!v.paused;$('play').setAttribute('aria-label',active?'暂停':'播放');
+ $('play').querySelector('path').setAttribute('d',active?'M5 4h5v16H5zM14 4h5v16h-5z':'M6 3l15 9-15 9z');
+}
+if(cases.length===1){tabs.style.display='none';$('switcher').hidden=true}
+$('switcher').onchange=()=>{load(Number($('switcher').value));$('switcher').blur()};
+cases.forEach((m,i)=>{
+ $('switcher').add(new Option((i+1)+'　'+m.title+'　/　'+time(m.n/m.fps)+'　/　'+m.phase,String(i)));
+ const b=document.createElement('button');b.textContent=m.title;
+ const s=document.createElement('span');s.className='num';s.textContent=time(m.n/m.fps);b.append(s);b.onclick=()=>load(i);tabs.append(b);
+});
+$('count').textContent=cases.length+' 段视频　/　'+time(cases.reduce((v,k)=>v+k.n/k.fps,0))+'　/　离线回放';
+$('play').onclick=$('screen').onclick=toggle;
+$('next').onclick=()=>seek(frame+1);$('prev').onclick=()=>seek(frame-1);$('mark').onclick=nextMark;
+$('speed').onchange=()=>v.playbackRate=Number($('speed').value);
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('deck').requestFullscreen();
+$('refcue').onchange=()=>{if(c.ref&&Number($('refcue').value)>=0)seek(c.ref.checks[Number($('refcue').value)][0])};
+scrub.oninput=()=>seek(Number(scrub.value));cue.onchange=()=>{if(Number(cue.value)>=0)seek(c.marks[Number(cue.value)][0])};
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>setMode(b.dataset.v));
+v.onloadedmetadata=()=>{v.playbackRate=Number($('speed').value);if(queued>=0)v.currentTime=(queued+.16)/c.fps};
+v.onloadeddata=()=>show(queued>=0?queued:Math.floor(v.currentTime*c.fps+.001));
+v.onseeked=()=>{const i=queued;queued=-1;show(i>=0?i:Math.floor(v.currentTime*c.fps+.001))};
+v.onpause=state;v.onplay=state;v.onended=()=>show(c.n-1);
+v.onerror=()=>{$('fail').hidden=false};
+function present(t,m){
+ if(!v.paused&&!v.seeking)show(Math.floor(m.mediaTime*c.fps+.002));
+ v.requestVideoFrameCallback(present);
+}
+if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(present);else v.ontimeupdate=()=>{if(!v.seeking&&!v.paused)show(Math.floor(v.currentTime*c.fps+.003))};
+window.addEventListener('resize',draw);
+window.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==='SELECT')return;
+ if(e.code==='Space'){e.preventDefault();toggle()}
+ if(['ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();seek(frame+(e.code==='ArrowLeft'?-1:1)*(e.shiftKey?Math.round(c.fps*5):1))}
+ if(e.code==='KeyE')nextMark();
+ if(e.code==='KeyF'){$('speed').value=v.playbackRate===1?'.25':'1';$('speed').onchange()}
+});
+load(0);
+</script></body></html>

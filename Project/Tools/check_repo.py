@@ -1,0 +1,128 @@
+"""Read-only review of the Git index. Requires only Git and Python 3.10+."""
+import csv
+import hashlib
+import io
+import json
+from pathlib import Path
+import re
+import subprocess
+from urllib.parse import unquote
+
+ROOT = Path(__file__).resolve().parents[2]
+PLAN = "项目开发总计划书.md"
+GAME = "Project/Next/D-Evaluation/Game01/"
+SOURCE = {".py", ".pyw", ".cs", ".h", ".cpp", ".cjs", ".cmd", ".ps1",
+          ".html", ".js", ".css", ".uproject"}
+TEXT = SOURCE | {".md", ".txt", ".csv", ".json", ".ini", ".example", ".patch"}
+SPECIAL = {".gitignore", ".gitattributes", ".ignore", "FlowHMR/LICENSE"}
+EXCLUDED = re.compile(
+    r"(?i)(?:^|/)(?:models?|weights?|mano|runtime|deps|FAH-main|assets|content|"
+    r"binaries|intermediate|saved|blenderuser|archive|logs?|results|runs?|userruns|"
+    r"jobs|inputs?|render|captures?|node_modules|__pycache__|dev_[^/]+|\.env[^/]*)/"
+)
+SECRET = re.compile(
+    r"(?im)^\s*(?:SecurityToken|Password|PrivateKey|ClientSecret|AccessToken|API_KEY)\s*=\s*\S"
+    r"|-----BEGIN (?:\w+ )*PRIVATE KEY-----|(?:gh[pousr]_|github_pat_|hf_|sk-proj-)[\w-]{22,}"
+    r"|https?://[^/\s:@]+:[^/\s@]+@|(?:Bearer |[?&](?:access_token|signature|token)=)[\w.+/=-]{18,}"
+    r"|[a-z]:[/\\]+users[/\\]+(?!public[/\\])[^/\\\s]+[/\\]"
+)
+
+
+def require(ok, reason):
+    if not ok:
+        raise ValueError(reason)
+
+
+def git(*args, data=None):
+    return subprocess.run(["git", *args], input=data, cwd=ROOT, check=True,
+                          stdout=subprocess.PIPE).stdout
+
+
+def read_index():
+    entries = []
+    for entry in git("ls-files", "--stage", "-z").split(b"\0"):
+        if not entry:
+            continue
+        head, name = entry.split(b"\t", 1)
+        mode, oid, stage = head.split()
+        path = name.decode("utf-8")
+        require(stage == b"0" and mode in (b"100644", b"100755"), f"Review mode: {path}")
+        require(not EXCLUDED.search(path), f"Local path: {path}")
+        require(path in SPECIAL or Path(path).suffix.lower() in TEXT, f"Review type: {path}")
+        entries.append((path, oid))
+    # Report only names, never file contents or matching credential values.
+    request = b"".join(oid + b"\n" for _, oid in entries)
+    sizes = git("cat-file", "--batch-check=%(objectsize)", data=request).splitlines()
+    require(len(sizes) == len(entries), "Index size mismatch")
+    for (name, _), size in zip(entries, sizes):
+        require(int(size) < 2 * 1024 * 1024, f"Review large file: {name}")
+    blobs = io.BytesIO(git("cat-file", "--batch", data=request))
+    files = {}
+    for name, oid in entries:
+        key, kind, length = blobs.readline().split()
+        require(key == oid and kind == b"blob", f"Missing object: {name}")
+        raw = blobs.read(int(length))
+        require(blobs.read(1) == b"\n" and b"\0" not in raw, f"Not plain text: {name}")
+        doc = raw.decode("utf-8-sig")
+        require(not SECRET.search(doc), f"Review local path or credential: {name}")
+        files[name] = raw
+    return files
+
+
+def check(files):
+    def read(name):
+        return json.loads(files[name].decode("utf-8-sig"))
+
+    def verify(name, expected):
+        require(hashlib.sha256(files[name]).hexdigest() == expected, f"Changed baseline: {name}")
+
+    for name in ("README.md", "AGENTS.md", "Project.html"):
+        require(PLAN in files[name][:1800 if name != "Project.html" else 10000].decode("utf-8", "ignore"),
+                f"Plan entry missing: {name}")
+    plan = files[PLAN].decode("utf-8-sig")
+    for link in re.findall(r"\]\(([^)]+)\)", plan):
+        if "://" in link:
+            continue
+        target, _, anchor = unquote(link).partition("#")
+        require(not target or target in files, f"Plan link: {link}")
+        if not target:
+            require(f'id="{anchor}"' in plan, f"Plan anchor: {anchor}")
+    for name, expected in read("Project/Baseline/v82.json")["files"].items():
+        if Path(name).suffix in SOURCE:
+            verify(name, expected)
+    for name, expected in read(GAME + "Audit/release.json")["files"].items():
+        if name.startswith(("Code/", "Stage/Source/")) or GAME + name in files:
+            verify(GAME + name, expected)
+    rows = list(csv.DictReader(io.StringIO(files[GAME + "Report/cases.csv"].decode("utf-8-sig"))))
+    verified = read(GAME + "Report/verified.json")["counts"]
+    require(len(rows) == len({r["id"] for r in rows}) == 20, "Game01 cases")
+    for mode, expected in (("body", (16, 733, 8074, 10995, 725, 2, 6)),
+                           ("hands", (4, 218, 622, 2180, 338, 56, 42))):
+        subset = [r for r in rows if r["mode"] == mode]
+        fields = ("frames", "hits", "samples", "observed", "estimated", "missing")
+        totals = tuple(sum(int(r[k]) for r in subset) for k in fields)
+        receipt = tuple(verified[mode][k] for k in ("frames", "score", "samples", "2", "1", "0"))
+        require((len(subset), *totals) == expected and totals == receipt, f"R01 {mode}")
+    views = read("Deliveries/NightShift-FOV/Checks/Rebound.json")["views"]
+    for view, hits in (("90", 804), ("110", 822), ("130", 850)):
+        tip = views[view]["allTips"]
+        require((tip["hits"], tip["n"]) == (hits, 2520), f"LensLab {view}")
+    groups = read("Deliveries/NightShift-FOV/Checks/ItemTest.json")["rows"]["Both"]
+    for case, hits in (("normal", 134), ("Bare", 361)):
+        g = groups[case]["originallyBlocked"]
+        require((g["hits"], g["n"]) == (hits, 930), f"Occlusion {case}")
+    dual = read("Deliveries/NightShift-Dual01/Checks/scores.json")["All"]
+    for version, hits in (("Mono", 822), ("Single", 1013), ("Dual", 1562)):
+        x = dual[version]
+        require(x["allTips"]["hits"] == hits and x["allTips"]["n"] == 2520, version)
+        require(x["direct"] + x["inferred"] + x["missing"] == 504, f"States {version}")
+    outlast = read("Deliveries/NightShift-Outlast/Checks/Assessment.json")
+    m = outlast["current"]
+    require((m["matched"], m["visible"], m["falseOnEmpty"], m["empty"]) == (28, 39, 1, 135)
+            and outlast["screenImage"]["0.08"]["framesBothCriteria"] == 27, "Outlast")
+    print(f"PASS: {len(files)} indexed text files, plan links, locked sources and summary counts")
+    print("Game01 R01: 20 clips / 951 frames. LensLab, Dual01, Outlast: archived results only.")
+
+
+if __name__ == "__main__":
+    check(read_index())

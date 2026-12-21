@@ -1,0 +1,566 @@
+{
+ "plan": {
+  "start": "2026-12-21T02:30:38.994874+00:00",
+  "variable": "remove prop actor only",
+  "comparison": "4b1b5b728ffc9d7e6fad6e1517298e46ffa9bd5996ea485638ee4d6f7dab51eb",
+  "camera": 110,
+  "step": 1,
+  "n": 252,
+  "cfg": "08cc839bdee68ce0757e6c6a6ebe3bd3196dcfd3c80bb593ec957c78bc9be0cf"
+ },
+ "measured": "2026-12-21T02:38:05.230418+00:00",
+ "rows": {
+  "Rifle": {
+   "normal": {
+    "originallyBlocked": {
+     "hits": 54,
+     "n": 453,
+     "hitPct": 11.921,
+     "on": 448,
+     "missing": 5,
+     "estimatedHits": 1,
+     "measuredHits": 53,
+     "error": {
+      "count": 448,
+      "median": 40.97,
+      "p90": 102.275,
+      "mean": 50.791,
+      "peak": 135.644
+     }
+    },
+    "originallyClear": {
+     "hits": 442,
+     "n": 783,
+     "hitPct": 56.45,
+     "on": 763,
+     "missing": 20,
+     "estimatedHits": 32,
+     "measuredHits": 410,
+     "error": {
+      "count": 763,
+      "median": 18.268,
+      "p90": 43.568,
+      "mean": 24.296,
+      "peak": 132.173
+     }
+    },
+    "originallyBlockedShared": {
+     "hits": 54,
+     "n": 439,
+     "hitPct": 12.301,
+     "on": 439,
+     "missing": 0,
+     "estimatedHits": 1,
+     "measuredHits": 53,
+     "error": {
+      "count": 439,
+      "median": 40.507,
+      "p90": 101.207,
+      "mean": 50.127,
+      "peak": 135.644
+     }
+    },
+    "originallyClearShared": {
+     "hits": 442,
+     "n": 747,
+     "hitPct": 59.17,
+     "on": 747,
+     "missing": 0,
+     "estimatedHits": 32,
+     "measuredHits": 410,
+     "error": {
+      "count": 747,
+      "median": 18.072,
+      "p90": 39.553,
+      "mean": 22.303,
+      "peak": 113.603
+     }
+    },
+    "everyTip": {
+     "hits": 499,
+     "n": 1320,
+     "hitPct": 37.803,
+     "on": 1245,
+     "missing": 75,
+     "estimatedHits": 33,
+     "measuredHits": 466,
+     "error": {
+      "count": 1245,
+      "median": 24.633,
+      "p90": 91.288,
+      "mean": 36.48,
+      "peak": 186.729
+     }
+    },
+    "hinge": {
+     "count": 2490,
+     "median": 11.884,
+     "p90": 31.389,
+     "mean": 15.417,
+     "peak": 81.774
+    },
+    "miss": 5,
+    "tracked": 249
+   },
+   "Bare": {
+    "originallyBlocked": {
+     "hits": 172,
+     "n": 453,
+     "hitPct": 37.969,
+     "on": 444,
+     "missing": 9,
+     "estimatedHits": 3,
+     "measuredHits": 169,
+     "error": {
+      "count": 444,
+      "median": 24.284,
+      "p90": 44.537,
+      "mean": 27.087,
+      "peak": 89.256
+     }
+    },
+    "originallyClear": {
+     "hits": 573,
+     "n": 783,
+     "hitPct": 73.18,
+     "on": 767,
+     "missing": 16,
+     "estimatedHits": 1,
+     "measuredHits": 572,
+     "error": {
+      "count": 767,
+      "median": 13.817,
+      "p90": 34.482,
+      "mean": 19.952,
+      "peak": 150.303
+     }
+    },
+    "originallyBlockedShared": {
+     "hits": 172,
+     "n": 439,
+     "hitPct": 39.18,
+     "on": 439,
+     "missing": 0,
+     "estimatedHits": 3,
+     "measuredHits": 169,
+     "error": {
+      "count": 439,
+      "median": 23.399,
+      "p90": 44.601,
+      "mean": 27.037,
+      "peak": 89.256
+     }
+    },
+    "originallyClearShared": {
+     "hits": 553,
+     "n": 747,
+     "hitPct": 74.029,
+     "on": 747,
+     "missing": 0,
+     "estimatedHits": 1,
+     "measuredHits": 552,
+     "error": {
+      "count": 747,
+      "median": 13.902,
+      "p90": 34.963,
+      "mean": 20.181,
+      "peak": 150.303
+     }
+    },
+    "everyTip": {
+     "hits": 748,
+     "n": 1320,
+     "hitPct": 56.667,
+     "on": 1245,
+     "missing": 75,
+     "estimatedHits": 4,
+     "measuredHits": 744,
+     "error": {
+      "count": 1245,
+      "median": 17.499,
+      "p90": 44.665,
+      "mean": 25.417,
+      "peak": 193.612
+     }
+    },
+    "hinge": {
+     "count": 2490,
+     "median": 12.485,
+     "p90": 26.403,
+     "mean": 13.79,
+     "peak": 63.384
+    },
+    "miss": 5,
+    "tracked": 249
+   }
+  },
+  "Pistol": {
+   "normal": {
+    "originallyBlocked": {
+     "hits": 80,
+     "n": 477,
+     "hitPct": 16.771,
+     "on": 477,
+     "missing": 0,
+     "estimatedHits": 19,
+     "measuredHits": 61,
+     "error": {
+      "count": 477,
+      "median": 37.997,
+      "p90": 67.669,
+      "mean": 39.605,
+      "peak": 111.854
+     }
+    },
+    "originallyClear": {
+     "hits": 242,
+     "n": 636,
+     "hitPct": 38.05,
+     "on": 632,
+     "missing": 4,
+     "estimatedHits": 15,
+     "measuredHits": 227,
+     "error": {
+      "count": 632,
+      "median": 24.441,
+      "p90": 85.836,
+      "mean": 34.955,
+      "peak": 135.099
+     }
+    },
+    "originallyBlockedShared": {
+     "hits": 80,
+     "n": 477,
+     "hitPct": 16.771,
+     "on": 477,
+     "missing": 0,
+     "estimatedHits": 19,
+     "measuredHits": 61,
+     "error": {
+      "count": 477,
+      "median": 37.997,
+      "p90": 67.669,
+      "mean": 39.605,
+      "peak": 111.854
+     }
+    },
+    "originallyClearShared": {
+     "hits": 242,
+     "n": 632,
+     "hitPct": 38.291,
+     "on": 632,
+     "missing": 0,
+     "estimatedHits": 15,
+     "measuredHits": 227,
+     "error": {
+      "count": 632,
+      "median": 24.441,
+      "p90": 85.836,
+      "mean": 34.955,
+      "peak": 135.099
+     }
+    },
+    "everyTip": {
+     "hits": 323,
+     "n": 1200,
+     "hitPct": 26.917,
+     "on": 1120,
+     "missing": 80,
+     "estimatedHits": 34,
+     "measuredHits": 289,
+     "error": {
+      "count": 1120,
+      "median": 29.677,
+      "p90": 72.117,
+      "mean": 37.021,
+      "peak": 135.099
+     }
+    },
+    "hinge": {
+     "count": 2240,
+     "median": 10.669,
+     "p90": 26.404,
+     "mean": 12.708,
+     "peak": 61.462
+    },
+    "miss": 1,
+    "tracked": 224
+   },
+   "Bare": {
+    "originallyBlocked": {
+     "hits": 189,
+     "n": 477,
+     "hitPct": 39.623,
+     "on": 477,
+     "missing": 0,
+     "estimatedHits": 13,
+     "measuredHits": 176,
+     "error": {
+      "count": 477,
+      "median": 23.643,
+      "p90": 49.176,
+      "mean": 27.529,
+      "peak": 78.759
+     }
+    },
+    "originallyClear": {
+     "hits": 280,
+     "n": 636,
+     "hitPct": 44.025,
+     "on": 632,
+     "missing": 4,
+     "estimatedHits": 31,
+     "measuredHits": 249,
+     "error": {
+      "count": 632,
+      "median": 21.254,
+      "p90": 48.273,
+      "mean": 25.019,
+      "peak": 81.284
+     }
+    },
+    "originallyBlockedShared": {
+     "hits": 189,
+     "n": 477,
+     "hitPct": 39.623,
+     "on": 477,
+     "missing": 0,
+     "estimatedHits": 13,
+     "measuredHits": 176,
+     "error": {
+      "count": 477,
+      "median": 23.643,
+      "p90": 49.176,
+      "mean": 27.529,
+      "peak": 78.759
+     }
+    },
+    "originallyClearShared": {
+     "hits": 280,
+     "n": 632,
+     "hitPct": 44.304,
+     "on": 632,
+     "missing": 0,
+     "estimatedHits": 31,
+     "measuredHits": 249,
+     "error": {
+      "count": 632,
+      "median": 21.254,
+      "p90": 48.273,
+      "mean": 25.019,
+      "peak": 81.284
+     }
+    },
+    "everyTip": {
+     "hits": 470,
+     "n": 1200,
+     "hitPct": 39.167,
+     "on": 1120,
+     "missing": 80,
+     "estimatedHits": 44,
+     "measuredHits": 426,
+     "error": {
+      "count": 1120,
+      "median": 22.202,
+      "p90": 49.188,
+      "mean": 26.275,
+      "peak": 81.284
+     }
+    },
+    "hinge": {
+     "count": 2240,
+     "median": 9.381,
+     "p90": 23.469,
+     "mean": 11.252,
+     "peak": 46.17
+    },
+    "miss": 1,
+    "tracked": 224
+   }
+  },
+  "Both": {
+   "normal": {
+    "originallyBlocked": {
+     "hits": 134,
+     "n": 930,
+     "hitPct": 14.409,
+     "on": 925,
+     "missing": 5,
+     "estimatedHits": 20,
+     "measuredHits": 114,
+     "error": {
+      "count": 925,
+      "median": 38.826,
+      "p90": 87.591,
+      "mean": 45.023,
+      "peak": 135.644
+     }
+    },
+    "originallyClear": {
+     "hits": 684,
+     "n": 1419,
+     "hitPct": 48.203,
+     "on": 1395,
+     "missing": 24,
+     "estimatedHits": 47,
+     "measuredHits": 637,
+     "error": {
+      "count": 1395,
+      "median": 20.334,
+      "p90": 67.018,
+      "mean": 29.125,
+      "peak": 135.099
+     }
+    },
+    "originallyBlockedShared": {
+     "hits": 134,
+     "n": 916,
+     "hitPct": 14.629,
+     "on": 916,
+     "missing": 0,
+     "estimatedHits": 20,
+     "measuredHits": 114,
+     "error": {
+      "count": 916,
+      "median": 38.505,
+      "p90": 86.994,
+      "mean": 44.648,
+      "peak": 135.644
+     }
+    },
+    "originallyClearShared": {
+     "hits": 684,
+     "n": 1379,
+     "hitPct": 49.601,
+     "on": 1379,
+     "missing": 0,
+     "estimatedHits": 47,
+     "measuredHits": 637,
+     "error": {
+      "count": 1379,
+      "median": 20.06,
+      "p90": 64.858,
+      "mean": 28.101,
+      "peak": 135.099
+     }
+    },
+    "everyTip": {
+     "hits": 822,
+     "n": 2520,
+     "hitPct": 32.619,
+     "on": 2365,
+     "missing": 155,
+     "estimatedHits": 67,
+     "measuredHits": 755,
+     "error": {
+      "count": 2365,
+      "median": 27.322,
+      "p90": 79.094,
+      "mean": 36.736,
+      "peak": 186.729
+     }
+    },
+    "hinge": {
+     "count": 4730,
+     "median": 11.283,
+     "p90": 28.932,
+     "mean": 14.134,
+     "peak": 81.774
+    },
+    "miss": 6,
+    "tracked": 473
+   },
+   "Bare": {
+    "originallyBlocked": {
+     "hits": 361,
+     "n": 930,
+     "hitPct": 38.817,
+     "on": 921,
+     "missing": 9,
+     "estimatedHits": 16,
+     "measuredHits": 345,
+     "error": {
+      "count": 921,
+      "median": 23.719,
+      "p90": 46.334,
+      "mean": 27.316,
+      "peak": 89.256
+     }
+    },
+    "originallyClear": {
+     "hits": 853,
+     "n": 1419,
+     "hitPct": 60.113,
+     "on": 1399,
+     "missing": 20,
+     "estimatedHits": 32,
+     "measuredHits": 821,
+     "error": {
+      "count": 1399,
+      "median": 16.987,
+      "p90": 43.401,
+      "mean": 22.241,
+      "peak": 150.303
+     }
+    },
+    "originallyBlockedShared": {
+     "hits": 361,
+     "n": 916,
+     "hitPct": 39.41,
+     "on": 916,
+     "missing": 0,
+     "estimatedHits": 16,
+     "measuredHits": 345,
+     "error": {
+      "count": 916,
+      "median": 23.593,
+      "p90": 46.459,
+      "mean": 27.293,
+      "peak": 89.256
+     }
+    },
+    "originallyClearShared": {
+     "hits": 833,
+     "n": 1379,
+     "hitPct": 60.406,
+     "on": 1379,
+     "missing": 0,
+     "estimatedHits": 32,
+     "measuredHits": 801,
+     "error": {
+      "count": 1379,
+      "median": 17.154,
+      "p90": 43.589,
+      "mean": 22.399,
+      "peak": 150.303
+     }
+    },
+    "everyTip": {
+     "hits": 1218,
+     "n": 2520,
+     "hitPct": 48.333,
+     "on": 2365,
+     "missing": 155,
+     "estimatedHits": 48,
+     "measuredHits": 1170,
+     "error": {
+      "count": 2365,
+      "median": 19.551,
+      "p90": 47.334,
+      "mean": 25.823,
+      "peak": 193.612
+     }
+    },
+    "hinge": {
+     "count": 4730,
+     "median": 10.904,
+     "p90": 25.081,
+     "mean": 12.588,
+     "peak": 63.384
+    },
+    "miss": 6,
+    "tracked": 473
+   }
+  }
+ }
+}

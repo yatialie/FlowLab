@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>换弹动捕 · 单机位视野对比</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1118;--panel:#101b25;--line:#293b4a;--pale:#a4b8c8;--main:#e9f3fa;--a:#74e4cc;--b:#ffd08c;--mono:'Cascadia Mono',Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--main);font:15px/1.55 system-ui,"Microsoft YaHei UI",sans-serif}main{max-width:1800px;margin:0 auto;padding:0 clamp(12px,3vw,48px) 28px}b,h1,h2,p{margin:0}h1{font-size:21px;letter-spacing:.04em}h2{font-size:17px}
+header,.row,nav,.hands,.bar,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:18px 0 15px;border-bottom:1px solid var(--line)}.name{font-size:19px;color:var(--a);font-weight:650;letter-spacing:.015em;border-right:1px solid var(--line);padding-right:18px;margin-right:9px}
+.muted,small{color:var(--pale)}.mono,time{font-family:var(--mono);font-variant-numeric:tabular-nums}
+button,select,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none;border-radius:6px;transition:background .13s}
+button,select{background:#14202b;border:1px solid #2c4051;min-height:36px;padding:6px 13px;font-size:14px}
+button:hover,select:hover{background:#233846}button[aria-pressed=true],button[aria-selected=true]{background:#173a39;border-color:#367970;color:var(--a)}button:disabled{cursor:default;opacity:.4}
+button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--b);outline-offset:3px}a{color:var(--a)}a:hover{text-decoration:underline}
+nav{gap:16px;padding:13px 0}.end{margin-left:auto}.group{display:flex;align-items:center;gap:5px}.group label{margin-right:5px;font-size:14px;color:var(--pale)}.group button{font-weight:550}.well{overflow:hidden;position:relative;line-height:0;background:#080e14;border-radius:10px 10px 0 0;aspect-ratio:3.2;cursor:pointer}
+video,canvas{width:100%;height:100%;display:block;object-fit:contain}canvas{position:absolute;inset:0;pointer-events:none}canvas[hidden],div[hidden]{display:none}.deck{border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#101c27}
+#bad{position:absolute;inset:26% 10%;background:#16222f;text-align:center;line-height:2;padding:20px}
+#strip{position:relative;height:27px;margin:11px 17px 0;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:5px}#strip div{height:6px;border-radius:4px;background:#1a2e3f}#strip span{position:absolute;top:0;height:100%;width:3px;border-radius:2px;background:#fff;pointer-events:none}
+#strip input{width:100%;height:100%;position:absolute;opacity:0;cursor:pointer;inset:0;margin:0}#strip:focus-within{outline:1px solid var(--a)}.bar{padding:8px 16px 13px}.bar button{padding:5px 11px}#play{min-width:79px;background:var(--a);color:#0b211e;font-weight:700}#frame{min-width:108px;font-size:14px}.legend{font-size:13px;color:#9db1bf;display:flex;gap:15px;align-items:center;flex-wrap:wrap}
+.dot{display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--c);margin-right:5px}
+.hands{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);margin:0 0 13px;gap:0}
+.hand{display:flex;align-items:center;gap:8px 19px;flex-wrap:wrap;padding:15px 0 15px 1px;font-size:14px}
+.hand:last-child{padding-left:20px}.hand>strong{font-size:15px}.hand .value{color:#d1e0ec}.hand .note{color:var(--a)}.hand .lost{color:var(--b)}
+.hand .score{display:flex;gap:4px}.score span{width:25px;text-align:center;font-size:12px;line-height:23px;border-radius:4px;background:#223241;color:#849aaa}.score .hit{background:#1a443f;color:#8bebd6}.score .err{background:#3d3125;color:#ffcf8d}
+.grid{display:grid;grid-template-columns:minmax(500px,1.5fr) minmax(275px,1fr);gap:24px;margin-top:16px}
+table{width:100%;font-size:14px;border-collapse:collapse;text-align:right;white-space:nowrap}th,td{padding:8px 9px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{font-size:13px;color:var(--pale);font-weight:400}td{font-family:var(--mono)}tr[aria-current=true]{color:var(--a);background:#152a30}
+.table{overflow:auto}#desc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 18px;font-size:14px;line-height:1.77}#desc b{color:var(--b)}#desc p{margin-top:6px}summary{cursor:pointer;color:var(--pale)}details{font-size:14px;padding:16px 0 9px}details p{margin:9px 0}footer{border-top:1px solid var(--line);margin-top:8px;padding-top:11px;font-size:14px;gap:10px 17px}
+.comfort{color:var(--b)}#hint{font-size:14px;color:var(--pale)}#position{overflow-wrap:anywhere}#pos{min-width:67px}
+@media(max-width:1100px){.grid{grid-template-columns:1fr}.hand{gap:4px 10px}.bar{gap:7px}.bar .end{margin-left:0}.legend{display:none}.hands{gap:9px}.hand:last-child{padding-left:0}nav{gap:10px}.group label{display:none}}
+@media(max-width:730px){.name{border:none;padding-right:0}header{padding-top:12px;gap:6px}h1{font-size:17px}.name{font-size:16px}.group button{padding:5px 9px}header .end{display:none}.hands{grid-template-columns:1fr;gap:0}.hand{padding:7px 0}.hand:first-child{padding-top:13px}.bar{padding-inline:10px}.bar .group{flex-wrap:wrap}.end{margin-left:0}nav{gap:7px 11px}#strip{margin-inline:10px}.grid{gap:12px}#hint{display:none}#lens{gap:4px}.group,footer{flex-wrap:wrap}td,th{padding:7px 5px}#scene{flex-wrap:wrap}.well{aspect-ratio:16/19}video{visibility:hidden;position:absolute}canvas{background:#101d26}#pos{display:none}#frame{min-width:0}#play{min-width:64px}#desc{padding:10px 12px}}
+@media(min-width:1500px){.bar{font-size:16px}}
+</style></head>
+<body><main>
+<header><span class="name">AutoHands 8.2</span><h1>单机位换弹 · 视野对比</h1><span class="end muted">UE 5.9　/　原片 4K　/　60 fps</span></header>
+<nav aria-label="画面选项">
+<div id="scene" class="group"><button data-a="Rifle">步枪</button><button data-a="Pistol">手枪</button></div>
+<div id="lens" class="group"><label>录制视野</label><button data-f="90">90°</button><button data-f="110">110°</button><button data-f="130">130°</button></div>
+<button id="bare" aria-pressed="false">隐藏道具的对照组</button>
+<div class="group end"><button id="bones" aria-pressed="false">关节 K</button><a href="Clips/GameView.mp4" target="_blank">90° 游戏镜头四格回放 ↗</a></div>
+</nav>
+<section class="deck">
+<div class="well" id="screen"><video id="movie" playsinline muted loop preload="auto" aria-label="左侧是原始换弹动作，右侧为反推动作"></video><canvas id="overlay" hidden></canvas><div id="bad" hidden>请将本页与 Clips 目录放在一起，用本机 Edge 或 Chrome 打开。</div></div>
+<div id="strip"><div id="lt"></div><div id="rt"></div><span id="pointer"></span><input type="range" id="slider" min="0" max="131" step="1" aria-label="当前帧"></div>
+<div class="bar">
+<div class="group"><button id="play">▶ 播放</button><button id="prev" title="上一帧">◀</button><button id="next" title="下一帧">▶</button>
+<span class="mono" id="frame"></span><time id="pos"></time>
+<select id="speed" aria-label="播放速度"><option value="1">1×</option><option value="0.5">½ 速</option><option value="0.25" selected>¼ 速</option></select></div>
+<div class="legend"><span>上左手　下右手</span><span><i class="dot" style="--c:#5ebda9"></i>检出</span><span><i class="dot" style="--c:#e9af6f"></i>推算</span><span><i class="dot" style="--c:#455568"></i>未跟踪</span></div>
+<div class="group end"><button id="edge">查出画</button><button id="cover">查遮挡</button><button id="worst">查指尖偏差</button></div>
+</div></section>
+<section class="hands"><div class="hand" id="left"></div><div class="hand" id="right"></div></section>
+<div class="row"><h2 id="sectionname">完整动作统计</h2><span id="hint">切换视野保留当前帧，点色带定位。空格播放或暂停，方向键逐帧。</span></div>
+<section class="grid">
+<div class="table"><table><thead><tr><th>录制</th><th>双手完整入画</th><th>腕误差</th><th>屈伸误差</th><th>指尖达标</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div id="desc"></div></section>
+<details><summary>如何读数和区分遮挡</summary>
+<p>同一机位，三档水平视野分别录制和识别，输入只有单段视频及本段真实视野。左侧是 UE 模板动作，右侧是由软件反推，再用同一款手模播放的结果。没有手工修指节、补轨迹或重排时间。道具只随原片右手运动，右侧不使用原武器轨迹。隐藏道具对照组另录于 110°。</p>
+<p>按 K 看左侧原手骨和右侧反推骨骼。青色为左手，蓝色为右手。紫色指尖表示原片从相机到指尖的射线先碰到道具。该项没有统计手指彼此的遮挡。位置标记以手腕、每指三处骨骼中心及末端标记构成，可能透过遮挡物显示。两侧共用相同指尖定义。</p>
+<p>双手 42 个点均在画面内才算完整入画。腕误差是已跟踪手腕的三维位置误差中位数，屈伸误差是每指两处弯曲角度的平均绝对误差。两项单位分别为毫米、度。指尖按同帧同侧减去各自手腕的三维位置后比较，误差小于 20 毫米计为达标，漏掉的手计 0 分。拇、食、中、环、小依次用绿色表示达标，橙色表示超出范围，灰色表示缺失。悬停查看单指读数。</p>
+</details>
+<footer><a href="Clips/ItemTest.mp4" target="_blank">道具遮挡四格回放</a><a id="pair" target="_blank">本组同步片</a><a id="src" target="_blank">4K 原片</a><a id="direct" target="_blank">AutoHands 手模对照</a><a id="blend">软件版 Blender</a><a id="fbx">FBX</a><a href="Checks/rebound-per-hand.csv">逐帧数据</a><a href="Report.md">测试报告</a><span class="end muted">单机位 · 独立测试</span></footer>
+</main>
+<script id="dataset" type="application/json">__DATA__</script>
+<script>
+const $=s=>document.getElementById(s),data=JSON.parse($('dataset').textContent),v=$('movie'),z=$('overlay'),g=z.getContext('2d'),slide=$('slider');
+let action='Rifle',fov=110,bare=false,points=false,frame=0,sample,queued=-1;
+const once=(x,d=1)=>x==null?'—':Number(x).toFixed(d),tag=(el,a)=>el.setAttribute('aria-pressed',String(a)),short=()=>window.innerWidth<=730;
+function choose(a,f,b,pos){
+ v.pause();action=a;fov=b?110:f;bare=b;
+ const key=(bare?'Bare':'')+a+fov;sample=data[key];$('bad').hidden=true;
+ document.querySelectorAll('[data-a]').forEach(e=>tag(e,e.dataset.a===action));
+ document.querySelectorAll('[data-f]').forEach(e=>tag(e,+e.dataset.f===fov&&!bare));
+ tag($('bare'),bare);
+ $('pair').href='Clips/'+key+'-Same.mp4';$('src').href='Original/'+key+'.mp4';$('direct').href='Clips/'+key+'-Compare.mp4';
+ $('blend').href='Cases/'+key+'/'+key+'.blend';$('fbx').href='Cases/'+key+'/'+key+'.fbx';
+ $('rows').replaceChildren();
+ const list=[90,110,130].map(l=>a+l).concat(['Bare'+a+'110']);
+ for(const name of list){
+  const row=document.createElement('tr'),s=data[name],q=s.s;
+  row.setAttribute('aria-current',String(name===key));
+  for(const label of [name.startsWith('Bare')?'110° 无道具':s.f+'°',q.allInside+'/'+q.frames,once(q.wristMm.median)+' mm',once(q.hingeDeg.mean)+'°',once(q.allTips.hitPct)+'%']){
+   let cell=document.createElement('td');cell.textContent=label;row.append(cell)
+  }$('rows').append(row)
+ }
+ const stat=sample.s;
+ $('sectionname').textContent=(action==='Rifle'?'步枪':'手枪')+'换弹 · '+(stat.frames/60).toFixed(1)+' 秒';
+ $('desc').innerHTML='<b>'+fov+'°　'+(bare?'无道具对照':'原始道具')+'</b><p>全部指尖中有 '+stat.allTips.hits+' / '+stat.allTips.n+' 个达标，包含 '+stat.allTips.estimatedHits+' 个推算达标。手腕和至少一半标记入画时，'+stat.inside+' 个单手帧中有 '+stat.miss+' 个没有输出。</p><p>已跟踪指尖相对手腕的误差中位数 '+once(stat.allTips.error.median)+' 毫米。切换视野时观察左手何时出画，以及右手握持时的食指。</p>';
+ for(let h=0;h<2;h++){
+  
+  const parts=[];let start=0;
+  for(let i=1;i<=stat.frames;i++){
+   if(i===stat.frames||sample.frames[i][h].state!==sample.frames[start][h].state){
+    parts.push(['#455568','#5ebda9','#e9af6f'][sample.frames[start][h].state]+' '+100*start/stat.frames+'% '+100*i/stat.frames+'%');start=i}
+  }$(h?'rt':'lt').style.background='linear-gradient(90deg,'+parts.join(',')+')'
+ }
+ slide.max=stat.frames-1;queued=Math.max(0,Math.min(stat.frames-1,pos));v.src=$('pair').href;v.load();show(queued);
+ for(const id of ['edge','cover','worst'])$(id).disabled=!sample[id].length;
+}
+function show(i){
+ frame=Math.max(0,Math.min(sample.frames.length-1,i|0));slide.value=frame;$('frame').textContent='F '+String(frame).padStart(3,'0')+' / '+(sample.frames.length-1);
+ $('pos').textContent=(frame/60).toFixed(2)+' s';$('pointer').style.left=100*frame/(sample.frames.length-1)+'%';
+ for(const h of [0,1]){
+  const q=sample.frames[frame][h],el=$(h?'right':'left');
+  el.innerHTML='<strong>'+['左手','右手'][h]+'</strong><span class="'+(q.state===1?'note':'lost')+'">'+['未跟踪','画面检出','时序推算'][q.state]+'</span><span class="value">腕 '+once(q.w,0)+' mm</span><span class="value">屈伸 '+once(q.b,1)+'°</span><span class="score">'+q.e.map((x,j)=>'<span class="'+(x==null?'':x<20?'hit':'err')+'" title="相对指尖误差 '+(x!==null&&Math.abs(x-20)<.05?x.toFixed(5):once(x))+' mm">'+['拇','食','中','环','小'][j]+'</span>').join('')+'</span><span class="muted">'+(q.out?'出画 '+q.out+' 点':q.block?'挡住 '+q.block+' 指':'全部入画')+'</span>'
+ }
+ draw()
+}
+function draw(){
+ z.hidden=!points&&!short();if(z.hidden||v.readyState<2||v.seeking)return;
+ const small=short(),w=small?1920:3840,h=small?2280:1200;
+ if(z.width!==w||z.height!==h){z.width=w;z.height=h}
+ if(small){g.drawImage(v,0,0,1920,1200,0,0,1920,1200);g.drawImage(v,1920,120,1920,1080,0,1200,1920,1080);g.fillStyle='#101b25';g.fillRect(0,1200,670,83);g.font='bold 42px Microsoft YaHei';g.fillStyle='#72dfca';g.fillText('UE 同骨架反推',35,1256)}
+ else g.drawImage(v,0,0);
+ if(!points)return;
+ for(const panel of [0,1]){
+  const dx=small?0:1920*panel,dy=small&&panel?1200:120;
+  g.save();g.translate(dx,dy);g.beginPath();g.rect(0,0,1920,1080);g.clip();
+  for(let h=0;h<2;h++){
+   let a=sample.frames[frame][h],p=panel?a.q:a.p;if(!p)continue;
+   g.lineCap='round';g.lineJoin='round';g.setLineDash(panel&&a.state===2?[14,8]:[]);
+   for(let col of ['#08151b',h?'#88d0ff':'#74ffca']){
+    g.lineWidth=col==='#08151b'?10:5;g.strokeStyle=col;g.beginPath();
+    for(let j=1;j<21;j++){
+     const k=(j-1)%4?j-1:0;g.moveTo(p[2*k],p[2*k+1]);g.lineTo(p[j*2],p[j*2+1])
+    }g.stroke()
+   }
+   g.setLineDash([]);
+   for(let j=0;j<21;j++){
+    g.beginPath();g.arc(p[j*2],p[j*2+1],j%4===0?9:6,0,Math.PI*2);g.fillStyle=j>0&&j%4===0?(!panel&&a.mask[j/4-1]?'#eb8eff':panel&&a.e[j/4-1]>=20?'#ffc07d':'#f5fbff'):'#ddedff';g.strokeStyle='#0b1621';g.lineWidth=3;g.stroke();g.fill()
+   }
+  }g.restore()
+ }
+}
+function seek(t){v.pause();queued=Math.round(Math.min(sample.s.frames-1,Math.max(0,t)));show(queued);if(v.readyState>=1)v.currentTime=(queued+.15)/60}
+function toggle(){if(v.paused)v.play().catch(e=>{if(e.name!=='AbortError')$('bad').hidden=false});else v.pause()}
+$('play').onclick=$('screen').onclick=toggle;
+v.onloadedmetadata=()=>{v.playbackRate=Number($('speed').value);v.currentTime=(Math.max(queued,0)+.15)/60};
+v.onloadeddata=draw;
+v.onseeked=()=>{show(queued>=0?queued:Math.floor(v.currentTime*60+.002));queued=-1};
+v.onpause=()=>{$('play').textContent='▶ 播放'};v.onplay=()=>{$('play').textContent='Ⅱ 暂停'};
+v.onerror=()=>{$('bad').hidden=false};
+const watch=(t,m)=>{if(!v.paused&&!v.seeking)show(Math.floor(m.mediaTime*60+.002));v.requestVideoFrameCallback(watch)};
+if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(watch);else v.ontimeupdate=()=>{if(!v.seeking&&!v.paused)show(Math.floor(v.currentTime*60+.002))};
+$('speed').onchange=()=>v.playbackRate=Number($('speed').value);
+$('next').onclick=()=>seek(frame+1);$('prev').onclick=()=>seek(frame-1);slide.oninput=()=>seek(+slide.value);
+$('bones').onclick=()=>{points=!points;tag($('bones'),points);draw()};
+$('bare').onclick=()=>choose(action,110,!bare,frame);
+for(const el of document.querySelectorAll('[data-a]'))el.onclick=()=>choose(el.dataset.a,fov,bare,0);
+for(const el of document.querySelectorAll('[data-f]'))el.onclick=()=>choose(action,Number(el.dataset.f),false,frame);
+for(const name of ['edge','cover','worst'])$(name).onclick=()=>{const list=sample[name];if(list.length)seek(list.find(i=>i>frame)??list[0])};
+addEventListener('resize',draw);
+addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.code==='Space'){e.preventDefault();toggle()}
+ if(e.code==='ArrowRight'||e.code==='ArrowLeft'){e.preventDefault();seek(frame+(e.code==='ArrowRight'?1:-1))}
+ if(e.code==='KeyK'&&!e.repeat)$('bones').click();
+ if(['Digit1','Digit2','Digit3'].includes(e.code))choose(action,90+20*(+e.code.slice(-1)-1),false,frame)
+});
+function start(){let s=new URLSearchParams(location.hash.slice(1));choose(s.get('take')==='Pistol'?'Pistol':'Rifle',[90,110,130].includes(+s.get('f'))?+s.get('f'):110,s.get('bare')==='1',Math.trunc(+s.get('i')||0))}
+addEventListener('hashchange',start);start()
+</script></body></html>

@@ -1,0 +1,3653 @@
+{
+ "time": "2026-12-21T02:28:02.797911+00:00",
+ "shots": {
+  "Rifle90": {
+   "frames": 132,
+   "handFrames": 264,
+   "allInside": 90,
+   "allInsidePct": 68.182,
+   "bothTracked": 110,
+   "noOutput": 0,
+   "anyHand": 132,
+   "inside": 222,
+   "insideHandsL_R": [
+    103,
+    119
+   ],
+   "fullyInsideHands": 222,
+   "inFramePoints": 5095,
+   "points": 5544,
+   "wristPresentInSource": 222,
+   "tracked": 242,
+   "trackedL_R": [
+    113,
+    129
+   ],
+   "direct": 200,
+   "inferred": 42,
+   "outsideTracked": 20,
+   "miss": 0,
+   "missPct": 0.0,
+   "coveragePct": 100.0,
+   "missL_R": [
+    0,
+    0
+   ],
+   "withinScreenRadius": 201,
+   "observedMiss": 33,
+   "noTraceLongestL_R": [
+    0,
+    0
+   ],
+   "wristMm": {
+    "count": 242,
+    "median": 75.135,
+    "p90": 154.26,
+    "mean": 91.686,
+    "peak": 310.227
+   },
+   "wristInFrameMm": {
+    "count": 222,
+    "median": 75.135,
+    "p90": 145.132,
+    "mean": 91.72,
+    "peak": 310.227
+   },
+   "palmDeg": {
+    "count": 242,
+    "median": 18.053,
+    "p90": 36.403,
+    "mean": 19.393,
+    "peak": 63.888
+   },
+   "hingeDeg": {
+    "count": 2420,
+    "median": 11.681,
+    "p90": 29.181,
+    "mean": 14.977,
+    "peak": 84.86
+   },
+   "tipWorldMm": {
+    "count": 1210,
+    "median": 87.104,
+    "p90": 160.045,
+    "mean": 99.502,
+    "peak": 322.743
+   },
+   "jointLocalMm": {
+    "count": 3630,
+    "median": 20.127,
+    "p90": 49.837,
+    "mean": 24.461,
+    "peak": 117.873
+   },
+   "jointWorldMm": {
+    "count": 3872,
+    "median": 85.246,
+    "p90": 150.658,
+    "mean": 96.846,
+    "peak": 336.808
+   },
+   "reprojectionPx": {
+    "count": 3872,
+    "median": 131.997,
+    "p90": 261.954,
+    "mean": 180.927,
+    "peak": 1314.305
+   },
+   "imageSpan": {
+    "count": 222,
+    "median": 919.656,
+    "p90": 1116.118,
+    "mean": 876.605,
+    "peak": 1163.07
+   },
+   "allTips": {
+    "hits": 467,
+    "n": 1320,
+    "hitPct": 35.379,
+    "on": 1210,
+    "missing": 110,
+    "estimatedHits": 15,
+    "measuredHits": 452,
+    "error": {
+     "count": 1210,
+     "median": 25.213,
+     "p90": 76.91,
+     "mean": 34.6,
+     "peak": 145.667
+    }
+   },
+   "inFrameTips": {
+    "hits": 465,
+    "n": 1218,
+    "hitPct": 38.177,
+    "on": 1201,
+    "missing": 17,
+    "estimatedHits": 15,
+    "measuredHits": 450,
+    "error": {
+     "count": 1201,
+     "median": 25.101,
+     "p90": 78.272,
+     "mean": 34.605,
+     "peak": 145.667
+    }
+   },
+   "outsideTips": {
+    "hits": 2,
+    "n": 102,
+    "hitPct": 1.961,
+    "on": 9,
+    "missing": 93,
+    "estimatedHits": 0,
+    "measuredHits": 2,
+    "error": {
+     "count": 9,
+     "median": 32.261,
+     "p90": 50.462,
+     "mean": 33.869,
+     "peak": 58.009
+    }
+   },
+   "fullyFramedTips": {
+    "hits": 455,
+    "n": 1110,
+    "hitPct": 40.991,
+    "on": 1110,
+    "missing": 0,
+    "estimatedHits": 9,
+    "measuredHits": 446,
+    "error": {
+     "count": 1110,
+     "median": 24.169,
+     "p90": 74.488,
+     "mean": 33.583,
+     "peak": 145.667
+    }
+   },
+   "itemCovered": {
+    "hits": 48,
+    "n": 453,
+    "hitPct": 10.596,
+    "on": 450,
+    "missing": 3,
+    "estimatedHits": 2,
+    "measuredHits": 46,
+    "error": {
+     "count": 450,
+     "median": 42.75,
+     "p90": 98.619,
+     "mean": 51.086,
+     "peak": 145.667
+    }
+   },
+   "itemClear": {
+    "hits": 417,
+    "n": 765,
+    "hitPct": 54.51,
+    "on": 751,
+    "missing": 14,
+    "estimatedHits": 13,
+    "measuredHits": 404,
+    "error": {
+     "count": 751,
+     "median": 18.95,
+     "p90": 48.947,
+     "mean": 24.731,
+     "peak": 108.51
+    }
+   },
+   "heavilyBlocked": {
+    "hits": 58,
+    "n": 290,
+    "hitPct": 20.0,
+    "on": 290,
+    "missing": 0,
+    "estimatedHits": 2,
+    "measuredHits": 56,
+    "error": {
+     "count": 290,
+     "median": 34.699,
+     "p90": 70.801,
+     "mean": 39.402,
+     "peak": 111.63
+    }
+   },
+   "heavyNT": 58,
+   "heavyMiss": 0,
+   "leftTips": {
+    "hits": 176,
+    "n": 660,
+    "hitPct": 26.667,
+    "on": 565,
+    "missing": 95,
+    "estimatedHits": 15,
+    "measuredHits": 161,
+    "error": {
+     "count": 565,
+     "median": 30.487,
+     "p90": 70.746,
+     "mean": 36.23,
+     "peak": 108.51
+    }
+   },
+   "rightTips": {
+    "hits": 291,
+    "n": 660,
+    "hitPct": 44.091,
+    "on": 645,
+    "missing": 15,
+    "estimatedHits": 0,
+    "measuredHits": 291,
+    "error": {
+     "count": 645,
+     "median": 22.148,
+     "p90": 85.896,
+     "mean": 33.172,
+     "peak": 145.667
+    }
+   },
+   "sharedTips": {
+    "hits": 455,
+    "n": 1110,
+    "hitPct": 40.991,
+    "on": 1110,
+    "missing": 0,
+    "estimatedHits": 9,
+    "measuredHits": 446,
+    "error": {
+     "count": 1110,
+     "median": 24.169,
+     "p90": 74.488,
+     "mean": 33.583,
+     "peak": 145.667
+    }
+   },
+   "sharedHinge": {
+    "count": 2220,
+    "median": 11.59,
+    "p90": 28.764,
+    "mean": 14.795,
+    "peak": 84.86
+   },
+   "sharedWrist": {
+    "count": 222,
+    "median": 75.135,
+    "p90": 145.132,
+    "mean": 91.72,
+    "peak": 310.227
+   },
+   "sharedPalm": {
+    "count": 222,
+    "median": 17.984,
+    "p90": 29.084,
+    "mean": 19.029,
+    "peak": 63.888
+   },
+   "sharedSpan": {
+    "count": 222,
+    "median": 919.656,
+    "p90": 1116.118,
+    "mean": 876.605,
+    "peak": 1163.07
+   },
+   "sharedHands": 222,
+   "localRotationDeg": {
+    "count": 3630,
+    "median": 16.926,
+    "p90": 31.836,
+    "mean": 18.975,
+    "peak": 84.939
+   },
+   "localOnShared": {
+    "count": 3330,
+    "median": 16.929,
+    "p90": 31.709,
+    "mean": 18.908,
+    "peak": 84.939
+   },
+   "fingers": {
+    "thumb": {
+     "hits": 116,
+     "n": 264,
+     "hitPct": 43.939,
+     "on": 242,
+     "missing": 22,
+     "estimatedHits": 4,
+     "measuredHits": 112,
+     "error": {
+      "count": 242,
+      "median": 21.419,
+      "p90": 55.479,
+      "mean": 26.609,
+      "peak": 108.51
+     }
+    },
+    "index": {
+     "hits": 28,
+     "n": 264,
+     "hitPct": 10.606,
+     "on": 242,
+     "missing": 22,
+     "estimatedHits": 1,
+     "measuredHits": 27,
+     "error": {
+      "count": 242,
+      "median": 52.233,
+      "p90": 107.538,
+      "mean": 61.948,
+      "peak": 145.667
+     }
+    },
+    "middle": {
+     "hits": 146,
+     "n": 264,
+     "hitPct": 55.303,
+     "on": 242,
+     "missing": 22,
+     "estimatedHits": 6,
+     "measuredHits": 140,
+     "error": {
+      "count": 242,
+      "median": 17.774,
+      "p90": 50.781,
+      "mean": 24.682,
+      "peak": 106.702
+     }
+    },
+    "ring": {
+     "hits": 129,
+     "n": 264,
+     "hitPct": 48.864,
+     "on": 242,
+     "missing": 22,
+     "estimatedHits": 3,
+     "measuredHits": 126,
+     "error": {
+      "count": 242,
+      "median": 18.712,
+      "p90": 59.682,
+      "mean": 25.717,
+      "peak": 105.329
+     }
+    },
+    "little": {
+     "hits": 48,
+     "n": 264,
+     "hitPct": 18.182,
+     "on": 242,
+     "missing": 22,
+     "estimatedHits": 1,
+     "measuredHits": 47,
+     "error": {
+      "count": 242,
+      "median": 29.739,
+      "p90": 63.155,
+      "mean": 34.045,
+      "peak": 89.616
+     }
+    }
+   },
+   "commonFrameTips": {
+    "hits": 455,
+    "n": 1110,
+    "hitPct": 40.991,
+    "on": 1110,
+    "missing": 0,
+    "estimatedHits": 9,
+    "measuredHits": 446,
+    "error": {
+     "count": 1110,
+     "median": 24.169,
+     "p90": 74.488,
+     "mean": 33.583,
+     "peak": 145.667
+    }
+   }
+  },
+  "Rifle110": {
+   "frames": 132,
+   "handFrames": 264,
+   "allInside": 114,
+   "allInsidePct": 86.364,
+   "bothTracked": 117,
+   "noOutput": 0,
+   "anyHand": 132,
+   "inside": 246,
+   "insideHandsL_R": [
+    114,
+    132
+   ],
+   "fullyInsideHands": 246,
+   "inFramePoints": 5195,
+   "points": 5544,
+   "wristPresentInSource": 246,
+   "tracked": 249,
+   "trackedL_R": [
+    122,
+    127
+   ],
+   "direct": 198,
+   "inferred": 51,
+   "outsideTracked": 8,
+   "miss": 5,
+   "missPct": 2.033,
+   "coveragePct": 97.967,
+   "missL_R": [
+    0,
+    5
+   ],
+   "withinScreenRadius": 223,
+   "observedMiss": 56,
+   "noTraceLongestL_R": [
+    0,
+    5
+   ],
+   "wristMm": {
+    "count": 249,
+    "median": 77.724,
+    "p90": 181.87,
+    "mean": 99.754,
+    "peak": 335.574
+   },
+   "wristInFrameMm": {
+    "count": 241,
+    "median": 75.677,
+    "p90": 166.752,
+    "mean": 94.377,
+    "peak": 300.232
+   },
+   "palmDeg": {
+    "count": 249,
+    "median": 17.585,
+    "p90": 37.811,
+    "mean": 19.262,
+    "peak": 69.965
+   },
+   "hingeDeg": {
+    "count": 2490,
+    "median": 11.884,
+    "p90": 31.389,
+    "mean": 15.417,
+    "peak": 81.774
+   },
+   "tipWorldMm": {
+    "count": 1245,
+    "median": 88.413,
+    "p90": 199.445,
+    "mean": 112.213,
+    "peak": 512.159
+   },
+   "jointLocalMm": {
+    "count": 3735,
+    "median": 19.926,
+    "p90": 52.094,
+    "mean": 25.42,
+    "peak": 173.97
+   },
+   "jointWorldMm": {
+    "count": 3984,
+    "median": 86.817,
+    "p90": 190.543,
+    "mean": 108.029,
+    "peak": 492.673
+   },
+   "reprojectionPx": {
+    "count": 3984,
+    "median": 90.044,
+    "p90": 263.369,
+    "mean": 194.148,
+    "peak": 6759.96
+   },
+   "imageSpan": {
+    "count": 246,
+    "median": 645.04,
+    "p90": 781.226,
+    "mean": 616.722,
+    "peak": 814.39
+   },
+   "allTips": {
+    "hits": 499,
+    "n": 1320,
+    "hitPct": 37.803,
+    "on": 1245,
+    "missing": 75,
+    "estimatedHits": 33,
+    "measuredHits": 466,
+    "error": {
+     "count": 1245,
+     "median": 24.633,
+     "p90": 91.288,
+     "mean": 36.48,
+     "peak": 186.729
+    }
+   },
+   "inFrameTips": {
+    "hits": 496,
+    "n": 1236,
+    "hitPct": 40.129,
+    "on": 1211,
+    "missing": 25,
+    "estimatedHits": 33,
+    "measuredHits": 463,
+    "error": {
+     "count": 1211,
+     "median": 23.812,
+     "p90": 82.136,
+     "mean": 34.098,
+     "peak": 135.644
+    }
+   },
+   "outsideTips": {
+    "hits": 3,
+    "n": 84,
+    "hitPct": 3.571,
+    "on": 34,
+    "missing": 50,
+    "estimatedHits": 0,
+    "measuredHits": 3,
+    "error": {
+     "count": 34,
+     "median": 147.203,
+     "p90": 180.295,
+     "mean": 121.321,
+     "peak": 186.729
+    }
+   },
+   "fullyFramedTips": {
+    "hits": 494,
+    "n": 1230,
+    "hitPct": 40.163,
+    "on": 1205,
+    "missing": 25,
+    "estimatedHits": 33,
+    "measuredHits": 461,
+    "error": {
+     "count": 1205,
+     "median": 23.812,
+     "p90": 81.385,
+     "mean": 33.986,
+     "peak": 135.644
+    }
+   },
+   "itemCovered": {
+    "hits": 54,
+    "n": 453,
+    "hitPct": 11.921,
+    "on": 448,
+    "missing": 5,
+    "estimatedHits": 1,
+    "measuredHits": 53,
+    "error": {
+     "count": 448,
+     "median": 40.97,
+     "p90": 102.275,
+     "mean": 50.791,
+     "peak": 135.644
+    }
+   },
+   "itemClear": {
+    "hits": 442,
+    "n": 783,
+    "hitPct": 56.45,
+    "on": 763,
+    "missing": 20,
+    "estimatedHits": 32,
+    "measuredHits": 410,
+    "error": {
+     "count": 763,
+     "median": 18.268,
+     "p90": 43.568,
+     "mean": 24.296,
+     "peak": 132.173
+    }
+   },
+   "heavilyBlocked": {
+    "hits": 68,
+    "n": 290,
+    "hitPct": 23.448,
+    "on": 290,
+    "missing": 0,
+    "estimatedHits": 4,
+    "measuredHits": 64,
+    "error": {
+     "count": 290,
+     "median": 35.222,
+     "p90": 80.413,
+     "mean": 40.179,
+     "peak": 120.078
+    }
+   },
+   "heavyNT": 58,
+   "heavyMiss": 0,
+   "leftTips": {
+    "hits": 178,
+    "n": 660,
+    "hitPct": 26.97,
+    "on": 610,
+    "missing": 50,
+    "estimatedHits": 21,
+    "measuredHits": 157,
+    "error": {
+     "count": 610,
+     "median": 31.622,
+     "p90": 92.987,
+     "mean": 41.551,
+     "peak": 186.729
+    }
+   },
+   "rightTips": {
+    "hits": 321,
+    "n": 660,
+    "hitPct": 48.636,
+    "on": 635,
+    "missing": 25,
+    "estimatedHits": 12,
+    "measuredHits": 309,
+    "error": {
+     "count": 635,
+     "median": 19.825,
+     "p90": 89.762,
+     "mean": 31.608,
+     "peak": 135.644
+    }
+   },
+   "sharedTips": {
+    "hits": 471,
+    "n": 1110,
+    "hitPct": 42.432,
+    "on": 1110,
+    "missing": 0,
+    "estimatedHits": 17,
+    "measuredHits": 454,
+    "error": {
+     "count": 1110,
+     "median": 22.933,
+     "p90": 76.934,
+     "mean": 32.847,
+     "peak": 135.445
+    }
+   },
+   "sharedHinge": {
+    "count": 2220,
+    "median": 11.551,
+    "p90": 29.759,
+    "mean": 14.83,
+    "peak": 81.774
+   },
+   "sharedWrist": {
+    "count": 222,
+    "median": 75.193,
+    "p90": 144.888,
+    "mean": 92.97,
+    "peak": 300.232
+   },
+   "sharedPalm": {
+    "count": 222,
+    "median": 17.643,
+    "p90": 24.135,
+    "mean": 18.233,
+    "peak": 67.007
+   },
+   "sharedSpan": {
+    "count": 222,
+    "median": 643.95,
+    "p90": 781.514,
+    "mean": 613.805,
+    "peak": 814.39
+   },
+   "sharedHands": 222,
+   "localRotationDeg": {
+    "count": 3735,
+    "median": 17.323,
+    "p90": 34.26,
+    "mean": 19.544,
+    "peak": 81.851
+   },
+   "localOnShared": {
+    "count": 3330,
+    "median": 17.237,
+    "p90": 32.905,
+    "mean": 19.225,
+    "peak": 81.851
+   },
+   "fingers": {
+    "thumb": {
+     "hits": 145,
+     "n": 264,
+     "hitPct": 54.924,
+     "on": 249,
+     "missing": 15,
+     "estimatedHits": 14,
+     "measuredHits": 131,
+     "error": {
+      "count": 249,
+      "median": 18.792,
+      "p90": 44.395,
+      "mean": 24.434,
+      "peak": 109.521
+     }
+    },
+    "index": {
+     "hits": 37,
+     "n": 264,
+     "hitPct": 14.015,
+     "on": 249,
+     "missing": 15,
+     "estimatedHits": 6,
+     "measuredHits": 31,
+     "error": {
+      "count": 249,
+      "median": 51.139,
+      "p90": 107.29,
+      "mean": 62.038,
+      "peak": 181.829
+     }
+    },
+    "middle": {
+     "hits": 146,
+     "n": 264,
+     "hitPct": 55.303,
+     "on": 249,
+     "missing": 15,
+     "estimatedHits": 5,
+     "measuredHits": 141,
+     "error": {
+      "count": 249,
+      "median": 16.645,
+      "p90": 52.161,
+      "mean": 27.707,
+      "peak": 186.729
+     }
+    },
+    "ring": {
+     "hits": 122,
+     "n": 264,
+     "hitPct": 46.212,
+     "on": 249,
+     "missing": 15,
+     "estimatedHits": 3,
+     "measuredHits": 119,
+     "error": {
+      "count": 249,
+      "median": 20.448,
+      "p90": 67.706,
+      "mean": 31.02,
+      "peak": 175.343
+     }
+    },
+    "little": {
+     "hits": 49,
+     "n": 264,
+     "hitPct": 18.561,
+     "on": 249,
+     "missing": 15,
+     "estimatedHits": 5,
+     "measuredHits": 44,
+     "error": {
+      "count": 249,
+      "median": 29.777,
+      "p90": 67.613,
+      "mean": 37.2,
+      "peak": 161.171
+     }
+    }
+   },
+   "commonFrameTips": {
+    "hits": 471,
+    "n": 1110,
+    "hitPct": 42.432,
+    "on": 1110,
+    "missing": 0,
+    "estimatedHits": 17,
+    "measuredHits": 454,
+    "error": {
+     "count": 1110,
+     "median": 22.933,
+     "p90": 76.934,
+     "mean": 32.847,
+     "peak": 135.445
+    }
+   }
+  },
+  "Rifle130": {
+   "frames": 132,
+   "handFrames": 264,
+   "allInside": 118,
+   "allInsidePct": 89.394,
+   "bothTracked": 119,
+   "noOutput": 0,
+   "anyHand": 132,
+   "inside": 251,
+   "insideHandsL_R": [
+    119,
+    132
+   ],
+   "fullyInsideHands": 250,
+   "inFramePoints": 5317,
+   "points": 5544,
+   "wristPresentInSource": 251,
+   "tracked": 251,
+   "trackedL_R": [
+    119,
+    132
+   ],
+   "direct": 186,
+   "inferred": 65,
+   "outsideTracked": 0,
+   "miss": 0,
+   "missPct": 0.0,
+   "coveragePct": 100.0,
+   "missL_R": [
+    0,
+    0
+   ],
+   "withinScreenRadius": 240,
+   "observedMiss": 65,
+   "noTraceLongestL_R": [
+    0,
+    0
+   ],
+   "wristMm": {
+    "count": 251,
+    "median": 83.653,
+    "p90": 160.834,
+    "mean": 99.873,
+    "peak": 291.216
+   },
+   "wristInFrameMm": {
+    "count": 251,
+    "median": 83.653,
+    "p90": 160.834,
+    "mean": 99.873,
+    "peak": 291.216
+   },
+   "palmDeg": {
+    "count": 251,
+    "median": 16.85,
+    "p90": 24.474,
+    "mean": 17.331,
+    "peak": 59.034
+   },
+   "hingeDeg": {
+    "count": 2510,
+    "median": 11.699,
+    "p90": 30.174,
+    "mean": 15.081,
+    "peak": 81.986
+   },
+   "tipWorldMm": {
+    "count": 1255,
+    "median": 94.085,
+    "p90": 173.172,
+    "mean": 108.647,
+    "peak": 332.333
+   },
+   "jointLocalMm": {
+    "count": 3765,
+    "median": 19.367,
+    "p90": 39.9,
+    "mean": 22.614,
+    "peak": 125.264
+   },
+   "jointWorldMm": {
+    "count": 4016,
+    "median": 90.953,
+    "p90": 170.322,
+    "mean": 106.075,
+    "peak": 325.288
+   },
+   "reprojectionPx": {
+    "count": 4016,
+    "median": 59.311,
+    "p90": 104.933,
+    "mean": 78.97,
+    "peak": 577.213
+   },
+   "imageSpan": {
+    "count": 250,
+    "median": 428.843,
+    "p90": 520.243,
+    "mean": 410.427,
+    "peak": 542.348
+   },
+   "allTips": {
+    "hits": 522,
+    "n": 1320,
+    "hitPct": 39.545,
+    "on": 1255,
+    "missing": 65,
+    "estimatedHits": 71,
+    "measuredHits": 451,
+    "error": {
+     "count": 1255,
+     "median": 23.214,
+     "p90": 78.139,
+     "mean": 32.906,
+     "peak": 119.728
+    }
+   },
+   "inFrameTips": {
+    "hits": 522,
+    "n": 1265,
+    "hitPct": 41.265,
+    "on": 1253,
+    "missing": 12,
+    "estimatedHits": 71,
+    "measuredHits": 451,
+    "error": {
+     "count": 1253,
+     "median": 23.113,
+     "p90": 78.211,
+     "mean": 32.877,
+     "peak": 119.728
+    }
+   },
+   "outsideTips": {
+    "hits": 0,
+    "n": 55,
+    "hitPct": 0.0,
+    "on": 2,
+    "missing": 53,
+    "estimatedHits": 0,
+    "measuredHits": 0,
+    "error": {
+     "count": 2,
+     "median": 51.421,
+     "p90": 52.234,
+     "mean": 51.421,
+     "peak": 52.437
+    }
+   },
+   "fullyFramedTips": {
+    "hits": 521,
+    "n": 1250,
+    "hitPct": 41.68,
+    "on": 1250,
+    "missing": 0,
+    "estimatedHits": 71,
+    "measuredHits": 450,
+    "error": {
+     "count": 1250,
+     "median": 23.112,
+     "p90": 78.289,
+     "mean": 32.891,
+     "peak": 119.728
+    }
+   },
+   "itemCovered": {
+    "hits": 59,
+    "n": 453,
+    "hitPct": 13.024,
+    "on": 453,
+    "missing": 0,
+    "estimatedHits": 2,
+    "measuredHits": 57,
+    "error": {
+     "count": 453,
+     "median": 43.235,
+     "p90": 98.06,
+     "mean": 51.076,
+     "peak": 119.728
+    }
+   },
+   "itemClear": {
+    "hits": 463,
+    "n": 812,
+    "hitPct": 57.02,
+    "on": 800,
+    "missing": 12,
+    "estimatedHits": 69,
+    "measuredHits": 394,
+    "error": {
+     "count": 800,
+     "median": 18.022,
+     "p90": 36.744,
+     "mean": 22.572,
+     "peak": 115.676
+    }
+   },
+   "heavilyBlocked": {
+    "hits": 75,
+    "n": 290,
+    "hitPct": 25.862,
+    "on": 290,
+    "missing": 0,
+    "estimatedHits": 14,
+    "measuredHits": 61,
+    "error": {
+     "count": 290,
+     "median": 37.343,
+     "p90": 77.566,
+     "mean": 39.359,
+     "peak": 111.091
+    }
+   },
+   "heavyNT": 58,
+   "heavyMiss": 0,
+   "leftTips": {
+    "hits": 186,
+    "n": 660,
+    "hitPct": 28.182,
+    "on": 595,
+    "missing": 65,
+    "estimatedHits": 25,
+    "measuredHits": 161,
+    "error": {
+     "count": 595,
+     "median": 28.865,
+     "p90": 73.018,
+     "mean": 34.993,
+     "peak": 115.676
+    }
+   },
+   "rightTips": {
+    "hits": 336,
+    "n": 660,
+    "hitPct": 50.909,
+    "on": 660,
+    "missing": 0,
+    "estimatedHits": 46,
+    "measuredHits": 290,
+    "error": {
+     "count": 660,
+     "median": 19.643,
+     "p90": 89.083,
+     "mean": 31.025,
+     "peak": 119.728
+    }
+   },
+   "sharedTips": {
+    "hits": 481,
+    "n": 1110,
+    "hitPct": 43.333,
+    "on": 1110,
+    "missing": 0,
+    "estimatedHits": 49,
+    "measuredHits": 432,
+    "error": {
+     "count": 1110,
+     "median": 22.402,
+     "p90": 75.563,
+     "mean": 31.994,
+     "peak": 119.728
+    }
+   },
+   "sharedHinge": {
+    "count": 2220,
+    "median": 11.622,
+    "p90": 29.692,
+    "mean": 14.874,
+    "peak": 81.64
+   },
+   "sharedWrist": {
+    "count": 222,
+    "median": 83.356,
+    "p90": 151.35,
+    "mean": 99.147,
+    "peak": 291.216
+   },
+   "sharedPalm": {
+    "count": 222,
+    "median": 16.728,
+    "p90": 21.9,
+    "mean": 17.306,
+    "peak": 59.034
+   },
+   "sharedSpan": {
+    "count": 222,
+    "median": 428.843,
+    "p90": 520.454,
+    "mean": 408.768,
+    "peak": 542.348
+   },
+   "sharedHands": 222,
+   "localRotationDeg": {
+    "count": 3765,
+    "median": 17.561,
+    "p90": 32.989,
+    "mean": 19.324,
+    "peak": 82.008
+   },
+   "localOnShared": {
+    "count": 3330,
+    "median": 17.619,
+    "p90": 32.668,
+    "mean": 19.336,
+    "peak": 81.719
+   },
+   "fingers": {
+    "thumb": {
+     "hits": 140,
+     "n": 264,
+     "hitPct": 53.03,
+     "on": 251,
+     "missing": 13,
+     "estimatedHits": 32,
+     "measuredHits": 108,
+     "error": {
+      "count": 251,
+      "median": 18.289,
+      "p90": 36.039,
+      "mean": 21.661,
+      "peak": 108.912
+     }
+    },
+    "index": {
+     "hits": 41,
+     "n": 264,
+     "hitPct": 15.53,
+     "on": 251,
+     "missing": 13,
+     "estimatedHits": 4,
+     "measuredHits": 37,
+     "error": {
+      "count": 251,
+      "median": 52.285,
+      "p90": 106.35,
+      "mean": 59.771,
+      "peak": 119.728
+     }
+    },
+    "middle": {
+     "hits": 161,
+     "n": 264,
+     "hitPct": 60.985,
+     "on": 251,
+     "missing": 13,
+     "estimatedHits": 18,
+     "measuredHits": 143,
+     "error": {
+      "count": 251,
+      "median": 16.39,
+      "p90": 42.558,
+      "mean": 23.169,
+      "peak": 115.004
+     }
+    },
+    "ring": {
+     "hits": 122,
+     "n": 264,
+     "hitPct": 46.212,
+     "on": 251,
+     "missing": 13,
+     "estimatedHits": 1,
+     "measuredHits": 121,
+     "error": {
+      "count": 251,
+      "median": 20.909,
+      "p90": 52.879,
+      "mean": 26.62,
+      "peak": 115.676
+     }
+    },
+    "little": {
+     "hits": 58,
+     "n": 264,
+     "hitPct": 21.97,
+     "on": 251,
+     "missing": 13,
+     "estimatedHits": 16,
+     "measuredHits": 42,
+     "error": {
+      "count": 251,
+      "median": 30.375,
+      "p90": 52.621,
+      "mean": 33.311,
+      "peak": 98.0
+     }
+    }
+   },
+   "commonFrameTips": {
+    "hits": 481,
+    "n": 1110,
+    "hitPct": 43.333,
+    "on": 1110,
+    "missing": 0,
+    "estimatedHits": 49,
+    "measuredHits": 432,
+    "error": {
+     "count": 1110,
+     "median": 22.402,
+     "p90": 75.563,
+     "mean": 31.994,
+     "peak": 119.728
+    }
+   }
+  },
+  "Pistol90": {
+   "frames": 120,
+   "handFrames": 240,
+   "allInside": 87,
+   "allInsidePct": 72.5,
+   "bothTracked": 98,
+   "noOutput": 0,
+   "anyHand": 120,
+   "inside": 210,
+   "insideHandsL_R": [
+    90,
+    120
+   ],
+   "fullyInsideHands": 207,
+   "inFramePoints": 4551,
+   "points": 5040,
+   "wristPresentInSource": 210,
+   "tracked": 218,
+   "trackedL_R": [
+    98,
+    120
+   ],
+   "direct": 172,
+   "inferred": 46,
+   "outsideTracked": 8,
+   "miss": 0,
+   "missPct": 0.0,
+   "coveragePct": 100.0,
+   "missL_R": [
+    0,
+    0
+   ],
+   "withinScreenRadius": 209,
+   "observedMiss": 46,
+   "noTraceLongestL_R": [
+    0,
+    0
+   ],
+   "wristMm": {
+    "count": 218,
+    "median": 75.065,
+    "p90": 137.193,
+    "mean": 83.921,
+    "peak": 150.848
+   },
+   "wristInFrameMm": {
+    "count": 210,
+    "median": 75.205,
+    "p90": 136.8,
+    "mean": 84.912,
+    "peak": 150.848
+   },
+   "palmDeg": {
+    "count": 218,
+    "median": 11.654,
+    "p90": 19.09,
+    "mean": 13.461,
+    "peak": 65.617
+   },
+   "hingeDeg": {
+    "count": 2180,
+    "median": 10.703,
+    "p90": 25.14,
+    "mean": 12.82,
+    "peak": 65.855
+   },
+   "tipWorldMm": {
+    "count": 1090,
+    "median": 83.092,
+    "p90": 126.779,
+    "mean": 84.961,
+    "peak": 189.452
+   },
+   "jointLocalMm": {
+    "count": 3270,
+    "median": 17.876,
+    "p90": 43.186,
+    "mean": 21.634,
+    "peak": 100.922
+   },
+   "jointWorldMm": {
+    "count": 3488,
+    "median": 83.648,
+    "p90": 132.808,
+    "mean": 87.037,
+    "peak": 168.81
+   },
+   "reprojectionPx": {
+    "count": 3488,
+    "median": 111.532,
+    "p90": 214.002,
+    "mean": 123.512,
+    "peak": 672.534
+   },
+   "imageSpan": {
+    "count": 207,
+    "median": 729.22,
+    "p90": 1051.944,
+    "mean": 765.918,
+    "peak": 1229.845
+   },
+   "allTips": {
+    "hits": 337,
+    "n": 1200,
+    "hitPct": 28.083,
+    "on": 1090,
+    "missing": 110,
+    "estimatedHits": 47,
+    "measuredHits": 290,
+    "error": {
+     "count": 1090,
+     "median": 28.633,
+     "p90": 65.425,
+     "mean": 33.819,
+     "peak": 108.414
+    }
+   },
+   "inFrameTips": {
+    "hits": 336,
+    "n": 1089,
+    "hitPct": 30.854,
+    "on": 1085,
+    "missing": 4,
+    "estimatedHits": 47,
+    "measuredHits": 289,
+    "error": {
+     "count": 1085,
+     "median": 28.424,
+     "p90": 65.442,
+     "mean": 33.81,
+     "peak": 108.414
+    }
+   },
+   "outsideTips": {
+    "hits": 1,
+    "n": 111,
+    "hitPct": 0.901,
+    "on": 5,
+    "missing": 106,
+    "estimatedHits": 0,
+    "measuredHits": 1,
+    "error": {
+     "count": 5,
+     "median": 33.194,
+     "p90": 52.258,
+     "mean": 35.858,
+     "peak": 55.646
+    }
+   },
+   "fullyFramedTips": {
+    "hits": 318,
+    "n": 1035,
+    "hitPct": 30.725,
+    "on": 1035,
+    "missing": 0,
+    "estimatedHits": 47,
+    "measuredHits": 271,
+    "error": {
+     "count": 1035,
+     "median": 28.833,
+     "p90": 65.943,
+     "mean": 34.273,
+     "peak": 108.414
+    }
+   },
+   "itemCovered": {
+    "hits": 86,
+    "n": 477,
+    "hitPct": 18.029,
+    "on": 477,
+    "missing": 0,
+    "estimatedHits": 18,
+    "measuredHits": 68,
+    "error": {
+     "count": 477,
+     "median": 36.525,
+     "p90": 64.486,
+     "mean": 39.286,
+     "peak": 108.414
+    }
+   },
+   "itemClear": {
+    "hits": 250,
+    "n": 612,
+    "hitPct": 40.85,
+    "on": 608,
+    "missing": 4,
+    "estimatedHits": 29,
+    "measuredHits": 221,
+    "error": {
+     "count": 608,
+     "median": 23.056,
+     "p90": 65.641,
+     "mean": 29.513,
+     "peak": 100.677
+    }
+   },
+   "heavilyBlocked": {
+    "hits": 155,
+    "n": 520,
+    "hitPct": 29.808,
+    "on": 520,
+    "missing": 0,
+    "estimatedHits": 27,
+    "measuredHits": 128,
+    "error": {
+     "count": 520,
+     "median": 28.915,
+     "p90": 60.15,
+     "mean": 33.745,
+     "peak": 99.028
+    }
+   },
+   "heavyNT": 104,
+   "heavyMiss": 0,
+   "leftTips": {
+    "hits": 163,
+    "n": 600,
+    "hitPct": 27.167,
+    "on": 490,
+    "missing": 110,
+    "estimatedHits": 22,
+    "measuredHits": 141,
+    "error": {
+     "count": 490,
+     "median": 25.694,
+     "p90": 58.885,
+     "mean": 30.229,
+     "peak": 108.414
+    }
+   },
+   "rightTips": {
+    "hits": 174,
+    "n": 600,
+    "hitPct": 29.0,
+    "on": 600,
+    "missing": 0,
+    "estimatedHits": 25,
+    "measuredHits": 149,
+    "error": {
+     "count": 600,
+     "median": 31.751,
+     "p90": 67.099,
+     "mean": 36.751,
+     "peak": 99.028
+    }
+   },
+   "sharedTips": {
+    "hits": 318,
+    "n": 1035,
+    "hitPct": 30.725,
+    "on": 1035,
+    "missing": 0,
+    "estimatedHits": 47,
+    "measuredHits": 271,
+    "error": {
+     "count": 1035,
+     "median": 28.833,
+     "p90": 65.943,
+     "mean": 34.273,
+     "peak": 108.414
+    }
+   },
+   "sharedHinge": {
+    "count": 2070,
+    "median": 10.821,
+    "p90": 25.348,
+    "mean": 13.015,
+    "peak": 65.855
+   },
+   "sharedWrist": {
+    "count": 207,
+    "median": 75.525,
+    "p90": 137.389,
+    "mean": 85.504,
+    "peak": 150.848
+   },
+   "sharedPalm": {
+    "count": 207,
+    "median": 11.496,
+    "p90": 18.69,
+    "mean": 13.411,
+    "peak": 65.617
+   },
+   "sharedSpan": {
+    "count": 207,
+    "median": 729.22,
+    "p90": 1051.944,
+    "mean": 765.918,
+    "peak": 1229.845
+   },
+   "sharedHands": 207,
+   "localRotationDeg": {
+    "count": 3270,
+    "median": 15.589,
+    "p90": 36.821,
+    "mean": 18.707,
+    "peak": 82.81
+   },
+   "localOnShared": {
+    "count": 3105,
+    "median": 15.714,
+    "p90": 37.322,
+    "mean": 18.937,
+    "peak": 82.81
+   },
+   "fingers": {
+    "thumb": {
+     "hits": 128,
+     "n": 240,
+     "hitPct": 53.333,
+     "on": 218,
+     "missing": 22,
+     "estimatedHits": 14,
+     "measuredHits": 114,
+     "error": {
+      "count": 218,
+      "median": 17.449,
+      "p90": 38.241,
+      "mean": 21.424,
+      "peak": 108.414
+     }
+    },
+    "index": {
+     "hits": 51,
+     "n": 240,
+     "hitPct": 21.25,
+     "on": 218,
+     "missing": 22,
+     "estimatedHits": 13,
+     "measuredHits": 38,
+     "error": {
+      "count": 218,
+      "median": 29.129,
+      "p90": 64.567,
+      "mean": 34.476,
+      "peak": 81.044
+     }
+    },
+    "middle": {
+     "hits": 69,
+     "n": 240,
+     "hitPct": 28.75,
+     "on": 218,
+     "missing": 22,
+     "estimatedHits": 9,
+     "measuredHits": 60,
+     "error": {
+      "count": 218,
+      "median": 25.436,
+      "p90": 67.345,
+      "mean": 32.102,
+      "peak": 84.695
+     }
+    },
+    "ring": {
+     "hits": 59,
+     "n": 240,
+     "hitPct": 24.583,
+     "on": 218,
+     "missing": 22,
+     "estimatedHits": 8,
+     "measuredHits": 51,
+     "error": {
+      "count": 218,
+      "median": 32.77,
+      "p90": 83.588,
+      "mean": 39.628,
+      "peak": 100.677
+     }
+    },
+    "little": {
+     "hits": 30,
+     "n": 240,
+     "hitPct": 12.5,
+     "on": 218,
+     "missing": 22,
+     "estimatedHits": 3,
+     "measuredHits": 27,
+     "error": {
+      "count": 218,
+      "median": 40.297,
+      "p90": 65.114,
+      "mean": 41.465,
+      "peak": 78.064
+     }
+    }
+   },
+   "commonFrameTips": {
+    "hits": 318,
+    "n": 1035,
+    "hitPct": 30.725,
+    "on": 1035,
+    "missing": 0,
+    "estimatedHits": 47,
+    "measuredHits": 271,
+    "error": {
+     "count": 1035,
+     "median": 28.833,
+     "p90": 65.943,
+     "mean": 34.273,
+     "peak": 108.414
+    }
+   }
+  },
+  "Pistol110": {
+   "frames": 120,
+   "handFrames": 240,
+   "allInside": 99,
+   "allInsidePct": 82.5,
+   "bothTracked": 104,
+   "noOutput": 0,
+   "anyHand": 120,
+   "inside": 220,
+   "insideHandsL_R": [
+    100,
+    120
+   ],
+   "fullyInsideHands": 219,
+   "inFramePoints": 4691,
+   "points": 5040,
+   "wristPresentInSource": 220,
+   "tracked": 224,
+   "trackedL_R": [
+    104,
+    120
+   ],
+   "direct": 181,
+   "inferred": 43,
+   "outsideTracked": 5,
+   "miss": 1,
+   "missPct": 0.455,
+   "coveragePct": 99.545,
+   "missL_R": [
+    1,
+    0
+   ],
+   "withinScreenRadius": 212,
+   "observedMiss": 44,
+   "noTraceLongestL_R": [
+    1,
+    0
+   ],
+   "wristMm": {
+    "count": 224,
+    "median": 75.661,
+    "p90": 132.874,
+    "mean": 86.229,
+    "peak": 166.731
+   },
+   "wristInFrameMm": {
+    "count": 219,
+    "median": 76.34,
+    "p90": 134.195,
+    "mean": 87.094,
+    "peak": 166.731
+   },
+   "palmDeg": {
+    "count": 224,
+    "median": 11.858,
+    "p90": 23.413,
+    "mean": 14.951,
+    "peak": 76.108
+   },
+   "hingeDeg": {
+    "count": 2240,
+    "median": 10.669,
+    "p90": 26.404,
+    "mean": 12.708,
+    "peak": 61.462
+   },
+   "tipWorldMm": {
+    "count": 1120,
+    "median": 84.203,
+    "p90": 131.068,
+    "mean": 89.297,
+    "peak": 192.854
+   },
+   "jointLocalMm": {
+    "count": 3360,
+    "median": 18.057,
+    "p90": 49.125,
+    "mean": 23.732,
+    "peak": 139.413
+   },
+   "jointWorldMm": {
+    "count": 3584,
+    "median": 84.992,
+    "p90": 132.074,
+    "mean": 90.899,
+    "peak": 197.267
+   },
+   "reprojectionPx": {
+    "count": 3584,
+    "median": 79.704,
+    "p90": 167.409,
+    "mean": 103.924,
+    "peak": 1262.728
+   },
+   "imageSpan": {
+    "count": 219,
+    "median": 524.007,
+    "p90": 767.855,
+    "mean": 547.67,
+    "peak": 861.147
+   },
+   "allTips": {
+    "hits": 323,
+    "n": 1200,
+    "hitPct": 26.917,
+    "on": 1120,
+    "missing": 80,
+    "estimatedHits": 34,
+    "measuredHits": 289,
+    "error": {
+     "count": 1120,
+     "median": 29.677,
+     "p90": 72.117,
+     "mean": 37.021,
+     "peak": 135.099
+    }
+   },
+   "inFrameTips": {
+    "hits": 322,
+    "n": 1113,
+    "hitPct": 28.931,
+    "on": 1109,
+    "missing": 4,
+    "estimatedHits": 34,
+    "measuredHits": 288,
+    "error": {
+     "count": 1109,
+     "median": 29.645,
+     "p90": 72.214,
+     "mean": 36.955,
+     "peak": 135.099
+    }
+   },
+   "outsideTips": {
+    "hits": 1,
+    "n": 87,
+    "hitPct": 1.149,
+    "on": 11,
+    "missing": 76,
+    "estimatedHits": 0,
+    "measuredHits": 1,
+    "error": {
+     "count": 11,
+     "median": 52.422,
+     "p90": 61.827,
+     "mean": 43.727,
+     "peak": 66.629
+    }
+   },
+   "fullyFramedTips": {
+    "hits": 320,
+    "n": 1095,
+    "hitPct": 29.224,
+    "on": 1095,
+    "missing": 0,
+    "estimatedHits": 34,
+    "measuredHits": 286,
+    "error": {
+     "count": 1095,
+     "median": 29.702,
+     "p90": 72.499,
+     "mean": 37.076,
+     "peak": 135.099
+    }
+   },
+   "itemCovered": {
+    "hits": 80,
+    "n": 477,
+    "hitPct": 16.771,
+    "on": 477,
+    "missing": 0,
+    "estimatedHits": 19,
+    "measuredHits": 61,
+    "error": {
+     "count": 477,
+     "median": 37.997,
+     "p90": 67.669,
+     "mean": 39.605,
+     "peak": 111.854
+    }
+   },
+   "itemClear": {
+    "hits": 242,
+    "n": 636,
+    "hitPct": 38.05,
+    "on": 632,
+    "missing": 4,
+    "estimatedHits": 15,
+    "measuredHits": 227,
+    "error": {
+     "count": 632,
+     "median": 24.441,
+     "p90": 85.836,
+     "mean": 34.955,
+     "peak": 135.099
+    }
+   },
+   "heavilyBlocked": {
+    "hits": 153,
+    "n": 520,
+    "hitPct": 29.423,
+    "on": 520,
+    "missing": 0,
+    "estimatedHits": 26,
+    "measuredHits": 127,
+    "error": {
+     "count": 520,
+     "median": 28.489,
+     "p90": 61.416,
+     "mean": 33.661,
+     "peak": 90.492
+    }
+   },
+   "heavyNT": 104,
+   "heavyMiss": 0,
+   "leftTips": {
+    "hits": 152,
+    "n": 600,
+    "hitPct": 25.333,
+    "on": 520,
+    "missing": 80,
+    "estimatedHits": 10,
+    "measuredHits": 142,
+    "error": {
+     "count": 520,
+     "median": 27.85,
+     "p90": 83.158,
+     "mean": 37.175,
+     "peak": 135.099
+    }
+   },
+   "rightTips": {
+    "hits": 171,
+    "n": 600,
+    "hitPct": 28.5,
+    "on": 600,
+    "missing": 0,
+    "estimatedHits": 24,
+    "measuredHits": 147,
+    "error": {
+     "count": 600,
+     "median": 32.99,
+     "p90": 69.165,
+     "mean": 36.888,
+     "peak": 90.492
+    }
+   },
+   "sharedTips": {
+    "hits": 293,
+    "n": 1035,
+    "hitPct": 28.309,
+    "on": 1035,
+    "missing": 0,
+    "estimatedHits": 34,
+    "measuredHits": 259,
+    "error": {
+     "count": 1035,
+     "median": 30.363,
+     "p90": 70.863,
+     "mean": 36.723,
+     "peak": 117.8
+    }
+   },
+   "sharedHinge": {
+    "count": 2070,
+    "median": 10.678,
+    "p90": 26.229,
+    "mean": 12.671,
+    "peak": 61.462
+   },
+   "sharedWrist": {
+    "count": 207,
+    "median": 76.395,
+    "p90": 131.412,
+    "mean": 87.143,
+    "peak": 154.208
+   },
+   "sharedPalm": {
+    "count": 207,
+    "median": 11.713,
+    "p90": 21.991,
+    "mean": 14.509,
+    "peak": 76.108
+   },
+   "sharedSpan": {
+    "count": 207,
+    "median": 510.605,
+    "p90": 736.579,
+    "mean": 536.302,
+    "peak": 861.147
+   },
+   "sharedHands": 207,
+   "localRotationDeg": {
+    "count": 3360,
+    "median": 15.808,
+    "p90": 38.493,
+    "mean": 19.152,
+    "peak": 80.817
+   },
+   "localOnShared": {
+    "count": 3105,
+    "median": 15.802,
+    "p90": 38.666,
+    "mean": 19.157,
+    "peak": 80.817
+   },
+   "fingers": {
+    "thumb": {
+     "hits": 134,
+     "n": 240,
+     "hitPct": 55.833,
+     "on": 224,
+     "missing": 16,
+     "estimatedHits": 14,
+     "measuredHits": 120,
+     "error": {
+      "count": 224,
+      "median": 16.0,
+      "p90": 40.336,
+      "mean": 21.854,
+      "peak": 111.854
+     }
+    },
+    "index": {
+     "hits": 51,
+     "n": 240,
+     "hitPct": 21.25,
+     "on": 224,
+     "missing": 16,
+     "estimatedHits": 10,
+     "measuredHits": 41,
+     "error": {
+      "count": 224,
+      "median": 28.826,
+      "p90": 69.593,
+      "mean": 36.688,
+      "peak": 133.532
+     }
+    },
+    "middle": {
+     "hits": 67,
+     "n": 240,
+     "hitPct": 27.917,
+     "on": 224,
+     "missing": 16,
+     "estimatedHits": 9,
+     "measuredHits": 58,
+     "error": {
+      "count": 224,
+      "median": 27.023,
+      "p90": 72.231,
+      "mean": 35.441,
+      "peak": 135.099
+     }
+    },
+    "ring": {
+     "hits": 50,
+     "n": 240,
+     "hitPct": 20.833,
+     "on": 224,
+     "missing": 16,
+     "estimatedHits": 1,
+     "measuredHits": 49,
+     "error": {
+      "count": 224,
+      "median": 38.586,
+      "p90": 88.529,
+      "mean": 44.759,
+      "peak": 134.765
+     }
+    },
+    "little": {
+     "hits": 21,
+     "n": 240,
+     "hitPct": 8.75,
+     "on": 224,
+     "missing": 16,
+     "estimatedHits": 0,
+     "measuredHits": 21,
+     "error": {
+      "count": 224,
+      "median": 45.128,
+      "p90": 69.863,
+      "mean": 46.364,
+      "peak": 115.304
+     }
+    }
+   },
+   "commonFrameTips": {
+    "hits": 293,
+    "n": 1035,
+    "hitPct": 28.309,
+    "on": 1035,
+    "missing": 0,
+    "estimatedHits": 34,
+    "measuredHits": 259,
+    "error": {
+     "count": 1035,
+     "median": 30.363,
+     "p90": 70.863,
+     "mean": 36.723,
+     "peak": 117.8
+    }
+   }
+  },
+  "Pistol130": {
+   "frames": 120,
+   "handFrames": 240,
+   "allInside": 110,
+   "allInsidePct": 91.667,
+   "bothTracked": 120,
+   "noOutput": 0,
+   "anyHand": 120,
+   "inside": 236,
+   "insideHandsL_R": [
+    116,
+    120
+   ],
+   "fullyInsideHands": 230,
+   "inFramePoints": 4957,
+   "points": 5040,
+   "wristPresentInSource": 240,
+   "tracked": 240,
+   "trackedL_R": [
+    120,
+    120
+   ],
+   "direct": 167,
+   "inferred": 73,
+   "outsideTracked": 4,
+   "miss": 0,
+   "missPct": 0.0,
+   "coveragePct": 100.0,
+   "missL_R": [
+    0,
+    0
+   ],
+   "withinScreenRadius": 234,
+   "observedMiss": 69,
+   "noTraceLongestL_R": [
+    0,
+    0
+   ],
+   "wristMm": {
+    "count": 240,
+    "median": 79.647,
+    "p90": 156.411,
+    "mean": 96.586,
+    "peak": 224.409
+   },
+   "wristInFrameMm": {
+    "count": 236,
+    "median": 79.548,
+    "p90": 153.262,
+    "mean": 94.659,
+    "peak": 224.409
+   },
+   "palmDeg": {
+    "count": 240,
+    "median": 12.438,
+    "p90": 24.753,
+    "mean": 15.435,
+    "peak": 57.285
+   },
+   "hingeDeg": {
+    "count": 2400,
+    "median": 11.249,
+    "p90": 26.019,
+    "mean": 12.918,
+    "peak": 57.278
+   },
+   "tipWorldMm": {
+    "count": 1200,
+    "median": 88.277,
+    "p90": 153.296,
+    "mean": 100.209,
+    "peak": 323.96
+   },
+   "jointLocalMm": {
+    "count": 3600,
+    "median": 18.691,
+    "p90": 57.222,
+    "mean": 26.394,
+    "peak": 132.595
+   },
+   "jointWorldMm": {
+    "count": 3840,
+    "median": 88.281,
+    "p90": 154.127,
+    "mean": 101.685,
+    "peak": 318.561
+   },
+   "reprojectionPx": {
+    "count": 3840,
+    "median": 53.911,
+    "p90": 154.103,
+    "mean": 84.655,
+    "peak": 736.353
+   },
+   "imageSpan": {
+    "count": 230,
+    "median": 354.291,
+    "p90": 511.341,
+    "mean": 367.475,
+    "peak": 573.486
+   },
+   "allTips": {
+    "hits": 328,
+    "n": 1200,
+    "hitPct": 27.333,
+    "on": 1200,
+    "missing": 0,
+    "estimatedHits": 40,
+    "measuredHits": 288,
+    "error": {
+     "count": 1200,
+     "median": 30.936,
+     "p90": 78.86,
+     "mean": 39.727,
+     "peak": 139.388
+    }
+   },
+   "inFrameTips": {
+    "hits": 328,
+    "n": 1167,
+    "hitPct": 28.106,
+    "on": 1167,
+    "missing": 0,
+    "estimatedHits": 40,
+    "measuredHits": 288,
+    "error": {
+     "count": 1167,
+     "median": 30.034,
+     "p90": 71.631,
+     "mean": 37.617,
+     "peak": 136.637
+    }
+   },
+   "outsideTips": {
+    "hits": 0,
+    "n": 33,
+    "hitPct": 0.0,
+    "on": 33,
+    "missing": 0,
+    "estimatedHits": 0,
+    "measuredHits": 0,
+    "error": {
+     "count": 33,
+     "median": 111.759,
+     "p90": 136.35,
+     "mean": 114.347,
+     "peak": 139.388
+    }
+   },
+   "fullyFramedTips": {
+    "hits": 328,
+    "n": 1150,
+    "hitPct": 28.522,
+    "on": 1150,
+    "missing": 0,
+    "estimatedHits": 40,
+    "measuredHits": 288,
+    "error": {
+     "count": 1150,
+     "median": 29.65,
+     "p90": 70.419,
+     "mean": 36.552,
+     "peak": 129.892
+    }
+   },
+   "itemCovered": {
+    "hits": 72,
+    "n": 477,
+    "hitPct": 15.094,
+    "on": 477,
+    "missing": 0,
+    "estimatedHits": 14,
+    "measuredHits": 58,
+    "error": {
+     "count": 477,
+     "median": 37.732,
+     "p90": 67.706,
+     "mean": 40.182,
+     "peak": 89.457
+    }
+   },
+   "itemClear": {
+    "hits": 256,
+    "n": 690,
+    "hitPct": 37.101,
+    "on": 690,
+    "missing": 0,
+    "estimatedHits": 26,
+    "measuredHits": 230,
+    "error": {
+     "count": 690,
+     "median": 25.174,
+     "p90": 83.92,
+     "mean": 35.844,
+     "peak": 136.637
+    }
+   },
+   "heavilyBlocked": {
+    "hits": 136,
+    "n": 520,
+    "hitPct": 26.154,
+    "on": 520,
+    "missing": 0,
+    "estimatedHits": 31,
+    "measuredHits": 105,
+    "error": {
+     "count": 520,
+     "median": 32.021,
+     "p90": 64.57,
+     "mean": 35.965,
+     "peak": 89.457
+    }
+   },
+   "heavyNT": 104,
+   "heavyMiss": 0,
+   "leftTips": {
+    "hits": 178,
+    "n": 600,
+    "hitPct": 29.667,
+    "on": 600,
+    "missing": 0,
+    "estimatedHits": 10,
+    "measuredHits": 168,
+    "error": {
+     "count": 600,
+     "median": 27.868,
+     "p90": 98.984,
+     "mean": 40.352,
+     "peak": 139.388
+    }
+   },
+   "rightTips": {
+    "hits": 150,
+    "n": 600,
+    "hitPct": 25.0,
+    "on": 600,
+    "missing": 0,
+    "estimatedHits": 30,
+    "measuredHits": 120,
+    "error": {
+     "count": 600,
+     "median": 35.341,
+     "p90": 69.551,
+     "mean": 39.102,
+     "peak": 97.267
+    }
+   },
+   "sharedTips": {
+    "hits": 307,
+    "n": 1035,
+    "hitPct": 29.662,
+    "on": 1035,
+    "missing": 0,
+    "estimatedHits": 40,
+    "measuredHits": 267,
+    "error": {
+     "count": 1035,
+     "median": 28.784,
+     "p90": 67.799,
+     "mean": 34.73,
+     "peak": 112.87
+    }
+   },
+   "sharedHinge": {
+    "count": 2070,
+    "median": 11.283,
+    "p90": 25.838,
+    "mean": 12.863,
+    "peak": 57.278
+   },
+   "sharedWrist": {
+    "count": 207,
+    "median": 79.167,
+    "p90": 137.171,
+    "mean": 90.727,
+    "peak": 163.385
+   },
+   "sharedPalm": {
+    "count": 207,
+    "median": 12.095,
+    "p90": 18.591,
+    "mean": 13.014,
+    "peak": 47.345
+   },
+   "sharedSpan": {
+    "count": 207,
+    "median": 340.041,
+    "p90": 490.53,
+    "mean": 357.153,
+    "peak": 573.486
+   },
+   "sharedHands": 207,
+   "localRotationDeg": {
+    "count": 3600,
+    "median": 15.954,
+    "p90": 36.133,
+    "mean": 18.81,
+    "peak": 76.568
+   },
+   "localOnShared": {
+    "count": 3105,
+    "median": 16.169,
+    "p90": 35.916,
+    "mean": 18.921,
+    "peak": 76.568
+   },
+   "fingers": {
+    "thumb": {
+     "hits": 126,
+     "n": 240,
+     "hitPct": 52.5,
+     "on": 240,
+     "missing": 0,
+     "estimatedHits": 15,
+     "measuredHits": 111,
+     "error": {
+      "count": 240,
+      "median": 17.87,
+      "p90": 43.135,
+      "mean": 23.816,
+      "peak": 98.791
+     }
+    },
+    "index": {
+     "hits": 48,
+     "n": 240,
+     "hitPct": 20.0,
+     "on": 240,
+     "missing": 0,
+     "estimatedHits": 13,
+     "measuredHits": 35,
+     "error": {
+      "count": 240,
+      "median": 31.516,
+      "p90": 77.968,
+      "mean": 40.543,
+      "peak": 136.637
+     }
+    },
+    "middle": {
+     "hits": 58,
+     "n": 240,
+     "hitPct": 24.167,
+     "on": 240,
+     "missing": 0,
+     "estimatedHits": 1,
+     "measuredHits": 57,
+     "error": {
+      "count": 240,
+      "median": 29.209,
+      "p90": 74.165,
+      "mean": 40.103,
+      "peak": 139.388
+     }
+    },
+    "ring": {
+     "hits": 66,
+     "n": 240,
+     "hitPct": 27.5,
+     "on": 240,
+     "missing": 0,
+     "estimatedHits": 11,
+     "measuredHits": 55,
+     "error": {
+      "count": 240,
+      "median": 39.414,
+      "p90": 92.303,
+      "mean": 47.008,
+      "peak": 135.501
+     }
+    },
+    "little": {
+     "hits": 30,
+     "n": 240,
+     "hitPct": 12.5,
+     "on": 240,
+     "missing": 0,
+     "estimatedHits": 0,
+     "measuredHits": 30,
+     "error": {
+      "count": 240,
+      "median": 43.767,
+      "p90": 73.822,
+      "mean": 47.164,
+      "peak": 111.759
+     }
+    }
+   },
+   "commonFrameTips": {
+    "hits": 307,
+    "n": 1035,
+    "hitPct": 29.662,
+    "on": 1035,
+    "missing": 0,
+    "estimatedHits": 40,
+    "measuredHits": 267,
+    "error": {
+     "count": 1035,
+     "median": 28.784,
+     "p90": 67.799,
+     "mean": 34.73,
+     "peak": 112.87
+    }
+   }
+  }
+ },
+ "views": {
+  "90": {
+   "frames": 252,
+   "handFrames": 504,
+   "allInside": 177,
+   "allInsidePct": 70.238,
+   "bothTracked": 208,
+   "noOutput": 0,
+   "anyHand": 252,
+   "inside": 432,
+   "insideHandsL_R": [
+    193,
+    239
+   ],
+   "fullyInsideHands": 429,
+   "inFramePoints": 9646,
+   "points": 10584,
+   "wristPresentInSource": 432,
+   "tracked": 460,
+   "trackedL_R": [
+    211,
+    249
+   ],
+   "direct": 372,
+   "inferred": 88,
+   "outsideTracked": 28,
+   "miss": 0,
+   "missPct": 0.0,
+   "coveragePct": 100.0,
+   "missL_R": [
+    0,
+    0
+   ],
+   "withinScreenRadius": 410,
+   "observedMiss": 79,
+   "noTraceLongestL_R": [
+    0,
+    0
+   ],
+   "wristMm": {
+    "count": 460,
+    "median": 75.065,
+    "p90": 141.693,
+    "mean": 88.006,
+    "peak": 310.227
+   },
+   "wristInFrameMm": {
+    "count": 432,
+    "median": 75.205,
+    "p90": 139.737,
+    "mean": 88.411,
+    "peak": 310.227
+   },
+   "palmDeg": {
+    "count": 460,
+    "median": 13.914,
+    "p90": 24.37,
+    "mean": 16.582,
+    "peak": 65.617
+   },
+   "hingeDeg": {
+    "count": 4600,
+    "median": 11.26,
+    "p90": 27.044,
+    "mean": 13.955,
+    "peak": 84.86
+   },
+   "tipWorldMm": {
+    "count": 2300,
+    "median": 85.115,
+    "p90": 141.586,
+    "mean": 92.611,
+    "peak": 322.743
+   },
+   "jointLocalMm": {
+    "count": 6900,
+    "median": 18.886,
+    "p90": 45.951,
+    "mean": 23.121,
+    "peak": 117.873
+   },
+   "jointWorldMm": {
+    "count": 7360,
+    "median": 84.6,
+    "p90": 138.572,
+    "mean": 92.197,
+    "peak": 336.808
+   },
+   "reprojectionPx": {
+    "count": 7360,
+    "median": 121.567,
+    "p90": 235.09,
+    "mean": 153.717,
+    "peak": 1314.305
+   },
+   "imageSpan": {
+    "count": 429,
+    "median": 816.554,
+    "p90": 1112.95,
+    "mean": 823.197,
+    "peak": 1229.845
+   },
+   "allTips": {
+    "hits": 804,
+    "n": 2520,
+    "hitPct": 31.905,
+    "on": 2300,
+    "missing": 220,
+    "estimatedHits": 62,
+    "measuredHits": 742,
+    "error": {
+     "count": 2300,
+     "median": 26.793,
+     "p90": 69.463,
+     "mean": 34.23,
+     "peak": 145.667
+    }
+   },
+   "inFrameTips": {
+    "hits": 801,
+    "n": 2307,
+    "hitPct": 34.72,
+    "on": 2286,
+    "missing": 21,
+    "estimatedHits": 62,
+    "measuredHits": 739,
+    "error": {
+     "count": 2286,
+     "median": 26.698,
+     "p90": 69.579,
+     "mean": 34.228,
+     "peak": 145.667
+    }
+   },
+   "outsideTips": {
+    "hits": 3,
+    "n": 213,
+    "hitPct": 1.408,
+    "on": 14,
+    "missing": 199,
+    "estimatedHits": 0,
+    "measuredHits": 3,
+    "error": {
+     "count": 14,
+     "median": 32.955,
+     "p90": 53.525,
+     "mean": 34.579,
+     "peak": 58.009
+    }
+   },
+   "fullyFramedTips": {
+    "hits": 773,
+    "n": 2145,
+    "hitPct": 36.037,
+    "on": 2145,
+    "missing": 0,
+    "estimatedHits": 56,
+    "measuredHits": 717,
+    "error": {
+     "count": 2145,
+     "median": 26.5,
+     "p90": 69.378,
+     "mean": 33.916,
+     "peak": 145.667
+    }
+   },
+   "itemCovered": {
+    "hits": 134,
+    "n": 930,
+    "hitPct": 14.409,
+    "on": 927,
+    "missing": 3,
+    "estimatedHits": 20,
+    "measuredHits": 114,
+    "error": {
+     "count": 927,
+     "median": 39.42,
+     "p90": 82.934,
+     "mean": 45.014,
+     "peak": 145.667
+    }
+   },
+   "itemClear": {
+    "hits": 667,
+    "n": 1377,
+    "hitPct": 48.439,
+    "on": 1359,
+    "missing": 18,
+    "estimatedHits": 42,
+    "measuredHits": 625,
+    "error": {
+     "count": 1359,
+     "median": 20.363,
+     "p90": 58.804,
+     "mean": 26.87,
+     "peak": 108.51
+    }
+   },
+   "heavilyBlocked": {
+    "hits": 213,
+    "n": 810,
+    "hitPct": 26.296,
+    "on": 810,
+    "missing": 0,
+    "estimatedHits": 29,
+    "measuredHits": 184,
+    "error": {
+     "count": 810,
+     "median": 31.302,
+     "p90": 64.471,
+     "mean": 35.771,
+     "peak": 111.63
+    }
+   },
+   "heavyNT": 162,
+   "heavyMiss": 0,
+   "leftTips": {
+    "hits": 339,
+    "n": 1260,
+    "hitPct": 26.905,
+    "on": 1055,
+    "missing": 205,
+    "estimatedHits": 37,
+    "measuredHits": 302,
+    "error": {
+     "count": 1055,
+     "median": 28.083,
+     "p90": 68.501,
+     "mean": 33.443,
+     "peak": 108.51
+    }
+   },
+   "rightTips": {
+    "hits": 465,
+    "n": 1260,
+    "hitPct": 36.905,
+    "on": 1245,
+    "missing": 15,
+    "estimatedHits": 25,
+    "measuredHits": 440,
+    "error": {
+     "count": 1245,
+     "median": 25.707,
+     "p90": 74.315,
+     "mean": 34.897,
+     "peak": 145.667
+    }
+   },
+   "sharedTips": {
+    "hits": 773,
+    "n": 2145,
+    "hitPct": 36.037,
+    "on": 2145,
+    "missing": 0,
+    "estimatedHits": 56,
+    "measuredHits": 717,
+    "error": {
+     "count": 2145,
+     "median": 26.5,
+     "p90": 69.378,
+     "mean": 33.916,
+     "peak": 145.667
+    }
+   },
+   "sharedHinge": {
+    "count": 4290,
+    "median": 11.26,
+    "p90": 26.808,
+    "mean": 13.936,
+    "peak": 84.86
+   },
+   "sharedWrist": {
+    "count": 429,
+    "median": 75.328,
+    "p90": 139.902,
+    "mean": 88.721,
+    "peak": 310.227
+   },
+   "sharedPalm": {
+    "count": 429,
+    "median": 13.725,
+    "p90": 24.126,
+    "mean": 16.318,
+    "peak": 65.617
+   },
+   "sharedSpan": {
+    "count": 429,
+    "median": 816.554,
+    "p90": 1112.95,
+    "mean": 823.197,
+    "peak": 1229.845
+   },
+   "sharedHands": 429,
+   "localRotationDeg": {
+    "count": 6900,
+    "median": 16.293,
+    "p90": 33.885,
+    "mean": 18.848,
+    "peak": 84.939
+   },
+   "localOnShared": {
+    "count": 6435,
+    "median": 16.373,
+    "p90": 34.109,
+    "mean": 18.922,
+    "peak": 84.939
+   },
+   "fingers": {
+    "thumb": {
+     "hits": 244,
+     "n": 504,
+     "hitPct": 48.413,
+     "on": 460,
+     "missing": 44,
+     "estimatedHits": 18,
+     "measuredHits": 226,
+     "error": {
+      "count": 460,
+      "median": 19.046,
+      "p90": 43.805,
+      "mean": 24.151,
+      "peak": 108.51
+     }
+    },
+    "index": {
+     "hits": 79,
+     "n": 504,
+     "hitPct": 15.675,
+     "on": 460,
+     "missing": 44,
+     "estimatedHits": 14,
+     "measuredHits": 65,
+     "error": {
+      "count": 460,
+      "median": 42.769,
+      "p90": 98.619,
+      "mean": 48.928,
+      "peak": 145.667
+     }
+    },
+    "middle": {
+     "hits": 215,
+     "n": 504,
+     "hitPct": 42.659,
+     "on": 460,
+     "missing": 44,
+     "estimatedHits": 15,
+     "measuredHits": 200,
+     "error": {
+      "count": 460,
+      "median": 21.062,
+      "p90": 59.982,
+      "mean": 28.199,
+      "peak": 106.702
+     }
+    },
+    "ring": {
+     "hits": 188,
+     "n": 504,
+     "hitPct": 37.302,
+     "on": 460,
+     "missing": 44,
+     "estimatedHits": 11,
+     "measuredHits": 177,
+     "error": {
+      "count": 460,
+      "median": 23.737,
+      "p90": 75.013,
+      "mean": 32.309,
+      "peak": 105.329
+     }
+    },
+    "little": {
+     "hits": 78,
+     "n": 504,
+     "hitPct": 15.476,
+     "on": 460,
+     "missing": 44,
+     "estimatedHits": 4,
+     "measuredHits": 74,
+     "error": {
+      "count": 460,
+      "median": 32.888,
+      "p90": 63.883,
+      "mean": 37.561,
+      "peak": 89.616
+     }
+    }
+   },
+   "commonFrameTips": {
+    "hits": 773,
+    "n": 2145,
+    "hitPct": 36.037,
+    "on": 2145,
+    "missing": 0,
+    "estimatedHits": 56,
+    "measuredHits": 717,
+    "error": {
+     "count": 2145,
+     "median": 26.5,
+     "p90": 69.378,
+     "mean": 33.916,
+     "peak": 145.667
+    }
+   }
+  },
+  "110": {
+   "frames": 252,
+   "handFrames": 504,
+   "allInside": 213,
+   "allInsidePct": 84.524,
+   "bothTracked": 221,
+   "noOutput": 0,
+   "anyHand": 252,
+   "inside": 466,
+   "insideHandsL_R": [
+    214,
+    252
+   ],
+   "fullyInsideHands": 465,
+   "inFramePoints": 9886,
+   "points": 10584,
+   "wristPresentInSource": 466,
+   "tracked": 473,
+   "trackedL_R": [
+    226,
+    247
+   ],
+   "direct": 379,
+   "inferred": 94,
+   "outsideTracked": 13,
+   "miss": 6,
+   "missPct": 1.288,
+   "coveragePct": 98.712,
+   "missL_R": [
+    1,
+    5
+   ],
+   "withinScreenRadius": 435,
+   "observedMiss": 100,
+   "noTraceLongestL_R": [
+    1,
+    5
+   ],
+   "wristMm": {
+    "count": 473,
+    "median": 76.131,
+    "p90": 146.5,
+    "mean": 93.349,
+    "peak": 335.574
+   },
+   "wristInFrameMm": {
+    "count": 460,
+    "median": 76.094,
+    "p90": 144.09,
+    "mean": 90.91,
+    "peak": 300.232
+   },
+   "palmDeg": {
+    "count": 473,
+    "median": 13.664,
+    "p90": 28.706,
+    "mean": 17.22,
+    "peak": 76.108
+   },
+   "hingeDeg": {
+    "count": 4730,
+    "median": 11.283,
+    "p90": 28.932,
+    "mean": 14.134,
+    "peak": 81.774
+   },
+   "tipWorldMm": {
+    "count": 2365,
+    "median": 86.603,
+    "p90": 156.621,
+    "mean": 101.361,
+    "peak": 512.159
+   },
+   "jointLocalMm": {
+    "count": 7095,
+    "median": 18.912,
+    "p90": 50.244,
+    "mean": 24.62,
+    "peak": 173.97
+   },
+   "jointWorldMm": {
+    "count": 7568,
+    "median": 85.8,
+    "p90": 147.206,
+    "mean": 99.917,
+    "peak": 492.673
+   },
+   "reprojectionPx": {
+    "count": 7568,
+    "median": 85.128,
+    "p90": 183.857,
+    "mean": 151.42,
+    "peak": 6759.96
+   },
+   "imageSpan": {
+    "count": 465,
+    "median": 583.096,
+    "p90": 780.744,
+    "mean": 584.201,
+    "peak": 861.147
+   },
+   "allTips": {
+    "hits": 822,
+    "n": 2520,
+    "hitPct": 32.619,
+    "on": 2365,
+    "missing": 155,
+    "estimatedHits": 67,
+    "measuredHits": 755,
+    "error": {
+     "count": 2365,
+     "median": 27.322,
+     "p90": 79.094,
+     "mean": 36.736,
+     "peak": 186.729
+    }
+   },
+   "inFrameTips": {
+    "hits": 818,
+    "n": 2349,
+    "hitPct": 34.823,
+    "on": 2320,
+    "missing": 29,
+    "estimatedHits": 67,
+    "measuredHits": 751,
+    "error": {
+     "count": 2320,
+     "median": 27.007,
+     "p90": 75.848,
+     "mean": 35.463,
+     "peak": 135.644
+    }
+   },
+   "outsideTips": {
+    "hits": 4,
+    "n": 171,
+    "hitPct": 2.339,
+    "on": 45,
+    "missing": 126,
+    "estimatedHits": 0,
+    "measuredHits": 4,
+    "error": {
+     "count": 45,
+     "median": 103.017,
+     "p90": 178.916,
+     "mean": 102.353,
+     "peak": 186.729
+    }
+   },
+   "fullyFramedTips": {
+    "hits": 814,
+    "n": 2325,
+    "hitPct": 35.011,
+    "on": 2300,
+    "missing": 25,
+    "estimatedHits": 67,
+    "measuredHits": 747,
+    "error": {
+     "count": 2300,
+     "median": 27.026,
+     "p90": 75.848,
+     "mean": 35.457,
+     "peak": 135.644
+    }
+   },
+   "itemCovered": {
+    "hits": 134,
+    "n": 930,
+    "hitPct": 14.409,
+    "on": 925,
+    "missing": 5,
+    "estimatedHits": 20,
+    "measuredHits": 114,
+    "error": {
+     "count": 925,
+     "median": 38.826,
+     "p90": 87.591,
+     "mean": 45.023,
+     "peak": 135.644
+    }
+   },
+   "itemClear": {
+    "hits": 684,
+    "n": 1419,
+    "hitPct": 48.203,
+    "on": 1395,
+    "missing": 24,
+    "estimatedHits": 47,
+    "measuredHits": 637,
+    "error": {
+     "count": 1395,
+     "median": 20.334,
+     "p90": 67.018,
+     "mean": 29.125,
+     "peak": 135.099
+    }
+   },
+   "heavilyBlocked": {
+    "hits": 221,
+    "n": 810,
+    "hitPct": 27.284,
+    "on": 810,
+    "missing": 0,
+    "estimatedHits": 30,
+    "measuredHits": 191,
+    "error": {
+     "count": 810,
+     "median": 32.812,
+     "p90": 65.815,
+     "mean": 35.994,
+     "peak": 120.078
+    }
+   },
+   "heavyNT": 162,
+   "heavyMiss": 0,
+   "leftTips": {
+    "hits": 330,
+    "n": 1260,
+    "hitPct": 26.19,
+    "on": 1130,
+    "missing": 130,
+    "estimatedHits": 31,
+    "measuredHits": 299,
+    "error": {
+     "count": 1130,
+     "median": 30.073,
+     "p90": 88.296,
+     "mean": 39.537,
+     "peak": 186.729
+    }
+   },
+   "rightTips": {
+    "hits": 492,
+    "n": 1260,
+    "hitPct": 39.048,
+    "on": 1235,
+    "missing": 25,
+    "estimatedHits": 36,
+    "measuredHits": 456,
+    "error": {
+     "count": 1235,
+     "median": 24.65,
+     "p90": 70.515,
+     "mean": 34.173,
+     "peak": 135.644
+    }
+   },
+   "sharedTips": {
+    "hits": 764,
+    "n": 2145,
+    "hitPct": 35.618,
+    "on": 2145,
+    "missing": 0,
+    "estimatedHits": 51,
+    "measuredHits": 713,
+    "error": {
+     "count": 2145,
+     "median": 26.978,
+     "p90": 72.138,
+     "mean": 34.717,
+     "peak": 135.445
+    }
+   },
+   "sharedHinge": {
+    "count": 4290,
+    "median": 11.139,
+    "p90": 27.636,
+    "mean": 13.788,
+    "peak": 81.774
+   },
+   "sharedWrist": {
+    "count": 429,
+    "median": 76.089,
+    "p90": 140.733,
+    "mean": 90.158,
+    "peak": 300.232
+   },
+   "sharedPalm": {
+    "count": 429,
+    "median": 13.557,
+    "p90": 23.71,
+    "mean": 16.436,
+    "peak": 76.108
+   },
+   "sharedSpan": {
+    "count": 429,
+    "median": 571.757,
+    "p90": 779.296,
+    "mean": 576.408,
+    "peak": 861.147
+   },
+   "sharedHands": 429,
+   "localRotationDeg": {
+    "count": 7095,
+    "median": 16.682,
+    "p90": 36.162,
+    "mean": 19.358,
+    "peak": 81.851
+   },
+   "localOnShared": {
+    "count": 6435,
+    "median": 16.591,
+    "p90": 35.484,
+    "mean": 19.192,
+    "peak": 81.851
+   },
+   "fingers": {
+    "thumb": {
+     "hits": 279,
+     "n": 504,
+     "hitPct": 55.357,
+     "on": 473,
+     "missing": 31,
+     "estimatedHits": 28,
+     "measuredHits": 251,
+     "error": {
+      "count": 473,
+      "median": 17.988,
+      "p90": 42.542,
+      "mean": 23.212,
+      "peak": 111.854
+     }
+    },
+    "index": {
+     "hits": 88,
+     "n": 504,
+     "hitPct": 17.46,
+     "on": 473,
+     "missing": 31,
+     "estimatedHits": 16,
+     "measuredHits": 72,
+     "error": {
+      "count": 473,
+      "median": 40.586,
+      "p90": 102.391,
+      "mean": 50.033,
+      "peak": 181.829
+     }
+    },
+    "middle": {
+     "hits": 213,
+     "n": 504,
+     "hitPct": 42.262,
+     "on": 473,
+     "missing": 31,
+     "estimatedHits": 14,
+     "measuredHits": 199,
+     "error": {
+      "count": 473,
+      "median": 22.532,
+      "p90": 69.567,
+      "mean": 31.37,
+      "peak": 186.729
+     }
+    },
+    "ring": {
+     "hits": 172,
+     "n": 504,
+     "hitPct": 34.127,
+     "on": 473,
+     "missing": 31,
+     "estimatedHits": 4,
+     "measuredHits": 168,
+     "error": {
+      "count": 473,
+      "median": 28.11,
+      "p90": 87.559,
+      "mean": 37.526,
+      "peak": 175.343
+     }
+    },
+    "little": {
+     "hits": 70,
+     "n": 504,
+     "hitPct": 13.889,
+     "on": 473,
+     "missing": 31,
+     "estimatedHits": 5,
+     "measuredHits": 65,
+     "error": {
+      "count": 473,
+      "median": 34.79,
+      "p90": 69.867,
+      "mean": 41.54,
+      "peak": 161.171
+     }
+    }
+   },
+   "commonFrameTips": {
+    "hits": 764,
+    "n": 2145,
+    "hitPct": 35.618,
+    "on": 2145,
+    "missing": 0,
+    "estimatedHits": 51,
+    "measuredHits": 713,
+    "error": {
+     "count": 2145,
+     "median": 26.978,
+     "p90": 72.138,
+     "mean": 34.717,
+     "peak": 135.445
+    }
+   }
+  },
+  "130": {
+   "frames": 252,
+   "handFrames": 504,
+   "allInside": 228,
+   "allInsidePct": 90.476,
+   "bothTracked": 239,
+   "noOutput": 0,
+   "anyHand": 252,
+   "inside": 487,
+   "insideHandsL_R": [
+    235,
+    252
+   ],
+   "fullyInsideHands": 480,
+   "inFramePoints": 10274,
+   "points": 10584,
+   "wristPresentInSource": 491,
+   "tracked": 491,
+   "trackedL_R": [
+    239,
+    252
+   ],
+   "direct": 353,
+   "inferred": 138,
+   "outsideTracked": 4,
+   "miss": 0,
+   "missPct": 0.0,
+   "coveragePct": 100.0,
+   "missL_R": [
+    0,
+    0
+   ],
+   "withinScreenRadius": 474,
+   "observedMiss": 134,
+   "noTraceLongestL_R": [
+    0,
+    0
+   ],
+   "wristMm": {
+    "count": 491,
+    "median": 80.669,
+    "p90": 156.816,
+    "mean": 98.266,
+    "peak": 291.216
+   },
+   "wristInFrameMm": {
+    "count": 487,
+    "median": 80.13,
+    "p90": 156.456,
+    "mean": 97.347,
+    "peak": 291.216
+   },
+   "palmDeg": {
+    "count": 491,
+    "median": 14.078,
+    "p90": 24.73,
+    "mean": 16.404,
+    "peak": 59.034
+   },
+   "hingeDeg": {
+    "count": 4910,
+    "median": 11.484,
+    "p90": 28.007,
+    "mean": 14.024,
+    "peak": 81.986
+   },
+   "tipWorldMm": {
+    "count": 2455,
+    "median": 90.567,
+    "p90": 166.923,
+    "mean": 104.522,
+    "peak": 332.333
+   },
+   "jointLocalMm": {
+    "count": 7365,
+    "median": 18.976,
+    "p90": 49.809,
+    "mean": 24.462,
+    "peak": 132.595
+   },
+   "jointWorldMm": {
+    "count": 7856,
+    "median": 89.601,
+    "p90": 161.527,
+    "mean": 103.929,
+    "peak": 325.288
+   },
+   "reprojectionPx": {
+    "count": 7856,
+    "median": 56.338,
+    "p90": 133.975,
+    "mean": 81.748,
+    "peak": 736.353
+   },
+   "imageSpan": {
+    "count": 480,
+    "median": 388.418,
+    "p90": 519.889,
+    "mean": 389.846,
+    "peak": 573.486
+   },
+   "allTips": {
+    "hits": 850,
+    "n": 2520,
+    "hitPct": 33.73,
+    "on": 2455,
+    "missing": 65,
+    "estimatedHits": 111,
+    "measuredHits": 739,
+    "error": {
+     "count": 2455,
+     "median": 26.988,
+     "p90": 78.411,
+     "mean": 36.24,
+     "peak": 139.388
+    }
+   },
+   "inFrameTips": {
+    "hits": 850,
+    "n": 2432,
+    "hitPct": 34.951,
+    "on": 2420,
+    "missing": 12,
+    "estimatedHits": 111,
+    "measuredHits": 739,
+    "error": {
+     "count": 2420,
+     "median": 26.625,
+     "p90": 74.943,
+     "mean": 35.163,
+     "peak": 136.637
+    }
+   },
+   "outsideTips": {
+    "hits": 0,
+    "n": 88,
+    "hitPct": 0.0,
+    "on": 35,
+    "missing": 53,
+    "estimatedHits": 0,
+    "measuredHits": 0,
+    "error": {
+     "count": 35,
+     "median": 111.384,
+     "p90": 136.138,
+     "mean": 110.751,
+     "peak": 139.388
+    }
+   },
+   "fullyFramedTips": {
+    "hits": 849,
+    "n": 2400,
+    "hitPct": 35.375,
+    "on": 2400,
+    "missing": 0,
+    "estimatedHits": 111,
+    "measuredHits": 738,
+    "error": {
+     "count": 2400,
+     "median": 26.519,
+     "p90": 72.07,
+     "mean": 34.645,
+     "peak": 129.892
+    }
+   },
+   "itemCovered": {
+    "hits": 131,
+    "n": 930,
+    "hitPct": 14.086,
+    "on": 930,
+    "missing": 0,
+    "estimatedHits": 16,
+    "measuredHits": 115,
+    "error": {
+     "count": 930,
+     "median": 40.07,
+     "p90": 85.694,
+     "mean": 45.488,
+     "peak": 119.728
+    }
+   },
+   "itemClear": {
+    "hits": 719,
+    "n": 1502,
+    "hitPct": 47.87,
+    "on": 1490,
+    "missing": 12,
+    "estimatedHits": 95,
+    "measuredHits": 624,
+    "error": {
+     "count": 1490,
+     "median": 20.549,
+     "p90": 66.093,
+     "mean": 28.718,
+     "peak": 136.637
+    }
+   },
+   "heavilyBlocked": {
+    "hits": 211,
+    "n": 810,
+    "hitPct": 26.049,
+    "on": 810,
+    "missing": 0,
+    "estimatedHits": 45,
+    "measuredHits": 166,
+    "error": {
+     "count": 810,
+     "median": 34.498,
+     "p90": 67.67,
+     "mean": 37.18,
+     "peak": 111.091
+    }
+   },
+   "heavyNT": 162,
+   "heavyMiss": 0,
+   "leftTips": {
+    "hits": 364,
+    "n": 1260,
+    "hitPct": 28.889,
+    "on": 1195,
+    "missing": 65,
+    "estimatedHits": 35,
+    "measuredHits": 329,
+    "error": {
+     "count": 1195,
+     "median": 28.389,
+     "p90": 84.366,
+     "mean": 37.683,
+     "peak": 139.388
+    }
+   },
+   "rightTips": {
+    "hits": 486,
+    "n": 1260,
+    "hitPct": 38.571,
+    "on": 1260,
+    "missing": 0,
+    "estimatedHits": 76,
+    "measuredHits": 410,
+    "error": {
+     "count": 1260,
+     "median": 25.223,
+     "p90": 72.441,
+     "mean": 34.871,
+     "peak": 119.728
+    }
+   },
+   "sharedTips": {
+    "hits": 788,
+    "n": 2145,
+    "hitPct": 36.737,
+    "on": 2145,
+    "missing": 0,
+    "estimatedHits": 89,
+    "measuredHits": 699,
+    "error": {
+     "count": 2145,
+     "median": 25.809,
+     "p90": 68.735,
+     "mean": 33.314,
+     "peak": 119.728
+    }
+   },
+   "sharedHinge": {
+    "count": 4290,
+    "median": 11.451,
+    "p90": 27.709,
+    "mean": 13.904,
+    "peak": 81.64
+   },
+   "sharedWrist": {
+    "count": 429,
+    "median": 79.856,
+    "p90": 149.139,
+    "mean": 95.084,
+    "peak": 291.216
+   },
+   "sharedPalm": {
+    "count": 429,
+    "median": 13.529,
+    "p90": 21.408,
+    "mean": 15.235,
+    "peak": 59.034
+   },
+   "sharedSpan": {
+    "count": 429,
+    "median": 380.766,
+    "p90": 518.977,
+    "mean": 383.863,
+    "peak": 573.486
+   },
+   "sharedHands": 429,
+   "localRotationDeg": {
+    "count": 7365,
+    "median": 16.76,
+    "p90": 34.193,
+    "mean": 19.073,
+    "peak": 82.008
+   },
+   "localOnShared": {
+    "count": 6435,
+    "median": 16.926,
+    "p90": 33.939,
+    "mean": 19.136,
+    "peak": 81.719
+   },
+   "fingers": {
+    "thumb": {
+     "hits": 266,
+     "n": 504,
+     "hitPct": 52.778,
+     "on": 491,
+     "missing": 13,
+     "estimatedHits": 47,
+     "measuredHits": 219,
+     "error": {
+      "count": 491,
+      "median": 18.214,
+      "p90": 39.008,
+      "mean": 22.715,
+      "peak": 108.912
+     }
+    },
+    "index": {
+     "hits": 89,
+     "n": 504,
+     "hitPct": 17.659,
+     "on": 491,
+     "missing": 13,
+     "estimatedHits": 17,
+     "measuredHits": 72,
+     "error": {
+      "count": 491,
+      "median": 43.66,
+      "p90": 103.222,
+      "mean": 50.373,
+      "peak": 136.637
+     }
+    },
+    "middle": {
+     "hits": 219,
+     "n": 504,
+     "hitPct": 43.452,
+     "on": 491,
+     "missing": 13,
+     "estimatedHits": 19,
+     "measuredHits": 200,
+     "error": {
+      "count": 491,
+      "median": 22.916,
+      "p90": 67.92,
+      "mean": 31.446,
+      "peak": 139.388
+     }
+    },
+    "ring": {
+     "hits": 188,
+     "n": 504,
+     "hitPct": 37.302,
+     "on": 491,
+     "missing": 13,
+     "estimatedHits": 12,
+     "measuredHits": 176,
+     "error": {
+      "count": 491,
+      "median": 25.466,
+      "p90": 83.9,
+      "mean": 36.585,
+      "peak": 135.501
+     }
+    },
+    "little": {
+     "hits": 88,
+     "n": 504,
+     "hitPct": 17.46,
+     "on": 491,
+     "missing": 13,
+     "estimatedHits": 16,
+     "measuredHits": 72,
+     "error": {
+      "count": 491,
+      "median": 34.71,
+      "p90": 69.855,
+      "mean": 40.082,
+      "peak": 111.759
+     }
+    }
+   },
+   "commonFrameTips": {
+    "hits": 788,
+    "n": 2145,
+    "hitPct": 36.737,
+    "on": 2145,
+    "missing": 0,
+    "estimatedHits": 89,
+    "measuredHits": 699,
+    "error": {
+     "count": 2145,
+     "median": 25.809,
+     "p90": 68.735,
+     "mean": 33.314,
+     "peak": 119.728
+    }
+   }
+  }
+ },
+ "detail": "Reference and reconstructed UE mannequin read back in engine, not pose array previews. Matched side/time with no per-frame registration beyond subtraction of each own wrist. No pose-oracle adjustments."
+}

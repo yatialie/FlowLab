@@ -1,0 +1,162 @@
+/* UI01 shares FlowHMR's editor grid, splitter handles, theme and font. */
+#flModes, .h-segment { display:inline-flex; align-items:stretch; gap:2px; }
+#flModes { align-self:stretch; margin-left:4px; }
+#flModes button, .h-segment button {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px; color:var(--muted);
+  border:0; background:none; cursor:pointer; font:12px var(--font); white-space:nowrap;
+}
+#flModes button { padding:0 13px; border-top:2px solid transparent; }
+#flModes svg, .fl-hand .drop-icon, #hExport svg {
+  width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.55; stroke-linecap:round; stroke-linejoin:round;
+}
+#flModes button[aria-pressed=true] {
+  background:var(--card); color:var(--text); border-top-color:#669ddb; font-weight:600;
+}
+#flModes button[aria-pressed=true] svg { color:var(--active); }
+:root[data-theme=dark] #flModes button[aria-pressed=true] svg { color:#8dbbf0; }
+#flModes button:hover, .h-segment button:enabled:hover, #hMarks button:hover { background:var(--line); color:var(--text); }
+#flHands.busy::after { content:""; width:6px; height:6px; border-radius:50%; background:var(--accent); }
+@media(max-width:1060px) {
+  #flModes button { padding:0 7px }
+  .topbar-actions { gap:5px }
+  .topbar-actions :is(#modelInfo,#runtimeInfo) { display:none }
+}
+.fl-hand [hidden], .fl-hand[hidden], #hSave [hidden],
+body:not(.fl-hands) .fl-hand, body:not(.fl-hands) .h-menu,
+.fl-hands .workspace > :is(.source-editor,.viewer-card,.timeline-editor):not(.fl-hand),
+.fl-hands .properties-editor > :is(.outliner-editor,.property-content):not(.fl-hand),
+.fl-hands :is(#menuFbx,#menuNpz), .fl-hands .workspace-status:not(.fl-hand) { display:none !important; }
+.fl-hands { --direct:#298578; --estimated:#af6d12; --missing:#8c9299; --h-gray:var(--muted); }
+:root[data-theme=dark] .fl-hands { --direct:#6cd0b7; --estimated:#ecb366; --missing:#787f8a; }
+.fl-hand { font-size:12px; font-variant-numeric:tabular-nums; }
+.fl-hand button:disabled { cursor:default; }
+.fl-hand button:focus-visible, #flModes button:focus-visible { outline:1px solid #82b8f9; outline-offset:-1px; }
+.fl-hand .h-between, .fl-hand .h-option { display:flex; align-items:center; gap:5px; justify-content:space-between; }
+.h-meta, .h-hint { color:var(--muted); font-size:11px; line-height:1.55; }
+.h-hint { margin:6px 0 0; }
+.fl-hand .link-btn { padding:3px; }
+.fl-hand .link-btn:hover { color:var(--text); }
+.fl-hand .drop-icon { width:25px; height:25px; margin-bottom:6px; }
+#hSource .card:has(#hClip:not([hidden])) { padding-top:10px; }
+#hClip .h-source-frame { position:relative; background:#191919; overflow:hidden; border-radius:3px; margin-bottom:5px; }
+.h-row, .h-check { display:inline-flex; align-items:center; gap:6px; white-space:nowrap; }
+.h-check { font-size:11px; gap:3px; cursor:pointer; color:var(--muted); }
+.h-check input { margin:0; accent-color:var(--active); }
+#hSource .card-head { gap:3px; }
+#hSourceOverlay,#hMainOverlay { position:absolute; width:100%; height:100%; inset:0; pointer-events:none; }
+#hMainOverlay { display:none; }
+#hStage.source #hMainOverlay { display:block; }
+#hSourceNote { z-index:1; }
+#hSourceVideo { display:block; width:100%; aspect-ratio:var(--ratio,16/9); max-height:min(48cqh,460px); cursor:pointer; object-fit:contain; }
+#hClock, #hExpand { position:absolute; color:#f1f1f1; background:#111b; border-radius:3px; bottom:5px; }
+#hClock { font:11px Consolas,monospace; padding:3px 5px; left:5px; pointer-events:none; }
+#hExpand { right:5px; }
+#hSourceNote { position:absolute; inset:0; padding:10px; display:grid; place-items:center; color:#eee; background:#242424; }
+#hName { min-width:0; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; font-weight:500; }
+#hSource.drag, .fl-hand.drop-target { box-shadow:inset 0 0 0 2px var(--active); }
+#hHands > div { padding:4px 0 9px; }
+#hHands > div + div { border-top:1px solid var(--line); padding-top:10px; }
+#hHands b { font-weight:600; }
+#hHands .h-between { flex-wrap:wrap; }
+#hHands .h-side { font-weight:600; display:flex; gap:6px; align-items:center; }
+#hHands .h-side small { font:600 11px Consolas,monospace; color:#2895d9; }
+#hHands > div + div .h-side small { color:#e78831; }
+:root[data-theme=dark] #hHands .h-side small { color:#7bbcf6; }
+:root[data-theme=dark] #hHands > div + div .h-side small { color:#ffac60; }
+.h-summary { display:grid; grid-template-columns:repeat(3,1fr); text-align:center; color:var(--muted); font-size:11px; }
+#hHands .h-summary { color:var(--text); font-size:14px; margin-top:6px; font-weight:500; }
+.h-summary i { display:inline-block; width:6px; height:6px; border-radius:1px; margin:0 4px 1px 0; background:currentColor; }
+.h-summary .h-direct { color:var(--direct); }
+.h-summary .h-est { color:var(--estimated); }
+.h-summary .h-miss { color:var(--missing); }
+#hTracking .h-hint { margin-top:12px; }
+#hMarks { display:flex; flex-wrap:wrap; gap:5px; max-height:100px; overflow:auto; scrollbar-width:thin; }
+#hMarks button { font:12px Consolas,monospace; color:var(--text); background:var(--editor-head); border:1px solid var(--line); border-radius:3px; cursor:pointer; padding:4px 7px; }
+#hMarks button[aria-current=true] { background:var(--active); color:white; }
+#hMarks button::before { content:""; display:inline-block; width:5px; height:5px; margin:0 5px 2px 0; background:var(--estimated); transform:rotate(45deg); }
+#hInferred,#hFolder { margin-top:10px; border-radius:4px; padding:5px; }
+@container source-editor (width < 218px) {
+  .h-summary { font-size:10px; }
+  .h-summary i { display:block; margin:0 auto 3px; }
+  #hTracking .h-hint, #hElapsed { display:none; }
+  #hSource:has(#hClip:not([hidden])) #hImport, #hSource #hFrame { display:none; }
+  #hHands b { font-size:11px; }
+}
+#hView { container:hand-view / size; }
+#hView .card-head { gap:4px; flex-shrink:0; flex-wrap:wrap; }
+.h-segment { padding:2px; background:var(--bg); border-radius:4px; }
+.h-segment button { padding:3px 9px; border-radius:3px; font-size:11px; line-height:15px; }
+.h-segment button:disabled { opacity:.45; }
+.h-segment button[aria-pressed=true], #hView .h-segment button[aria-pressed=true]:hover { background:var(--active); color:white; }
+#hView .downloads { display:flex; gap:5px; margin-left:auto; }
+#hView .downloads button { padding:3px 8px; border-radius:3px; font-size:11px; }
+#hView .downloads svg { width:13px; height:13px; }
+#hStage { position:relative; flex:1; background:var(--timeline-bg); overflow:hidden; min-height:0; }
+#hCanvas,#hMovie { position:absolute; inset:0; width:100%; height:100%; }
+#hMovie { object-fit:contain; background:#151515; }
+#hCanvas canvas { display:block; width:100%; height:100%; }
+#hAxis { position:absolute; top:6px; right:8px; width:76px; height:76px; pointer-events:none; }
+#hTools { z-index:1; }
+#hFocus { position:absolute; bottom:14px; left:50%; transform:translateX(-50%); background:var(--editor-head); padding:3px; border:1px solid var(--line); }
+#hFocus button { padding:3px 15px; }
+#hOverlay { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:var(--muted); background:var(--editor-head); padding:8px 12px; border-radius:4px; text-align:center; max-width:80%; pointer-events:none; }
+#hStage.video > :not(video,#hOverlay,#hMainOverlay) { display:none; }
+.fl-hands.h-wide .workspace > :is(.sidebar,.splitter-properties,.splitter-source) { display:none !important; }
+.fl-hands.h-wide #hView { grid-column:1/-1; }
+.fl-hands.h-wide #hTimeline,.fl-hands.h-wide .splitter-timeline { grid-column:1/-1; }
+#hFooter { white-space:nowrap; overflow:hidden; }
+@container hand-view (width < 505px) {
+  #hViews button { padding:3px 5px; }
+  #hView .downloads button { padding-inline:5px; }
+  #hView .viewport-menus .editor-title,#hExport svg { display:none; }
+}
+#hHistory { grid-row:1; }
+#hTotal { font-weight:400; font-size:11px; }
+#hRuns { display:flex; flex-direction:column; gap:3px; }
+#hRuns .run { width:100%; text-align:left; color:var(--text); font:inherit; cursor:pointer; flex:none; background:transparent; padding:6px; border:0; align-items:center; gap:8px; display:flex; }
+#hRuns .run:hover { background:var(--line); }
+#hRuns .run.current { background:#dae6f3; box-shadow:inset 2px 0 var(--active); }
+:root[data-theme=dark] #hRuns .run.current { background:#375577; }
+#hRuns .run-thumb { height:32px; flex-basis:52px; }
+#hRuns .run-thumb img { object-fit:cover; }
+#hRuns .run-info { flex:1; min-width:0; display:grid; gap:2px; }
+#hRuns .run-sub { font-size:11px; }
+#hRuns .run-name { text-overflow:ellipsis; white-space:nowrap; overflow:hidden; }
+#hRuns .run-state { color:var(--muted); font-size:11px; }
+#hRuns .run-state.done { color:var(--model-ready); }
+#hRuns .run-state.running, #hRuns .run-state.failed { color:var(--model-warning); }
+#hProps { grid-row:3; }
+#hForm .input { height:30px; font-size:12px; padding:3px 6px; min-width:0; }
+#hForm .field-grid { margin-top:9px; }
+#hForm .field { display:block; min-width:0; }
+#hForm .field span { font-size:11px; color:var(--muted); }
+#hForm .h-option { padding:6px 0; cursor:pointer; }
+.h-option input { width:14px; height:14px; accent-color:var(--active); cursor:pointer; }
+#hFixed { font-size:10px; color:var(--faint); margin-left:4px; }
+#hForm .property-divider { margin:11px 0 5px; }
+#hStart { margin-top:9px; font-size:13px; padding:7px 3px; }
+#hStatus progress { width:100%; display:block; height:5px; border:0; margin-top:8px; appearance:none; }
+#hProgress::-webkit-progress-bar { background:var(--line); border-radius:2px; }
+#hProgress::-webkit-progress-value { background:var(--active); border-radius:2px; }
+#hStatus[data-status=done] #hProgress::-webkit-progress-value { background:var(--direct); }
+#hSave { width:385px; padding:15px; }
+#hSaveTitle { margin:10px 0; overflow-wrap:anywhere; font-size:12px; }
+#hLinks { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:14px; }
+#hLinks .btn-secondary { justify-content:flex-start; padding:8px 9px; border-radius:4px; }
+#hTimeline { grid-template-rows:31px minmax(0,1fr); }
+#hControls { display:flex; align-items:center; }
+#hControls .frame { font-size:12px; margin:0 4px; }
+#hRepeat { margin-right:4px; }
+#hRail { display:flex; align-items:stretch; padding:0 10px 5px; gap:10px; background:var(--timeline-bg); min-height:0; }
+.h-tracks { display:grid; grid-template-rows:20px repeat(2,minmax(0,1fr)); align-items:center; color:var(--muted); font-size:11px; }
+#hStrip { flex:1; min-width:0; position:relative; min-height:0; }
+#hStrip canvas, #hSeek { position:absolute; inset:0; width:100%; height:100%; margin:0; }
+#hSeek { opacity:0; cursor:ew-resize; appearance:none; }
+#hSeek::-webkit-slider-thumb { appearance:none; width:1px; height:100%; }
+#hStrip:focus-within { outline:1px solid var(--active); }
+#hFooter { font-size:11px; }
+@media(max-width:770px) {
+  #hView { height:50vh; }
+  #hTimeline { min-height:110px; }
+  #hFooter { flex-wrap:wrap; }
+}

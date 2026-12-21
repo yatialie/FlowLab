@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlowLab · 双机位换弹审片</title>
+<style>
+:root{color-scheme:dark;--bg:#071019;--line:#223444;--text:#edf3f9;--sub:#9eb4c6;--mint:#67e3c7;--blue:#8dc2fd;--orange:#f7be79}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 "Microsoft YaHei",sans-serif}
+main{width:min(1900px,96%);margin:0 auto;padding:20px 0 30px}
+header,.flex,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:20px}
+header span{letter-spacing:.13em;color:var(--mint);font:bold 17px Consolas,monospace}
+h1{font-size:23px;line-height:1.25;margin:0}
+h2{font-size:16px;margin:0}
+small,.dim,footer{color:var(--sub);font-size:13px}
+a{color:var(--blue);text-decoration:none}
+button{background:#112231;border:1px solid #243a4b;color:var(--text);padding:7px 14px;line-height:1.45;font:inherit;cursor:pointer;border-radius:6px}
+button:hover{border-color:var(--mint);background:#142d3b}button[aria-pressed=true],#play{background:var(--mint);border-color:var(--mint);color:#0a1b25;font-weight:700}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:25px;align-items:start}
+video{width:100%;max-height:calc(100vh - 222px);min-height:210px;aspect-ratio:16/9;display:block;object-fit:contain;background:#03070c;border-radius:6px}
+.controls{margin-top:11px;gap:8px}
+#play{min-width:85px}
+#seek{min-width:0;width:100%;accent-color:var(--mint);cursor:pointer;margin:16px 0 0}
+#time,.mono,td,.num{font:16px/1.6 Consolas,monospace;font-variant-numeric:tabular-nums}
+#time{margin-left:auto;color:var(--mint)}
+aside{background:#0d1a26;border:1px solid #213444;padding:16px 19px;border-radius:10px;min-width:0}
+section{min-width:0}
+.block{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px}
+.spread{justify-content:space-between}
+strong{color:var(--mint)}
+table{width:100%;border-collapse:collapse;margin:9px 0}
+td,th{padding:4px 0;text-align:right}
+th{font-size:13px;font-weight:400;color:var(--sub)}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font:14px "Microsoft YaHei",sans-serif}
+td:nth-child(2){color:var(--orange)}td:nth-child(3){color:var(--blue)}td:nth-child(4){color:var(--mint)}
+#digits{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0 8px}
+.finger{display:grid;text-align:center;padding:4px 0;border-radius:5px;background:#142634}
+.finger .num{font-size:15px}
+p{margin:6px 0 0}
+.orange{color:var(--orange)}.mint{color:var(--mint)}
+.jump{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}.jump button{padding:6px 3px;font-size:13px}
+#foot{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+@media(max-width:1120px){.grid{grid-template-columns:1fr;gap:16px}aside{display:grid;grid-template-columns:1fr 1fr;gap:18px}.block{border:0;margin:0;padding:0}video{max-height:none;min-height:0}main{width:95%}}
+@media(max-width:680px){main{width:94%;padding-top:13px}header{margin-bottom:12px}aside{grid-template-columns:1fr}button{padding:6px 10px;font-size:13px}h1{font-size:18px}.flex,nav{gap:7px}#time{margin:0;font-size:14px}#play{min-width:56px}.hint{display:none}header span{font-size:14px}}
+</style>
+<main>
+<header><div class="flex"><span>FLOWLAB</span><h1>双机位换弹审片</h1><small>UE 5.9 · 4K / 60 fps</small></div><nav><button id="compare" aria-pressed="true">双机同步</button><button id="grip" aria-pressed="false">右手近景</button><a href="Report.md">实验记录 ↗</a></nav></header>
+<div class="grid">
+<section>
+<video id="player" muted playsinline preload="auto" poster="Compare.jpg"></video>
+<input type="range" id="seek" min="0" max="251" step="1" value="0" aria-label="按原动作逐帧定位">
+<div class="flex controls"><button id="play">播放</button><button id="back">上一帧</button><button id="next">下一帧</button><button id="normal" aria-pressed="true">原速</button><button id="slow" aria-pressed="false">¼ 速</button><button id="expand">全屏</button><span id="time"></span></div>
+<p class="dim hint">空格播放或暂停，方向键逐原始帧查看。切换视频保留当前帧。主片下排使用同一套算法，左侧只看主机，右侧同时看主机与副机。</p>
+<p id="warn" class="orange"></p>
+</section>
+<aside>
+<div class="block"><div class="flex spread"><h2 id="name">步枪换弹</h2><strong id="frame" class="mono"></strong></div>
+<table><thead><tr><th>当前帧</th><th>8.2</th><th>新单机</th><th>双机</th></tr></thead><tbody id="table"></tbody></table>
+<div class="dim">腕部显示三维误差，单位 mm。指尖先扣除手腕平移，再以误差小于 20 mm 计达标。</div></div>
+<div class="block"><div class="flex spread"><h2>双机 · 右手指尖</h2><small>误差 / mm</small></div><div id="digits"></div>
+<div id="state" class="dim"></div><div class="dim">检出按整只手统计。缺失计未达标。</div></div>
+<div class="block"><h2>复查片段</h2><div class="jump">
+<button data-j="4">步枪 · 握持改善</button><button data-j="36">步枪 · 左腕偏移</button><button data-j="87">步枪 · 双手交叠</button><button data-j="147">手枪 · 十指达标</button><button data-j="197">手枪 · 仅主机见右手</button><button data-j="249">手枪 · 回落偏差</button>
+</div></div>
+<div><h2>两组动作共 2,520 个指尖样本</h2><p><span class="dim">新单机 40.2%　→　</span><strong>双机 62.0%</strong></p>
+<p class="dim">原本被道具遮挡的 930 个样本，达标率从 15.9% 升至 47.4%。步枪右手食指在 132 帧中仍未达标。</p></div>
+</aside>
+</div>
+<footer id="foot">
+<a href="Clips/Compare.mp4">4K 同步片</a><a href="Clips/Grip.mp4">4K 右手近景</a><a href="Checks/frames.csv">逐手逐帧表</a>
+<span>未裁切输入</span><a href="Original/Rifle-A.mp4">步枪 A</a><a href="Original/Rifle-B.mp4">步枪 B</a><a href="Original/Pistol-A.mp4">手枪 A</a><a href="Original/Pistol-B.mp4">手枪 B</a>
+</footer>
+</main>
+<script>
+const rows=/*ROWS*/null;
+const $=id=>document.getElementById(id), v=$('player'), slider=$('seek');
+let frame=0, slow=false, detail=false, pending=null, last=-1;
+const clamp=i=>Math.min(251,Math.max(0,i));
+const mm=x=>x===null?'—':(x<20&&x>=19.95?x.toFixed(2):x.toFixed(1));
+function pressed(id,on){$(id).setAttribute('aria-pressed',String(on))}
+function display(i,s){
+ frame=clamp(i);slow=s;
+ const id=(s?252:0)+frame+(detail?504:0);if(id===last)return;last=id;
+ const pistol=frame>=132, f=frame-(pistol?132:0), data=rows[pistol?'Pistol':'Rifle'][f], dual=data[2];
+ $('name').textContent=(pistol?'手枪':'步枪')+'换弹';
+ $('frame').textContent='F '+String(f).padStart(3,'0')+' / '+(pistol?119:131);
+ $('time').textContent=(pistol?'手枪':'步枪')+'　'+(f/60).toFixed(3)+' s';
+ slider.value=frame;
+ const row=(title,fn)=>'<tr><td>'+title+'</td>'+data.map(d=>'<td>'+fn(d)+'</td>').join('')+'</tr>';
+ $('table').innerHTML=row('十指达标',d=>d.h+'/10')+row('右手达标',d=>d.r+'/5')+row('左腕',d=>mm(d.w[0]))+row('右腕',d=>mm(d.w[1]));
+ $('digits').innerHTML=dual.t.map((x,j)=>'<div class="finger"><small>'+['拇','食','中','无名','小'][j]+'</small><span class="num '+(x!==null&&x<20?'mint':'orange')+'">'+mm(x)+'</span></div>').join('');
+ $('state').textContent='左手 · '+dual.s[0]+'　　右手 · '+dual.s[1];
+ pressed('normal',!slow);pressed('slow',slow);pressed('compare',!detail);pressed('grip',detail)
+}
+function seek(i,s=slow){
+ v.pause();i=clamp(i);display(i,s);
+ if(v.readyState<1){pending=[i,s];return}
+ pending=null;v.currentTime=((s?252+i*4:i)+.2)/60
+}
+function change(d,i=frame,s=slow){
+ v.pause();detail=d;pending=[i,s];last=-1;display(i,s);
+ const file=d?'Grip':'Compare';v.poster=file+'.jpg';v.src='Clips/'+file+'.mp4';v.load()
+}
+function onFrame(t){
+ if(v.seeking||pending!==null||v.paused)return;
+ const q=Math.min(1259,Math.floor(t*60+.001));display(q>=252?Math.floor((q-252)/4):q,q>=252)
+}
+function playback(){if(v.paused){if(v.ended)seek(0,false);v.play().catch(e=>{$('warn').textContent=e.message})}else v.pause()}
+v.onloadedmetadata=()=>{if(pending)seek(...pending)};
+v.onplay=()=>{$('play').textContent='暂停'};
+v.onpause=()=>{$('play').textContent='播放'};
+v.onended=()=>display(251,true);
+v.ontimeupdate=()=>{if(!v.requestVideoFrameCallback)onFrame(v.currentTime)};
+v.onerror=()=>{$('warn').textContent='无法解码视频，可从下方链接在本地播放器打开。'};
+if(v.requestVideoFrameCallback){const tick=(_,m)=>{onFrame(m.mediaTime);v.requestVideoFrameCallback(tick)};v.requestVideoFrameCallback(tick)}
+v.onclick=$('play').onclick=playback;
+$('back').onclick=()=>seek(frame-1);$('next').onclick=()=>seek(frame+1);$('compare').onclick=()=>change(false);$('grip').onclick=()=>change(true);
+$('normal').onclick=()=>seek(frame,false);$('slow').onclick=()=>seek(frame,true);$('expand').onclick=()=>v.requestFullscreen();
+slider.oninput=()=>seek(+slider.value);
+document.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>seek(+b.dataset.j,true));
+document.onkeydown=e=>{if(['ArrowLeft','ArrowRight','Space'].includes(e.code)){e.preventDefault();if(e.code==='Space')playback();else seek(frame+(e.code==='ArrowRight'?1:-1))}};
+const p=new URLSearchParams(location.hash.slice(1));change(p.get('v')==='grip',clamp(parseInt(p.get('i'))||0),p.get('slow')==='1')
+</script></html>

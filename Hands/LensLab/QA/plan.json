@@ -1,0 +1,64 @@
+{
+ "start": "2026-12-21T02:06:50.626971+00:00",
+ "spec": {
+  "width": 3840,
+  "height": 2160,
+  "fps": 60,
+  "profile": "game",
+  "version": "AutoHands 8.2 Near",
+  "quality": "full",
+  "angles": [
+   90,
+   110,
+   130
+  ],
+  "assetHashes": {
+   "Rifle": "1dbd03cdd9193378c23bf5b0e6a6225277cf14b375dfa5749377bc49956232e2",
+   "Pistol": "ac5c9ef3ccfc123678a559a26a9a094930bfa9db962c21844b553481ddb56cb2"
+  },
+  "camera": [
+   -6.0,
+   2.0,
+   166.0,
+   102.0,
+   -30.0,
+   0.0
+  ],
+  "model": "5b4f3b5da2b1cbb37aa6af6b8d908f65211048a2edf1e44911a88e3a2fc94622",
+  "modules": {
+   "egofield82": "1560fa8959e8e979925889bed0364ae9695dd95c610d573ebe03cf8b260e1ece",
+   "association8": "a3a171a83b351a0039986bc75bab72dcd02db698fae765f15a582e256e6e0d38",
+   "palm82": "7ca3edb9da8479862706e7373c923db73596db16d10ce2eacaa597e38106ef03",
+   "damping8": "ea55f6b361bb348fcd752ec372b972fd3393a58e1ba16d2b4b118dffe689a5cd",
+   "solve82": "19dc5182f1699896c0bc17496600a5a37a095ed4afe890652b307e35e3513d99",
+   "near_game82": "ee4acfb4403290838c5175af745b0773c42917b4fa760674e3a70b4223dbe544",
+   "measurement8": "39a87e8f37e88eaafc495582c87cd4ea6ecf82d413d270e78e965a39cd58c6c3",
+   "final8": "5074946b602e7ddbcf0d09f93d915d4c5cd6c4cbb7e7c14603e55824bde3528f",
+   "sustain8": "691b5c5d7f024fdea4f379d270d609dee7ebbf97d70f3b344d3d6bdae0e12c0c",
+   "outside8": "47aabf1f3c0784c3f033d5f07af0aa779664914a71ffefa9af0ebdec076dc365",
+   "veil8": "c2d894d12a308d7053ed06b68a3715c6bcc21390ae13e0f1a1cb11bce456cfdd",
+   "identity8": "0fa6d147535f0f9db6a11d484a3e09f0289de1a25ede557d70024503dd94c680",
+   "engine8": "1d8d6c05c5ec349431a8ad3d5fb9dd985c0c491b2d154ee6c285642f92772405",
+   "calibrate8": "2e6a004d5c7b53702fe3685d7525588522b78faca658083e73d362b1d18977d7",
+   "bind8": "7a828200f0f4631b122ec45f9b27326ba8a20f077fcba232ecfa79410d762ff1",
+   "splice8": "3f29575c42734ae46a8bcddd1e33a17e220aef5e3d6ec4c5881ddc6ade629a82",
+   "detect": "9a3b02110f3729f0fc63e5b94be932a660f087760d9e784800d76b6a039df3aa",
+   "fusion": "815c4371efb600da07a678b269fba42d46559b477187517a4fcc236da93c0245",
+   "guard": "6016d64b5f464f670669323b8c996d1aff47af20f2416b216d43892744db483d",
+   "presence": "c07e6d1ece0ce0b47aa0ea00a3ab2c7a494cfcca728858998e11e6765aa78a7a",
+   "periphery": "26aaaf1d42e8f0b8f50826da8f42d09abc9b575db17f1e2dae5d8b46a8896e97",
+   "carry8": "0edbd42422acecf34781e62d83e8cb07688522706b8857eeff41599a48b8d490",
+   "bridge8": "4548d6776ac463e0f76db3df9cc60cf09cfdc1ca2abdb5b5f4ce66762fbf234e",
+   "blender": "d5d4d9e323748aea149b71a486a114da8fa800f721ee105b407c65b12d72f790",
+   "articulation": "735e55f5f8e8a44b41977d802daed3e604e6395f5fe1afe3a730b63b53549778",
+   "quality": "d2fc99a9b8ed6d2fc658b83a449ba2ccccf98acc66f00872a3214412ec2d7dd0",
+   "sleeve": "27cf28943bb05486294a819ab75ae1403932adc7288eae517c2be79ce3b85d9c",
+   "surface": "aa25603d7b986741271367ec13d1573892f8d8c66d1bd11949b15759d52c85b5",
+   "skincheck": "3553b4423d8da2fcb54f9016489a7519d4c1da6bb753a4420f1eb7e3be8390eb",
+   "record": "08681c4697ce96e35945a2778cdda1b46d94cb46c5b0b76cf5b0efc477e21b40",
+   "live8": "4ea3c9d7b3936bd6b6320374b29162d8ffb387b94c5f61406031de56d46aa480"
+  },
+  "policy": "Unmodified native arm tracks at 60 Hz. Constant camera transform across both actions. Static item mesh follows weapon_r. Same neutral surface on arms. No separate magazine track. Model receives only one video and its true horizontal field of view, not labels, second views, timings or ground truth. No temporal offsets or per-shot editing. Respect missing hands in the denominator.",
+  "primary": "Wrist-relative fingertip error <20 mm in the corresponding anatomical hand. Denominator includes every frame, 5 digits and both hands. Also report visible and common matched frames separately. Raw third-joint and wrist metrics are independent of virtual tips. Position is measured in cm in UE then converted to mm."
+ }
+}

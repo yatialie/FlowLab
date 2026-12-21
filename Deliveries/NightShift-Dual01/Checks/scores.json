@@ -1,0 +1,1388 @@
+{
+  "Rifle": {
+    "Mono": {
+      "frames": 132,
+      "samples": 264,
+      "tracked": 249,
+      "direct": 198,
+      "both": 0,
+      "onlyA": 198,
+      "onlyB": 0,
+      "inferred": 51,
+      "missing": 15,
+      "allTips": {
+        "n": 1320,
+        "hits": 499,
+        "percent": 37.803
+      },
+      "sharedTips": {
+        "n": 1245,
+        "hits": 499,
+        "percent": 40.0803
+      },
+      "inside": {
+        "n": 1236,
+        "hits": 496,
+        "percent": 40.1294
+      },
+      "outside": {
+        "n": 84,
+        "hits": 3,
+        "percent": 3.5714
+      },
+      "occluded": {
+        "n": 453,
+        "hits": 54,
+        "percent": 11.9205
+      },
+      "newLineOfSight": {
+        "n": 268,
+        "hits": 38,
+        "percent": 14.1791
+      },
+      "stillBlockedOrOutside": {
+        "n": 185,
+        "hits": 16,
+        "percent": 8.6486
+      },
+      "clearA": {
+        "n": 783,
+        "hits": 442,
+        "percent": 56.4496
+      },
+      "wrist": {
+        "n": 249,
+        "median": 77.7238,
+        "mean": 99.7535,
+        "p90": 181.8697
+      },
+      "wristCommon": {
+        "n": 249,
+        "median": 77.7238,
+        "mean": 99.7535,
+        "p90": 181.8697
+      },
+      "wristZ": {
+        "n": 249,
+        "median": 67.2715,
+        "mean": 77.6979,
+        "p90": 132.3743
+      },
+      "palm": {
+        "n": 249,
+        "median": 17.5854,
+        "mean": 19.2616,
+        "p90": 37.8114
+      },
+      "tipMm": {
+        "n": 1245,
+        "median": 24.6328,
+        "mean": 36.4798,
+        "p90": 91.2883
+      },
+      "worldTipMm": {
+        "n": 1245,
+        "median": 88.4135,
+        "mean": 112.213,
+        "p90": 199.4446
+      },
+      "hingeDeg": {
+        "n": 2490,
+        "median": 11.8844,
+        "mean": 15.4168,
+        "p90": 31.3886
+      },
+      "localRotationDeg": {
+        "n": 3735,
+        "median": 17.3229,
+        "mean": 19.544,
+        "p90": 34.2596
+      },
+      "byDigit": {
+        "thumb": {
+          "n": 264,
+          "hits": 145,
+          "percent": 54.9242
+        },
+        "index": {
+          "n": 264,
+          "hits": 37,
+          "percent": 14.0152
+        },
+        "middle": {
+          "n": 264,
+          "hits": 146,
+          "percent": 55.303
+        },
+        "ring": {
+          "n": 264,
+          "hits": 122,
+          "percent": 46.2121
+        },
+        "pinky": {
+          "n": 264,
+          "hits": 49,
+          "percent": 18.5606
+        }
+      },
+      "bySide": {
+        "L": {
+          "n": 660,
+          "hits": 178,
+          "percent": 26.9697
+        },
+        "R": {
+          "n": 660,
+          "hits": 321,
+          "percent": 48.6364
+        }
+      }
+    },
+    "Single": {
+      "frames": 132,
+      "samples": 264,
+      "tracked": 264,
+      "direct": 248,
+      "both": 0,
+      "onlyA": 248,
+      "onlyB": 0,
+      "inferred": 16,
+      "missing": 0,
+      "allTips": {
+        "n": 1320,
+        "hits": 570,
+        "percent": 43.1818
+      },
+      "sharedTips": {
+        "n": 1245,
+        "hits": 566,
+        "percent": 45.4618
+      },
+      "inside": {
+        "n": 1236,
+        "hits": 561,
+        "percent": 45.3883
+      },
+      "outside": {
+        "n": 84,
+        "hits": 9,
+        "percent": 10.7143
+      },
+      "occluded": {
+        "n": 453,
+        "hits": 37,
+        "percent": 8.1678
+      },
+      "newLineOfSight": {
+        "n": 268,
+        "hits": 33,
+        "percent": 12.3134
+      },
+      "stillBlockedOrOutside": {
+        "n": 185,
+        "hits": 4,
+        "percent": 2.1622
+      },
+      "clearA": {
+        "n": 783,
+        "hits": 524,
+        "percent": 66.9221
+      },
+      "wrist": {
+        "n": 264,
+        "median": 30.2452,
+        "mean": 45.2085,
+        "p90": 110.9174
+      },
+      "wristCommon": {
+        "n": 249,
+        "median": 29.2878,
+        "mean": 39.4748,
+        "p90": 94.7854
+      },
+      "wristZ": {
+        "n": 264,
+        "median": 25.9382,
+        "mean": 37.7482,
+        "p90": 95.4188
+      },
+      "palm": {
+        "n": 264,
+        "median": 11.3402,
+        "mean": 16.0341,
+        "p90": 30.2804
+      },
+      "tipMm": {
+        "n": 1320,
+        "median": 23.3871,
+        "mean": 34.2321,
+        "p90": 76.1241
+      },
+      "worldTipMm": {
+        "n": 1320,
+        "median": 28.9883,
+        "mean": 50.5416,
+        "p90": 107.1869
+      },
+      "hingeDeg": {
+        "n": 2640,
+        "median": 14.0714,
+        "mean": 16.9099,
+        "p90": 31.5545
+      },
+      "localRotationDeg": {
+        "n": 3960,
+        "median": 17.5603,
+        "mean": 19.9844,
+        "p90": 34.5059
+      },
+      "byDigit": {
+        "thumb": {
+          "n": 264,
+          "hits": 196,
+          "percent": 74.2424
+        },
+        "index": {
+          "n": 264,
+          "hits": 54,
+          "percent": 20.4545
+        },
+        "middle": {
+          "n": 264,
+          "hits": 154,
+          "percent": 58.3333
+        },
+        "ring": {
+          "n": 264,
+          "hits": 125,
+          "percent": 47.3485
+        },
+        "pinky": {
+          "n": 264,
+          "hits": 41,
+          "percent": 15.5303
+        }
+      },
+      "bySide": {
+        "L": {
+          "n": 660,
+          "hits": 269,
+          "percent": 40.7576
+        },
+        "R": {
+          "n": 660,
+          "hits": 301,
+          "percent": 45.6061
+        }
+      }
+    },
+    "Dual": {
+      "frames": 132,
+      "samples": 264,
+      "tracked": 264,
+      "direct": 264,
+      "both": 247,
+      "onlyA": 1,
+      "onlyB": 16,
+      "inferred": 0,
+      "missing": 0,
+      "allTips": {
+        "n": 1320,
+        "hits": 912,
+        "percent": 69.0909
+      },
+      "sharedTips": {
+        "n": 1245,
+        "hits": 893,
+        "percent": 71.7269
+      },
+      "inside": {
+        "n": 1236,
+        "hits": 907,
+        "percent": 73.3819
+      },
+      "outside": {
+        "n": 84,
+        "hits": 5,
+        "percent": 5.9524
+      },
+      "occluded": {
+        "n": 453,
+        "hits": 195,
+        "percent": 43.0464
+      },
+      "newLineOfSight": {
+        "n": 268,
+        "hits": 163,
+        "percent": 60.8209
+      },
+      "stillBlockedOrOutside": {
+        "n": 185,
+        "hits": 32,
+        "percent": 17.2973
+      },
+      "clearA": {
+        "n": 783,
+        "hits": 712,
+        "percent": 90.9323
+      },
+      "wrist": {
+        "n": 264,
+        "median": 11.0491,
+        "mean": 19.7638,
+        "p90": 30.1335
+      },
+      "wristCommon": {
+        "n": 249,
+        "median": 10.9026,
+        "mean": 17.4029,
+        "p90": 26.3768
+      },
+      "wristZ": {
+        "n": 264,
+        "median": 7.3928,
+        "mean": 12.6969,
+        "p90": 24.2679
+      },
+      "palm": {
+        "n": 264,
+        "median": 6.8035,
+        "mean": 7.8737,
+        "p90": 11.6789
+      },
+      "tipMm": {
+        "n": 1320,
+        "median": 13.1902,
+        "mean": 19.2687,
+        "p90": 43.2273
+      },
+      "worldTipMm": {
+        "n": 1320,
+        "median": 12.7774,
+        "mean": 22.2869,
+        "p90": 35.679
+      },
+      "hingeDeg": {
+        "n": 2640,
+        "median": 13.591,
+        "mean": 16.3068,
+        "p90": 33.9508
+      },
+      "localRotationDeg": {
+        "n": 3960,
+        "median": 16.2233,
+        "mean": 18.4568,
+        "p90": 32.9001
+      },
+      "byDigit": {
+        "thumb": {
+          "n": 264,
+          "hits": 224,
+          "percent": 84.8485
+        },
+        "index": {
+          "n": 264,
+          "hits": 83,
+          "percent": 31.4394
+        },
+        "middle": {
+          "n": 264,
+          "hits": 215,
+          "percent": 81.4394
+        },
+        "ring": {
+          "n": 264,
+          "hits": 220,
+          "percent": 83.3333
+        },
+        "pinky": {
+          "n": 264,
+          "hits": 170,
+          "percent": 64.3939
+        }
+      },
+      "bySide": {
+        "L": {
+          "n": 660,
+          "hits": 462,
+          "percent": 70.0
+        },
+        "R": {
+          "n": 660,
+          "hits": 450,
+          "percent": 68.1818
+        }
+      }
+    },
+    "MonoToDual": {
+      "full": {
+        "n": 1320,
+        "gained": 440,
+        "lost": 27,
+        "both": 472
+      },
+      "occluded": {
+        "n": 453,
+        "gained": 155,
+        "lost": 14,
+        "both": 40
+      },
+      "common": {
+        "n": 1245,
+        "gained": 421,
+        "lost": 27,
+        "both": 472
+      },
+      "commonWristCount": 249,
+      "beforeMm": 77.72382056685046,
+      "afterMm": 10.902557099771325
+    },
+    "SingleToDual": {
+      "full": {
+        "n": 1320,
+        "gained": 359,
+        "lost": 17,
+        "both": 553
+      },
+      "occluded": {
+        "n": 453,
+        "gained": 163,
+        "lost": 5,
+        "both": 32
+      },
+      "common": {
+        "n": 1320,
+        "gained": 359,
+        "lost": 17,
+        "both": 553
+      },
+      "commonWristCount": 264,
+      "beforeMm": 30.245159398068175,
+      "afterMm": 11.049125543261942
+    }
+  },
+  "Pistol": {
+    "Mono": {
+      "frames": 120,
+      "samples": 240,
+      "tracked": 224,
+      "direct": 181,
+      "both": 0,
+      "onlyA": 181,
+      "onlyB": 0,
+      "inferred": 43,
+      "missing": 16,
+      "allTips": {
+        "n": 1200,
+        "hits": 323,
+        "percent": 26.9167
+      },
+      "sharedTips": {
+        "n": 1120,
+        "hits": 323,
+        "percent": 28.8393
+      },
+      "inside": {
+        "n": 1113,
+        "hits": 322,
+        "percent": 28.9308
+      },
+      "outside": {
+        "n": 87,
+        "hits": 1,
+        "percent": 1.1494
+      },
+      "occluded": {
+        "n": 477,
+        "hits": 80,
+        "percent": 16.7715
+      },
+      "newLineOfSight": {
+        "n": 262,
+        "hits": 62,
+        "percent": 23.6641
+      },
+      "stillBlockedOrOutside": {
+        "n": 215,
+        "hits": 18,
+        "percent": 8.3721
+      },
+      "clearA": {
+        "n": 636,
+        "hits": 242,
+        "percent": 38.0503
+      },
+      "wrist": {
+        "n": 224,
+        "median": 75.6613,
+        "mean": 86.2291,
+        "p90": 132.8736
+      },
+      "wristCommon": {
+        "n": 224,
+        "median": 75.6613,
+        "mean": 86.2291,
+        "p90": 132.8736
+      },
+      "wristZ": {
+        "n": 224,
+        "median": 74.0066,
+        "mean": 80.1019,
+        "p90": 129.7846
+      },
+      "palm": {
+        "n": 224,
+        "median": 11.8576,
+        "mean": 14.9512,
+        "p90": 23.4129
+      },
+      "tipMm": {
+        "n": 1120,
+        "median": 29.677,
+        "mean": 37.0212,
+        "p90": 72.1173
+      },
+      "worldTipMm": {
+        "n": 1120,
+        "median": 84.203,
+        "mean": 89.2974,
+        "p90": 131.0675
+      },
+      "hingeDeg": {
+        "n": 2240,
+        "median": 10.669,
+        "mean": 12.708,
+        "p90": 26.4036
+      },
+      "localRotationDeg": {
+        "n": 3360,
+        "median": 15.8079,
+        "mean": 19.1516,
+        "p90": 38.4928
+      },
+      "byDigit": {
+        "thumb": {
+          "n": 240,
+          "hits": 134,
+          "percent": 55.8333
+        },
+        "index": {
+          "n": 240,
+          "hits": 51,
+          "percent": 21.25
+        },
+        "middle": {
+          "n": 240,
+          "hits": 67,
+          "percent": 27.9167
+        },
+        "ring": {
+          "n": 240,
+          "hits": 50,
+          "percent": 20.8333
+        },
+        "pinky": {
+          "n": 240,
+          "hits": 21,
+          "percent": 8.75
+        }
+      },
+      "bySide": {
+        "L": {
+          "n": 600,
+          "hits": 152,
+          "percent": 25.3333
+        },
+        "R": {
+          "n": 600,
+          "hits": 171,
+          "percent": 28.5
+        }
+      }
+    },
+    "Single": {
+      "frames": 120,
+      "samples": 240,
+      "tracked": 226,
+      "direct": 225,
+      "both": 0,
+      "onlyA": 225,
+      "onlyB": 0,
+      "inferred": 1,
+      "missing": 14,
+      "allTips": {
+        "n": 1200,
+        "hits": 443,
+        "percent": 36.9167
+      },
+      "sharedTips": {
+        "n": 1120,
+        "hits": 441,
+        "percent": 39.375
+      },
+      "inside": {
+        "n": 1113,
+        "hits": 441,
+        "percent": 39.6226
+      },
+      "outside": {
+        "n": 87,
+        "hits": 2,
+        "percent": 2.2989
+      },
+      "occluded": {
+        "n": 477,
+        "hits": 111,
+        "percent": 23.2704
+      },
+      "newLineOfSight": {
+        "n": 262,
+        "hits": 49,
+        "percent": 18.7023
+      },
+      "stillBlockedOrOutside": {
+        "n": 215,
+        "hits": 62,
+        "percent": 28.8372
+      },
+      "clearA": {
+        "n": 636,
+        "hits": 330,
+        "percent": 51.8868
+      },
+      "wrist": {
+        "n": 226,
+        "median": 22.2376,
+        "mean": 30.0508,
+        "p90": 65.0437
+      },
+      "wristCommon": {
+        "n": 224,
+        "median": 21.849,
+        "mean": 29.7917,
+        "p90": 63.8624
+      },
+      "wristZ": {
+        "n": 226,
+        "median": 20.4937,
+        "mean": 27.4181,
+        "p90": 59.0795
+      },
+      "palm": {
+        "n": 226,
+        "median": 10.5724,
+        "mean": 13.4425,
+        "p90": 21.636
+      },
+      "tipMm": {
+        "n": 1130,
+        "median": 25.7962,
+        "mean": 32.5961,
+        "p90": 68.7158
+      },
+      "worldTipMm": {
+        "n": 1130,
+        "median": 35.7538,
+        "mean": 47.6614,
+        "p90": 100.4692
+      },
+      "hingeDeg": {
+        "n": 2260,
+        "median": 13.166,
+        "mean": 15.8806,
+        "p90": 32.3646
+      },
+      "localRotationDeg": {
+        "n": 3390,
+        "median": 17.703,
+        "mean": 21.3161,
+        "p90": 44.3391
+      },
+      "byDigit": {
+        "thumb": {
+          "n": 240,
+          "hits": 168,
+          "percent": 70.0
+        },
+        "index": {
+          "n": 240,
+          "hits": 102,
+          "percent": 42.5
+        },
+        "middle": {
+          "n": 240,
+          "hits": 70,
+          "percent": 29.1667
+        },
+        "ring": {
+          "n": 240,
+          "hits": 67,
+          "percent": 27.9167
+        },
+        "pinky": {
+          "n": 240,
+          "hits": 36,
+          "percent": 15.0
+        }
+      },
+      "bySide": {
+        "L": {
+          "n": 600,
+          "hits": 244,
+          "percent": 40.6667
+        },
+        "R": {
+          "n": 600,
+          "hits": 199,
+          "percent": 33.1667
+        }
+      }
+    },
+    "Dual": {
+      "frames": 120,
+      "samples": 240,
+      "tracked": 240,
+      "direct": 240,
+      "both": 217,
+      "onlyA": 8,
+      "onlyB": 15,
+      "inferred": 0,
+      "missing": 0,
+      "allTips": {
+        "n": 1200,
+        "hits": 650,
+        "percent": 54.1667
+      },
+      "sharedTips": {
+        "n": 1120,
+        "hits": 647,
+        "percent": 57.7679
+      },
+      "inside": {
+        "n": 1113,
+        "hits": 642,
+        "percent": 57.6819
+      },
+      "outside": {
+        "n": 87,
+        "hits": 8,
+        "percent": 9.1954
+      },
+      "occluded": {
+        "n": 477,
+        "hits": 246,
+        "percent": 51.5723
+      },
+      "newLineOfSight": {
+        "n": 262,
+        "hits": 142,
+        "percent": 54.1985
+      },
+      "stillBlockedOrOutside": {
+        "n": 215,
+        "hits": 104,
+        "percent": 48.3721
+      },
+      "clearA": {
+        "n": 636,
+        "hits": 396,
+        "percent": 62.2642
+      },
+      "wrist": {
+        "n": 240,
+        "median": 9.1765,
+        "mean": 14.7597,
+        "p90": 19.0146
+      },
+      "wristCommon": {
+        "n": 224,
+        "median": 8.7595,
+        "mean": 9.7284,
+        "p90": 16.1793
+      },
+      "wristZ": {
+        "n": 240,
+        "median": 5.4201,
+        "mean": 9.357,
+        "p90": 15.8241
+      },
+      "palm": {
+        "n": 240,
+        "median": 7.5572,
+        "mean": 7.972,
+        "p90": 11.2818
+      },
+      "tipMm": {
+        "n": 1200,
+        "median": 18.7354,
+        "mean": 22.0647,
+        "p90": 42.3595
+      },
+      "worldTipMm": {
+        "n": 1200,
+        "median": 14.6091,
+        "mean": 19.3845,
+        "p90": 42.2574
+      },
+      "hingeDeg": {
+        "n": 2400,
+        "median": 12.744,
+        "mean": 16.3916,
+        "p90": 35.2752
+      },
+      "localRotationDeg": {
+        "n": 3600,
+        "median": 16.2191,
+        "mean": 19.3233,
+        "p90": 37.5246
+      },
+      "byDigit": {
+        "thumb": {
+          "n": 240,
+          "hits": 162,
+          "percent": 67.5
+        },
+        "index": {
+          "n": 240,
+          "hits": 113,
+          "percent": 47.0833
+        },
+        "middle": {
+          "n": 240,
+          "hits": 120,
+          "percent": 50.0
+        },
+        "ring": {
+          "n": 240,
+          "hits": 143,
+          "percent": 59.5833
+        },
+        "pinky": {
+          "n": 240,
+          "hits": 112,
+          "percent": 46.6667
+        }
+      },
+      "bySide": {
+        "L": {
+          "n": 600,
+          "hits": 306,
+          "percent": 51.0
+        },
+        "R": {
+          "n": 600,
+          "hits": 344,
+          "percent": 57.3333
+        }
+      }
+    },
+    "MonoToDual": {
+      "full": {
+        "n": 1200,
+        "gained": 369,
+        "lost": 42,
+        "both": 281
+      },
+      "occluded": {
+        "n": 477,
+        "gained": 182,
+        "lost": 16,
+        "both": 64
+      },
+      "common": {
+        "n": 1120,
+        "gained": 366,
+        "lost": 42,
+        "both": 281
+      },
+      "commonWristCount": 224,
+      "beforeMm": 75.66130874522028,
+      "afterMm": 8.75949588893447
+    },
+    "SingleToDual": {
+      "full": {
+        "n": 1200,
+        "gained": 264,
+        "lost": 57,
+        "both": 386
+      },
+      "occluded": {
+        "n": 477,
+        "gained": 160,
+        "lost": 25,
+        "both": 86
+      },
+      "common": {
+        "n": 1130,
+        "gained": 263,
+        "lost": 57,
+        "both": 386
+      },
+      "commonWristCount": 226,
+      "beforeMm": 22.23762359352095,
+      "afterMm": 8.785402481676392
+    }
+  },
+  "All": {
+    "Mono": {
+      "frames": 252,
+      "samples": 504,
+      "tracked": 473,
+      "direct": 379,
+      "both": 0,
+      "onlyA": 379,
+      "onlyB": 0,
+      "inferred": 94,
+      "missing": 31,
+      "allTips": {
+        "n": 2520,
+        "hits": 822,
+        "percent": 32.619
+      },
+      "sharedTips": {
+        "n": 2365,
+        "hits": 822,
+        "percent": 34.7569
+      },
+      "inside": {
+        "n": 2349,
+        "hits": 818,
+        "percent": 34.8233
+      },
+      "outside": {
+        "n": 171,
+        "hits": 4,
+        "percent": 2.3392
+      },
+      "occluded": {
+        "n": 930,
+        "hits": 134,
+        "percent": 14.4086
+      },
+      "newLineOfSight": {
+        "n": 530,
+        "hits": 100,
+        "percent": 18.8679
+      },
+      "stillBlockedOrOutside": {
+        "n": 400,
+        "hits": 34,
+        "percent": 8.5
+      },
+      "clearA": {
+        "n": 1419,
+        "hits": 684,
+        "percent": 48.203
+      },
+      "wrist": {
+        "n": 473,
+        "median": 76.1314,
+        "mean": 93.3487,
+        "p90": 146.5004
+      },
+      "wristCommon": {
+        "n": 473,
+        "median": 76.1314,
+        "mean": 93.3487,
+        "p90": 146.5004
+      },
+      "wristZ": {
+        "n": 473,
+        "median": 72.2619,
+        "mean": 78.8364,
+        "p90": 131.0186
+      },
+      "palm": {
+        "n": 473,
+        "median": 13.6642,
+        "mean": 17.2203,
+        "p90": 28.7057
+      },
+      "tipMm": {
+        "n": 2365,
+        "median": 27.3221,
+        "mean": 36.7362,
+        "p90": 79.0936
+      },
+      "worldTipMm": {
+        "n": 2365,
+        "median": 86.6032,
+        "mean": 101.3608,
+        "p90": 156.6213
+      },
+      "hingeDeg": {
+        "n": 4730,
+        "median": 11.2826,
+        "mean": 14.134,
+        "p90": 28.9316
+      },
+      "localRotationDeg": {
+        "n": 7095,
+        "median": 16.6816,
+        "mean": 19.3582,
+        "p90": 36.1624
+      },
+      "byDigit": {
+        "thumb": {
+          "n": 504,
+          "hits": 279,
+          "percent": 55.3571
+        },
+        "index": {
+          "n": 504,
+          "hits": 88,
+          "percent": 17.4603
+        },
+        "middle": {
+          "n": 504,
+          "hits": 213,
+          "percent": 42.2619
+        },
+        "ring": {
+          "n": 504,
+          "hits": 172,
+          "percent": 34.127
+        },
+        "pinky": {
+          "n": 504,
+          "hits": 70,
+          "percent": 13.8889
+        }
+      },
+      "bySide": {
+        "L": {
+          "n": 1260,
+          "hits": 330,
+          "percent": 26.1905
+        },
+        "R": {
+          "n": 1260,
+          "hits": 492,
+          "percent": 39.0476
+        }
+      }
+    },
+    "Single": {
+      "frames": 252,
+      "samples": 504,
+      "tracked": 490,
+      "direct": 473,
+      "both": 0,
+      "onlyA": 473,
+      "onlyB": 0,
+      "inferred": 17,
+      "missing": 14,
+      "allTips": {
+        "n": 2520,
+        "hits": 1013,
+        "percent": 40.1984
+      },
+      "sharedTips": {
+        "n": 2365,
+        "hits": 1007,
+        "percent": 42.5793
+      },
+      "inside": {
+        "n": 2349,
+        "hits": 1002,
+        "percent": 42.6564
+      },
+      "outside": {
+        "n": 171,
+        "hits": 11,
+        "percent": 6.4327
+      },
+      "occluded": {
+        "n": 930,
+        "hits": 148,
+        "percent": 15.914
+      },
+      "newLineOfSight": {
+        "n": 530,
+        "hits": 82,
+        "percent": 15.4717
+      },
+      "stillBlockedOrOutside": {
+        "n": 400,
+        "hits": 66,
+        "percent": 16.5
+      },
+      "clearA": {
+        "n": 1419,
+        "hits": 854,
+        "percent": 60.1832
+      },
+      "wrist": {
+        "n": 490,
+        "median": 26.076,
+        "mean": 38.2174,
+        "p90": 85.9643
+      },
+      "wristCommon": {
+        "n": 473,
+        "median": 25.6341,
+        "mean": 34.8891,
+        "p90": 69.7889
+      },
+      "wristZ": {
+        "n": 490,
+        "median": 24.1791,
+        "mean": 32.9837,
+        "p90": 65.4072
+      },
+      "palm": {
+        "n": 490,
+        "median": 10.9105,
+        "mean": 14.8388,
+        "p90": 26.9866
+      },
+      "tipMm": {
+        "n": 2450,
+        "median": 24.4212,
+        "mean": 33.4775,
+        "p90": 71.7892
+      },
+      "worldTipMm": {
+        "n": 2450,
+        "median": 32.6081,
+        "mean": 49.2132,
+        "p90": 103.5951
+      },
+      "hingeDeg": {
+        "n": 4900,
+        "median": 13.7733,
+        "mean": 16.4351,
+        "p90": 31.9926
+      },
+      "localRotationDeg": {
+        "n": 7350,
+        "median": 17.6456,
+        "mean": 20.5986,
+        "p90": 38.7938
+      },
+      "byDigit": {
+        "thumb": {
+          "n": 504,
+          "hits": 364,
+          "percent": 72.2222
+        },
+        "index": {
+          "n": 504,
+          "hits": 156,
+          "percent": 30.9524
+        },
+        "middle": {
+          "n": 504,
+          "hits": 224,
+          "percent": 44.4444
+        },
+        "ring": {
+          "n": 504,
+          "hits": 192,
+          "percent": 38.0952
+        },
+        "pinky": {
+          "n": 504,
+          "hits": 77,
+          "percent": 15.2778
+        }
+      },
+      "bySide": {
+        "L": {
+          "n": 1260,
+          "hits": 513,
+          "percent": 40.7143
+        },
+        "R": {
+          "n": 1260,
+          "hits": 500,
+          "percent": 39.6825
+        }
+      }
+    },
+    "Dual": {
+      "frames": 252,
+      "samples": 504,
+      "tracked": 504,
+      "direct": 504,
+      "both": 464,
+      "onlyA": 9,
+      "onlyB": 31,
+      "inferred": 0,
+      "missing": 0,
+      "allTips": {
+        "n": 2520,
+        "hits": 1562,
+        "percent": 61.9841
+      },
+      "sharedTips": {
+        "n": 2365,
+        "hits": 1540,
+        "percent": 65.1163
+      },
+      "inside": {
+        "n": 2349,
+        "hits": 1549,
+        "percent": 65.943
+      },
+      "outside": {
+        "n": 171,
+        "hits": 13,
+        "percent": 7.6023
+      },
+      "occluded": {
+        "n": 930,
+        "hits": 441,
+        "percent": 47.4194
+      },
+      "newLineOfSight": {
+        "n": 530,
+        "hits": 305,
+        "percent": 57.5472
+      },
+      "stillBlockedOrOutside": {
+        "n": 400,
+        "hits": 136,
+        "percent": 34.0
+      },
+      "clearA": {
+        "n": 1419,
+        "hits": 1108,
+        "percent": 78.0832
+      },
+      "wrist": {
+        "n": 504,
+        "median": 10.1121,
+        "mean": 17.3809,
+        "p90": 26.9552
+      },
+      "wristCommon": {
+        "n": 473,
+        "median": 9.7304,
+        "mean": 13.7685,
+        "p90": 24.0562
+      },
+      "wristZ": {
+        "n": 504,
+        "median": 6.4478,
+        "mean": 11.1065,
+        "p90": 22.4139
+      },
+      "palm": {
+        "n": 504,
+        "median": 6.9856,
+        "mean": 7.9205,
+        "p90": 11.5444
+      },
+      "tipMm": {
+        "n": 2520,
+        "median": 15.6538,
+        "mean": 20.6001,
+        "p90": 42.578
+      },
+      "worldTipMm": {
+        "n": 2520,
+        "median": 13.5146,
+        "mean": 20.9048,
+        "p90": 40.7593
+      },
+      "hingeDeg": {
+        "n": 5040,
+        "median": 13.208,
+        "mean": 16.3472,
+        "p90": 34.8469
+      },
+      "localRotationDeg": {
+        "n": 7560,
+        "median": 16.2216,
+        "mean": 18.8694,
+        "p90": 35.233
+      },
+      "byDigit": {
+        "thumb": {
+          "n": 504,
+          "hits": 386,
+          "percent": 76.5873
+        },
+        "index": {
+          "n": 504,
+          "hits": 196,
+          "percent": 38.8889
+        },
+        "middle": {
+          "n": 504,
+          "hits": 335,
+          "percent": 66.4683
+        },
+        "ring": {
+          "n": 504,
+          "hits": 363,
+          "percent": 72.0238
+        },
+        "pinky": {
+          "n": 504,
+          "hits": 282,
+          "percent": 55.9524
+        }
+      },
+      "bySide": {
+        "L": {
+          "n": 1260,
+          "hits": 768,
+          "percent": 60.9524
+        },
+        "R": {
+          "n": 1260,
+          "hits": 794,
+          "percent": 63.0159
+        }
+      }
+    },
+    "MonoToDual": {
+      "full": {
+        "n": 2520,
+        "gained": 809,
+        "lost": 69,
+        "both": 753
+      },
+      "occluded": {
+        "n": 930,
+        "gained": 337,
+        "lost": 30,
+        "both": 104
+      },
+      "common": {
+        "n": 2365,
+        "gained": 787,
+        "lost": 69,
+        "both": 753
+      },
+      "commonWristCount": 473,
+      "beforeMm": 76.1313921029265,
+      "afterMm": 9.730442268721802
+    },
+    "SingleToDual": {
+      "full": {
+        "n": 2520,
+        "gained": 623,
+        "lost": 74,
+        "both": 939
+      },
+      "occluded": {
+        "n": 930,
+        "gained": 323,
+        "lost": 30,
+        "both": 118
+      },
+      "common": {
+        "n": 2450,
+        "gained": 622,
+        "lost": 74,
+        "both": 939
+      },
+      "commonWristCount": 490,
+      "beforeMm": 26.075965862508326,
+      "afterMm": 9.882419185666741
+    }
+  }
+}

@@ -1,0 +1,146 @@
+<template id="handWorkspace">
+  <nav id="flModes" aria-label="动捕模式">
+    <button id="flBody" aria-pressed="true"><svg viewBox="0 0 20 20"><circle cx="10" cy="3.3" r="1.9"/><path d="M2 6.4 10 8l8-1.6M10 8v4m-4 6 4-6 4 6"/></svg>全身动捕</button>
+    <button id="flHands" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M6 11V4a1.2 1.2 0 0 1 2.5 0v5-6.5a1.25 1.25 0 0 1 2.5 0V9 3.7a1.25 1.25 0 0 1 2.5 0v6.1V6a1.25 1.25 0 0 1 2.5 0v6.3C16 20 8 20 5.5 16L2 10.7c-.7-1.5.9-2.6 2-1.6L6 11Z"/></svg>手部动捕</button>
+  </nav>
+  <aside class="sidebar source-editor fl-hand" id="hSource" aria-label="手部素材与跟踪状态">
+    <section class="card">
+      <div class="card-head">
+        <h3 class="card-title editor-title"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1"/><path d="m7 6 3 2-3 2z"/></svg>视频编辑器</h3>
+        <div class="h-row"><label class="h-check" id="hPointsLabel" title="实线表示直接检出，虚线表示跨帧推算" hidden><input id="hPoints" type="checkbox" checked>叠加</label><button class="link-btn" id="hImport">导入视频</button></div>
+      </div>
+      <div id="hDrop" class="dropzone" tabindex="0" role="button" aria-label="选择手部视频">
+        <svg class="drop-icon" viewBox="0 0 24 24"><path d="M4 14v5h16v-5M12 16V3m-5 5 5-5 5 5"/></svg>
+        <p class="drop-title">拖入视频，或点击选择</p>
+        <p class="drop-sub">MP4 · MOV · AVI · MKV · WebM · M4V</p>
+      </div>
+      <div id="hClip" hidden>
+        <div class="h-source-frame">
+          <video id="hSourceVideo" muted playsinline preload="auto" aria-label="原片"></video>
+          <canvas id="hSourceOverlay"></canvas>
+          <div id="hSourceNote" hidden></div>
+          <span id="hClock">00:00.000</span>
+          <button id="hExpand" class="editor-icon" title="放大原片" aria-label="放大原片"><svg viewBox="0 0 16 16"><path d="M2 6V2h4m4 0h4v4M2 10v4h4m4 0h4v-4"/></svg></button>
+        </div>
+        <div class="h-between"><strong id="hName"></strong><button class="editor-icon" id="hClear" title="移出视图，保留任务"><svg viewBox="0 0 16 16"><path d="m4 4 8 8m0-8-8 8"/></svg></button></div>
+        <div class="h-meta" id="hMeta"></div>
+      </div>
+      <p class="error" role="alert" id="hError" hidden></p>
+    </section>
+    <section class="card" id="hEvidence">
+      <div class="card-head">
+        <h3 class="card-title editor-title"><svg viewBox="0 0 16 16"><path d="M1 9h3l2-6 3 10 2-7 1 3h3"/></svg>跟踪状态</h3>
+        <span class="h-meta" id="hFrame"></span>
+      </div>
+      <div id="hTracking" hidden>
+        <div id="hHands"></div>
+        <div class="h-summary">
+          <div><i class="h-direct"></i>直接检出</div><div><i class="h-est"></i>跨帧推算</div><div><i class="h-miss"></i>无输出</div>
+        </div>
+        <div class="h-hint">按帧统计，出画或缺失均计入无输出。</div>
+      </div>
+      <p class="h-hint" id="hEmptyTrack">完成识别后，可逐帧核对左右手。</p>
+    </section>
+    <section class="card" id="hReview" hidden>
+      <div class="card-head"><h3 class="card-title editor-title"><svg viewBox="0 0 16 16"><path d="M3 14V2h10l-3 4 3 4H3"/></svg>复查点 <span id="hMarkCount"></span></h3>
+        <div><button id="hPrevMark" title="上一处复查" class="editor-icon"><svg viewBox="0 0 16 16"><path d="m10 4-5 4 5 4"/></svg></button><button id="hNextMark" title="下一处复查" class="editor-icon"><svg viewBox="0 0 16 16"><path d="m6 4 5 4-5 4"/></svg></button></div>
+      </div>
+      <div id="hMarks"></div>
+      <button class="btn-secondary small block" id="hInferred">跳到下一段推算</button>
+    </section>
+  </aside>
+
+  <section class="card viewer-card fl-hand" id="hView">
+    <div class="card-head viewport-header">
+      <div class="viewport-menus">
+        <span class="editor-title"><svg viewBox="0 0 16 16"><path d="m8 1.5 5.5 3v7L8 14.5l-5.5-3v-7zM8 8l5.5-3.5M8 8 2.5 4.5M8 8v6.5"/></svg></span>
+        <div id="hViews" class="h-segment">
+          <button data-screen="mesh" aria-pressed="true">3D 视图</button>
+          <button data-screen="source" disabled>原片</button>
+          <button data-screen="ue" disabled>UE 录像</button>
+          <button data-screen="compare" disabled>同步对比</button>
+        </div>
+      </div>
+      <div class="downloads">
+        <button id="hLaunch" class="btn-secondary small" disabled>UE 播放</button>
+        <button id="hExport" class="btn-primary small" disabled>导出动作<svg viewBox="0 0 16 16"><path d="M8 2v8m-3-3 3 3 3-3M2 10v4h12v-4"/></svg></button>
+        <button id="hMax" class="editor-icon" title="放大视图 (双击视口)" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M2 7V2h5m2 0h5v5M2 9v5h5m2 0h5V9"/></svg></button>
+      </div>
+    </div>
+    <div id="hStage">
+      <div id="hCanvas"></div>
+      <video id="hMovie" muted playsinline hidden></video>
+      <canvas id="hMainOverlay"></canvas>
+      <div class="viewport-label" id="hViewLabel"><strong>用户透视</strong><span id="hViewInfo">双手 · 固定手模</span></div>
+      <div class="viewport-toolbar" id="hTools">
+        <button id="hSkin" class="editor-icon" aria-pressed="true" title="显示手模"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 0 0 12Z" fill="currentColor"/></svg></button>
+        <button id="hBones" class="editor-icon" aria-pressed="false" title="显示骨架"><svg viewBox="0 0 16 16"><path d="m5 10 5-5m1 1-3 6m-4-1 3 2M3 10l7-6"/><circle cx="11.8" cy="4" r="2"/><circle cx="5" cy="12" r="2"/></svg></button>
+        <button id="hGrid" class="editor-icon" aria-pressed="true" title="显示网格"><svg viewBox="0 0 16 16"><path d="M2 2h12v12H2ZM2 6h12M2 10h12M6 2v12M10 2v12"/></svg></button>
+        <button id="hFollow" class="editor-icon" aria-pressed="true" title="镜头跟随双手"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5"/><circle cx="8" cy="8" r="1"/><path d="M8 1v3m0 8v3M1 8h3m8 0h3"/></svg></button>
+        <button id="hFit" class="editor-icon" title="重置视角 (Home)"><svg viewBox="0 0 16 16"><path d="M1 6V2h4m6 0h4v4M1 10v4h4m6 0h4v-4"/><circle cx="8" cy="8" r="3"/></svg></button>
+      </div>
+      <div id="hFocus" class="h-segment">
+        <button data-side="both" aria-pressed="true">双手</button><button data-side="L">左手</button><button data-side="R">右手</button>
+      </div>
+      <canvas id="hAxis" width="170" height="170" title="当前视角"></canvas>
+      <div id="hOverlay" role="status">导入视频或选择历史任务</div>
+    </div>
+  </section>
+
+  <section id="hHistory" class="card outliner-editor fl-hand">
+    <div class="card-head"><h3 class="card-title editor-title"><svg viewBox="0 0 16 16"><path d="M3 3v10m0-9h3M3 8h3m-3 4h3m2-8h6M8 8h6m-6 4h6"/></svg>任务历史 <span id="hTotal"></span></h3>
+      <button id="hRefresh" class="editor-icon" title="刷新手部任务"><svg viewBox="0 0 16 16"><path d="M14 3v4h-4M2 13V9h4m-4 0a6 6 0 0 0 11 2M14 7A6 6 0 0 0 3 5"/></svg></button>
+    </div>
+    <div id="hRuns" class="history-scroll"></div>
+  </section>
+  <div class="property-content fl-hand" id="hProps">
+    <section class="card property-sheet">
+      <div class="card-head"><h3 class="card-title editor-title"><svg viewBox="0 0 16 16"><path d="M2 4h3m4 0h5M2 12h6m4 0h2"/><circle cx="7" cy="4" r="2"/><circle cx="10" cy="12" r="2"/></svg>手部设置</h3><button id="hDefaults" class="link-btn">恢复默认</button></div>
+      <form id="hForm">
+        <label class="field"><span>动作来源</span>
+          <select id="hPreset" class="input" name="preset">
+            <option value="near">第一人称游戏 · 近景 8.2</option>
+            <option value="real">真人实录 · 8.1</option>
+            <option value="game">第一人称游戏 · 标准 8.1</option>
+          </select>
+        </label>
+        <div class="field-grid">
+          <label class="field"><span>识别精度</span><select id="hQuality" class="input" name="quality"><option value="full">精度优先</option><option value="fast">轻量</option></select></label>
+          <label class="field"><span>水平视角 (°)</span><input id="hFov" class="input" name="fov" placeholder="自动估算" type="number" min="10" max="155" step="any"></label>
+        </div>
+        <div id="hLensNote" class="setting-help"></div>
+        <hr class="property-divider">
+        <label class="h-option"><span>Blender 和 FBX <small id="hFixed">近景版固定导出</small></span><input type="checkbox" id="hBlend" checked disabled></label>
+        <label class="h-option"><span>录制 UE 和同步对比</span><input type="checkbox" id="hRecord" checked></label>
+        <button class="btn-primary block" id="hStart" type="submit" disabled>开始手部识别</button>
+        <div class="h-hint" id="hTip">每次识别单独保存，保留原片和历史结果。</div>
+      </form>
+    </section>
+    <section id="hStatus" class="card" hidden>
+      <div class="card-head"><h3 class="card-title editor-title"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 4v4l3 1"/></svg>任务进度</h3><button class="link-btn danger" id="hStop">停止</button><span class="h-meta" id="hElapsed"></span></div>
+      <div class="h-between"><span id="hMessage" role="status"></span><span id="hPercent"></span></div>
+      <progress id="hProgress" max="100" value="0"></progress>
+      <div id="hDetail" class="h-hint"></div>
+      <button id="hFolder" class="btn-secondary small block">打开输出目录</button>
+    </section>
+  </div>
+
+  <section class="timeline-editor fl-hand" id="hTimeline" aria-label="手部时间轴">
+    <div class="timeline-head">
+      <h3 class="card-title editor-title"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 4v4l2.5 1.5"/></svg>时间轴</h3>
+      <div class="controls" id="hControls"><button class="editor-icon" id="hRepeat" aria-pressed="false" title="循环播放"><svg viewBox="0 0 16 16"><path d="m10 1 3 3-3 3M13 4H5a3 3 0 0 0-3 3v1m4 7-3-3 3-3m-3 3h8a3 3 0 0 0 3-3V8"/></svg></button></div>
+      <span class="timeline-meta"><span id="hFPS" class="timeline-rate"></span></span>
+    </div>
+    <div id="hRail">
+      <div class="h-tracks"><span></span><span>左手</span><span>右手</span></div>
+      <div id="hStrip"><canvas id="hLanes"></canvas><input type="range" min="0" max="0" value="0" id="hSeek" aria-label="拖动到指定帧" disabled></div>
+    </div>
+  </section>
+  <footer id="hFooter" class="workspace-status fl-hand"><span>左键旋转 · 右键平移 · 滚轮缩放 · 空格播放 · ← → 逐帧</span><span id="hState">AutoHands</span></footer>
+  <dialog id="hSave" class="model-dialog">
+    <header class="model-dialog-head"><h2>导出手部动作</h2><form method="dialog"><button class="editor-icon" aria-label="关闭">✕</button></form></header>
+    <p id="hSaveTitle"></p><div id="hLinks"></div>
+    <button id="hOpenExport" class="btn-secondary small block">打开输出目录</button>
+  </dialog>
+</template>
+<script type="module" src="/hands/editor.js"></script>

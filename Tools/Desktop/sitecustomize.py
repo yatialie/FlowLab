@@ -1,0 +1,30 @@
+"""Opt-in desktop extension. Register a procedural fixed-proportion body only in the private FlowLab backend."""
+import os,sys
+from pathlib import Path
+if os.environ.get("FLOWLAB_BODY")=="Lab52" and Path(sys.argv[0]).name.lower()=="app.py" and Path(sys.executable).resolve().parent==Path("C:/FlowLab/FlowHMR/runtime"):
+    sys.path.insert(0,'C:/FlowLab/FlowHMR')
+    from flowhmr import model_files as mf
+    mf.SMPLH_FILES['lab52']='lab52/Lab52.npz'
+    mf.SMPLH_REFERENCE_ORDER=(*mf.SMPLH_REFERENCE_ORDER,'lab52')
+    import flask
+    old=flask.Flask
+    class LabApp(old):
+        def __init__(self,*a,**kw):
+            super().__init__(*a,**kw)
+            # 01_FlowHMR only. Preserve the stock launcher, model setup and web assets.
+            if os.environ.get("FLOWLAB_UI", "1") != "0":
+                from UI01 import install
+                install(self)
+            @self.after_request
+            def label_body(response):
+                if flask.request.path=='/' and response.status_code==200 and response.mimetype=='text/html':
+                    response.direct_passthrough=False
+                    html=response.get_data(as_text=True)
+                    if mf.smplh_reference()=='lab52':
+                        html=html.replace('class="logo">FlowHMR<','class="logo" title="本地固定比例试验人形，无 MANO 精修">FlowHMR · Lab52<')
+                    response.set_data(html.replace('<option value="neutral"', '<option value="lab52">Lab52 · 本地测试人形</option><option value="neutral"'))
+                    response.headers.pop("ETag",None)
+                return response
+    flask.Flask=LabApp
+    print("FlowLab desktop body",mf.smplh_reference(),flush=True)
+

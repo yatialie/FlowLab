@@ -1,0 +1,226 @@
+{
+  "cases": [
+    {
+      "id": "B01",
+      "source": 75,
+      "output": 75,
+      "first": 0,
+      "rgbMeanDeltaMax": 0.7661,
+      "compareMeanDeltaMax": 0.2145,
+      "minBrightness": 102.598,
+      "transferMm": 0.08142273625807174
+    },
+    {
+      "id": "B02",
+      "source": 45,
+      "output": 45,
+      "first": 0,
+      "rgbMeanDeltaMax": 0.7552,
+      "compareMeanDeltaMax": 0.247,
+      "minBrightness": 104.154,
+      "transferMm": 0.09625264074196652
+    },
+    {
+      "id": "B03",
+      "source": 64,
+      "output": 64,
+      "first": 0,
+      "rgbMeanDeltaMax": 0.7799,
+      "compareMeanDeltaMax": 0.2377,
+      "minBrightness": 102.062,
+      "transferMm": 0.07714027853283452
+    },
+    {
+      "id": "B04",
+      "source": 46,
+      "output": 46,
+      "first": 0,
+      "rgbMeanDeltaMax": 0.7518,
+      "compareMeanDeltaMax": 0.2409,
+      "minBrightness": 104.187,
+      "transferMm": 0.08565255596206438
+    },
+    {
+      "id": "B05",
+      "source": 53,
+      "output": 53,
+      "first": 0,
+      "rgbMeanDeltaMax": 0.7357,
+      "compareMeanDeltaMax": 0.1942,
+      "minBrightness": 87.407,
+      "transferMm": 0.08622586622789924
+    },
+    {
+      "id": "B06",
+      "source": 52,
+      "output": 52,
+      "first": 0,
+      "rgbMeanDeltaMax": 0.7563,
+      "compareMeanDeltaMax": 0.2054,
+      "minBrightness": 88.792,
+      "transferMm": 0.0753135287566358
+    },
+    {
+      "id": "B07",
+      "source": 29,
+      "output": 23,
+      "first": 6,
+      "rgbMeanDeltaMax": 0.7889,
+      "compareMeanDeltaMax": 0.219,
+      "minBrightness": 91.572,
+      "transferMm": 0.0686688103070949
+    },
+    {
+      "id": "B08",
+      "source": 26,
+      "output": 26,
+      "first": 0,
+      "rgbMeanDeltaMax": 0.7698,
+      "compareMeanDeltaMax": 0.2184,
+      "minBrightness": 101.951,
+      "transferMm": 0.07814032324961263
+    },
+    {
+      "id": "B09",
+      "source": 90,
+      "output": 90,
+      "first": 0,
+      "rgbMeanDeltaMax": 0.7718,
+      "compareMeanDeltaMax": 0.1998,
+      "minBrightness": 101.227,
+      "transferMm": 0.09268790557113346
+    },
+    {
+      "id": "B10",
+      "source": 26,
+      "output": 26,
+      "first": 0,
+      "rgbMeanDeltaMax": 0.7765,
+      "compareMeanDeltaMax": 0.215,
+      "minBrightness": 101.117,
+      "transferMm": 0.09448645894198186
+    },
+    {
+      "id": "B11",
+      "source": 30,
+      "output": 30,
+      "first": 0,
+      "rgbMeanDeltaMax": 0.7619,
+      "compareMeanDeltaMax": 0.2568,
+      "minBrightness": 101.7,
+      "transferMm": 0.07191074789319339
+    },
+    {
+      "id": "B12",
+      "source": 30,
+      "output": 30,
+      "first": 0,
+      "rgbMeanDeltaMax": 0.7725,
+      "compareMeanDeltaMax": 0.2547,
+      "minBrightness": 101.467,
+      "transferMm": 0.061961265984862186
+    },
+    {
+      "id": "B13",
+      "source": 50,
+      "output": 50,
+      "first": 0,
+      "rgbMeanDeltaMax": 0.7661,
+      "compareMeanDeltaMax": 0.2488,
+      "minBrightness": 102.442,
+      "transferMm": 0.08289476943355266
+    },
+    {
+      "id": "B14",
+      "source": 55,
+      "output": 55,
+      "first": 0,
+      "rgbMeanDeltaMax": 0.7659,
+      "compareMeanDeltaMax": 0.2262,
+      "minBrightness": 102.647,
+      "transferMm": 0.06299347911241009
+    },
+    {
+      "id": "B15",
+      "source": 33,
+      "output": 33,
+      "first": 0,
+      "rgbMeanDeltaMax": 0.7546,
+      "compareMeanDeltaMax": 0.2292,
+      "minBrightness": 103.044,
+      "transferMm": 0.06460090734275611
+    },
+    {
+      "id": "B16",
+      "source": 29,
+      "output": 29,
+      "first": 0,
+      "rgbMeanDeltaMax": 0.7697,
+      "compareMeanDeltaMax": 0.239,
+      "minBrightness": 101.288,
+      "transferMm": 0.06128043471787077
+    },
+    {
+      "id": "H01",
+      "source": 66,
+      "output": 66,
+      "first": 0,
+      "rgbMeanDeltaMax": 0.8246,
+      "compareMeanDeltaMax": 0.3967,
+      "minBrightness": 87.484,
+      "transferMm": 0.0821232655144495
+    },
+    {
+      "id": "H02",
+      "source": 60,
+      "output": 60,
+      "first": 0,
+      "rgbMeanDeltaMax": 0.8294,
+      "compareMeanDeltaMax": 0.3449,
+      "minBrightness": 98.851,
+      "transferMm": 0.08703259716181667
+    },
+    {
+      "id": "H03",
+      "source": 50,
+      "output": 50,
+      "first": 0,
+      "rgbMeanDeltaMax": 0.8178,
+      "compareMeanDeltaMax": 0.4389,
+      "minBrightness": 86.759,
+      "transferMm": 0.07800641762591085
+    },
+    {
+      "id": "H04",
+      "source": 42,
+      "output": 42,
+      "first": 0,
+      "rgbMeanDeltaMax": 0.8082,
+      "compareMeanDeltaMax": 0.3081,
+      "minBrightness": 85.601,
+      "transferMm": 0.0822164347260959
+    }
+  ],
+  "frames": 951,
+  "outputs": 945,
+  "movie": "87ff7c28533c5e0f9303ca9e273ace6718cec70b478880f480ce348643347057",
+  "results": "9c00b981e5e6e7ddf27bcea4cda994e4e186c90db95987dee6108ce2920341dd",
+  "counts": {
+    "body": {
+      "score": 8074,
+      "samples": 10995,
+      "frames": 733,
+      "2": 725,
+      "1": 2,
+      "0": 6
+    },
+    "hands": {
+      "score": 622,
+      "samples": 2180,
+      "frames": 218,
+      "2": 338,
+      "1": 56,
+      "0": 42
+    }
+  }
+}
