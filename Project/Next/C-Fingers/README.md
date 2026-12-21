@@ -1,16 +1,18 @@
-# C · 手指形态与接触
+# C · 可见手指与骨架转换
 
-[先读项目开发总计划书](../../../项目开发总计划书.md)　·　[阶段总结](../../Summary.md)　·　[会话分工](../../Next.md)　·　[最新数据](../../../Deliveries/NightShift-FOV/Report.md)
+[先读项目开发总计划书](../../../项目开发总计划书.md) · [双机选位任务单](../D-Evaluation/Dual02/README.md) · [分工](../../Next.md) · [Dual01 数据](../../../Deliveries/NightShift-Dual01/Report.md)
 
-## 新会话可直接发送
+## 开场任务
 
-> 我负责 C 线。检查握持时手指偏直、反折、突变、两手交叠和空握，优化通用指节约束与网格避让，保留原时序并比较两种手模。 工作根目录是 C:\FlowLab。先读根目录《项目开发总计划书.md》，再看 AGENTS.md、Project/Summary.md、Project/Next.md 及本目录 README.md。按 Project/Next.md 准备 C01 独立工作副本并在其中工作，未合并前保留 8.2 基准。遵循单机位、非 VR、不手工精修的要求。
+> 在 C:\FlowLab 先读根目录《项目开发总计划书.md》。C01 从双机画面可辨而结果仍错的手指入手，检查关键点、手腕、掌面、指节与骨架映射。分别报告原始观察和转到 Manny 后的结果，暂缓动作意图推断和高级自动精修。 旧版结果只读保留，新样本不用 VR，不手工修补动作。
 
 ## 首个问题
 
-先看握持食指和小指，再看触碰、换手及快速抽回。区分真实高速动作、持续抓握期间抖动和短时翻转。不能仅以关节更慢或检查警报更少判为进步。
+对照步枪右食指和拇指，分清副机绕开了道具、实际能看清、检测正确、最终骨架达标四个环节。两路均不清楚时返回选位检查。
 
 ## 代码位置
+
+双机先查 [证据](../../../Hands/LensLab_Dual01/Scripts/evidence.py)、[联合求解](../../../Hands/LensLab_Dual01/Scripts/recover.py)、[映射](../../../Hands/LensLab_Dual01/Scripts/bind.py) 和 [同口径评分](../../../Hands/LensLab_Dual01/Scripts/score.py)。以下为原有单机对照。
 
 solve82.py、palm82.py、damping8.py、contact8.py、polish8.py、stabilize.py、skincheck.py、subcheck.py。拟合调用位于 egofield82.py 的 fit。
 

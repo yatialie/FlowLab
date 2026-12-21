@@ -6,6 +6,10 @@
 
 [本机项目首页](Project.html)　·　[研发交接](AGENTS.md)　·　[案例与版本](Project/Cases.md)　·　[目录与依赖](Project/Map.md)　·　[全部文件清单](Project/Inventory/files.csv)　·　[整理记录](Project/Handoff.md)
 
+## 当前研发重点
+
+[Dual02 双机位遮挡验证](Project/Next/D-Evaluation/Dual02/README.md) 为下一项任务。先比较互补视角，再验证同步、标定和融合，最后做真人与桌面试用。复杂智能判断和自动精修后置。现有桌面仍使用单片输入，单机游戏录像继续支持。
+
 ## 从哪里看最新进度
 
 [桌面工作台](Project/Next/UI01/README.md) · [一键生成 UE 动画](Project/Next/UI02/README.md) · [Blender 防滑](Project/Next/UI03/README.md) · [20 条动作评分](Project/Next/D-Evaluation/Game01/Report/Report.md) · [双机位实验](Deliveries/NightShift-Dual01/Report.md)
@@ -16,9 +20,9 @@ GitHub 私有仓库保存源码、计划、评分程序及精选报告。以下�
 
 1. [阶段总结与实测基准](Project/Summary.md)　·　[历史清理记录](Project/Cleanup.md)
 2. [下一阶段分工与开场任务](Project/Next.md)　·　[单次实验记录模板](Project/Next/Template.md)
-3. [A 遮挡与漏检](Project/Next/A-Occlusion/README.md)　·　[B 手腕深度](Project/Next/B-Depth/README.md)　·　[C 手指与接触](Project/Next/C-Fingers/README.md)　·　[D 评测验收](Project/Next/D-Evaluation/README.md)
+3. [双机选位任务单](Project/Next/D-Evaluation/Dual02/README.md)　·　[A 单机兼容](Project/Next/A-Occlusion/README.md)　·　[B 手腕深度](Project/Next/B-Depth/README.md)　·　[C 手指与接触](Project/Next/C-Fingers/README.md)　·　[D 评测验收](Project/Next/D-Evaluation/README.md)
 
-[8.2 本机代码快照](Project/Baseline/AutoHands82-source.zip) 与[核验清单](Project/Baseline/v82.json)已保存。A 线可直接使用 [Hands/Dev_A01](Hands/Dev_A01/)，其余方向按需开独立目录。基准算法和旧交付保留原位。
+[8.2 本机代码快照](Project/Baseline/AutoHands82-source.zip) 与[核验清单](Project/Baseline/v82.json)已保存。[Hands/Dev_A01](Hands/Dev_A01/) 是单机维护副本。双机另建独立目录。基准算法和旧交付保留原位。
 
 ## 从这里开始
 

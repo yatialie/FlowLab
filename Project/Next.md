@@ -2,28 +2,28 @@
 
 [先读项目开发总计划书](../项目开发总计划书.md)　·　[阶段总结](Summary.md)　·　[项目说明](../README.md)　·　[封存清单](Baseline/v82.json)　·　[清理记录](Cleanup.md)
 
-不同会话打开的都是本机 `C:\FlowLab`，同名文件会互相影响。先按总计划书第 1 节核对当前任务。已有 [UI01](Next/UI01/README.md)、[UI02](Next/UI02/README.md)、[UI03](Next/UI03/README.md)、[Game01](Next/D-Evaluation/Game01/README.md) 与 [Dual01](Next/D-Evaluation/Dual01/README.md) 的实测记录。表内是下一轮分工，可以只开其中一条线。点击对应链接，第一段引用文字就能用作该会话的开场任务。
+不同会话共用 `C:\FlowLab`，以总计划书第 1 节为准。**新一轮先看 [Dual02 双机选位任务单](Next/D-Evaluation/Dual02/README.md)**。已有 [UI01](Next/UI01/README.md)、[UI02](Next/UI02/README.md)、[UI03](Next/UI03/README.md)、[Game01](Next/D-Evaluation/Game01/README.md) 与 [Dual01](Next/D-Evaluation/Dual01/README.md) 记录。下表是计划，未启动新任务。
 
-| 会话 | 目标 | 首先看什么 | 工作记录示例 |
+| 优先级与任务 | 目标 | 首先看什么 | 记录位置 |
 |---|---|---|---|
-| [A · 遮挡与漏检](Next/A-Occlusion/README.md) | 在不增加背景误报的前提下找回被挡住的手 | 110° 道具遮挡 134/930、逃生误报 1/135 | Next/A-Occlusion/A01.md |
-| [B · 手腕深度](Next/B-Depth/README.md) | 减少单目深度和手腕位置偏差 | 腕位置中位误差 75.1–80.7 mm | Next/B-Depth/B01.md |
-| [C · 手指与接触](Next/C-Fingers/README.md) | 改进屈伸、手型稳定与相互穿插 | 屈伸误差约 14°、手枪交叠帧 | Next/C-Fingers/C01.md |
-| [D · 评测与验收](Next/D-Evaluation/README.md) | 统一复测工具、样本和结果对照 | 三档主实验及两组对照，共 1,008 帧 | Next/D-Evaluation/D01/README.md |
-| Body01 · 全身 | 排查冲刺开头丢帧与根骨路线 | [Game01 的 B07、B03、B06](Next/D-Evaluation/Game01/Report/Report.md) | Next/Body01/README.md |
-| UI04 · 审片与修正 | 保留原始结果和可撤销修改 | [UI03](Next/UI03/README.md) | Next/UI04/README.md |
-| Object01、Dual02 | 分别测试真实接触、真人双机 | [总计划书第 5 节](../项目开发总计划书.md#work) | Next/Object01 或 Next/D-Evaluation/Dual02 |
+| 首要 · [Dual02](Next/D-Evaluation/Dual02/README.md) | 比较互补副机位置，重点查食指、拇指、持物和双手交叉 | [Dual01](Next/D-Evaluation/Dual01/README.md) 的两条换弹和 930 个主机受挡指尖 | Next/D-Evaluation/Dual02/ |
+| 配套 · [D01 评分](Next/D-Evaluation/README.md) | 分开对比 A、B、A+B，检查输入、缓存与旧基准 | [既有分组](../Deliveries/NightShift-Dual01/Checks/scores.json) | Next/D-Evaluation/D01/ |
+| 随后 · Dual03 | 固定相机同步、标定、两路融合、一路失效回退 | [总计划第 5.7 节](../项目开发总计划书.md#work) | Next/D-Evaluation/Dual03/ |
+| 试用 · Dual04、UI04 | 真人复验、双片导入、时间轴、机位来源与可编辑导出 | [UI02](Next/UI02/README.md) 和 [UI03](Next/UI03/README.md) | Next/D-Evaluation/Dual04/ 与 Next/UI04/ |
+| 独立 · Body01 | 排查冲刺开头丢帧与根骨路线 | [Game01 的 B07、B03、B06](Next/D-Evaluation/Game01/Report/Report.md) | Next/Body01/ |
+| 按故障启动 · [A01](Next/A-Occlusion/README.md)、[B01](Next/B-Depth/README.md)、[C01](Next/C-Fingers/README.md) | 单片兼容、手腕深度、可见指节与转换错误 | 对应失败片段和两路证据 | 各自方向目录 |
+| 暂缓 · Object01、复杂自动精修 | 先收集可重复的误修与人工耗时 | [总计划第 5.5–5.6 节](../项目开发总计划书.md#work) | 有证据后再立项 |
 
 ## 先读再改
 
 1. 先读 [总计划书](../项目开发总计划书.md)，确认用户给当前会话的任务。看 [开发交接](../AGENTS.md) 和 [本次总结](Summary.md)，再读对应方向的说明与最新记录。
 2. 给实验选一个独立编号。不同会话不要同时写同一份代码、输出、UE 工程或工作记录。默认保留 8.2 原始基准，用户明确要求合并或调整时按用户指令执行。
-3. A、B、C 可同时做代码和离线分析。需要长时间占用同一张显卡的动捕推理与 UE 录制尽量错开。D 负责可重复的比较，模型输入只包含本段视频与本机位视野。
+3. D01 与 Dual02 同步准备对照。长时间占用同一张显卡的推理和 UE 录制尽量错开。双机只增加同次表演的副机 RGB、相机标定和时间对应。参考骨骼仅供拍摄与评分。
 4. 每个会话把结果写到自己的实验记录，留下命令、输入、分母和失败片段。只有明确进入合并阶段，才统一改主程序和公共总结。
 
 ## 给开发会话的本机准备命令
 
-A 线已有独立副本，直接进入 Hands/Dev_A01。下方示例是给新编号准备工作区。
+双机实验先按 [Dual02](Next/D-Evaluation/Dual02/README.md) 隔离代码、UE 工程、缓存和输出。不要直接运行写入旧 Dual01 的脚本。下面的副本工具只适用于单机 8.2 维护。A01 已有副本，无须重复创建。
 
 先在根目录核验基准。以下两行只读取本地文件，不开启动捕。
 
@@ -48,6 +48,8 @@ A、B、C 可使用 [工作副本工具](Tools/prepare_session.py)。B01 是示�
 
 ## 建议的验收顺序
 
-先做一个短片的可运行性检查，再按六组原实验和两组遮挡对照跑同口径评分。对比 90°、110°、130° 与隐藏道具组，报告共有手帧、全片、两种动作、直接检出、推算和缺失。使用《逃生》检查普通游戏误报和夜视场景，另留未参与开发的普通第一人称录像做独立验证。优先提供实际 UE 回放与原片的同步对照，不能用手工修过的片段代替自动结果。
+双机先按同一主机比较不同副机位置，明确原本受挡、原本清楚、出画和两路无证据四种情况，实测 A、B、A+B。验证同步、标定和回退后再做真人双机。用原片及 UE 实际视口提供四格对比，保留缺失和退步片段。
+
+改动单机或共用模块时，使用三档视野和隐藏道具对照、Game01 手部与《逃生》复测。全身维护用 Game01 全身与真人对照。禁止手工修补自动结果。
 
 [单次实验记录模板](Next/Template.md)　·　[同骨架基准](../Deliveries/NightShift-FOV/Report.md)　·　[普通游戏基准](../Deliveries/NightShift-Outlast/实测说明.md)

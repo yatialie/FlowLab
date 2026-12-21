@@ -1,18 +1,20 @@
-# A · 遮挡与漏检
+# A · 单机兼容、出画与回退
 
-[先读项目开发总计划书](../../../项目开发总计划书.md)　·　[阶段总结](../../Summary.md)　·　[会话分工](../../Next.md)　·　[最新数据](../../../Deliveries/NightShift-FOV/Report.md)
+[先读项目开发总计划书](../../../项目开发总计划书.md) · [双机选位任务单](../D-Evaluation/Dual02/README.md) · [分工](../../Next.md) · [Dual01 数据](../../../Deliveries/NightShift-Dual01/Report.md)
 
-## 新会话可直接发送
+## 开场任务
 
-> 我负责 A 线。以 110° 道具遮挡样本为重点，改进快速动作与重遮挡下的手部识别。先复核初始数据，再改通用算法，保留原版供对照。 工作根目录是 C:\FlowLab。先读根目录《项目开发总计划书.md》，再看 AGENTS.md、Project/Summary.md、Project/Next.md 及本目录 README.md。使用现成的 Hands/Dev_A01 工作副本，在本线独立目录工作，未合并前保留 8.2 基准。遵循单机位、非 VR、不手工精修的要求。
+> 在 C:\FlowLab 先读根目录《项目开发总计划书.md》。A01 是按需维护任务。先看双机主线 Dual02 的失败片段或用户报告的单片问题。区分误报、出画、真正遮挡和身份冲突，保留原版短时恢复。只处理已定位的兼容问题，不研发长时间遮挡猜姿势。 旧版结果只读保留，新样本不用 VR，不手工修补动作。
 
-已有工作副本 [Hands/Dev_A01](../../../Hands/Dev_A01/)。改动放在它的 [Tools](../../../Hands/Dev_A01/Tools/) 中，使用 [本线启动脚本](../../../Hands/Dev_A01/RunNear.cmd)。对照版本见 [BASELINE.json](../../../Hands/Dev_A01/BASELINE.json)。
+已有单机 [A01 副本](../../../Hands/Dev_A01/) 和 [独立入口](../../../Hands/Dev_A01/RunNear.cmd)，不作为双机工作区。
 
 ## 首个问题
 
-优先区分短时遮挡、真正出画和背景人物。关注手腕仍在画面但手指不完整时，是否可从前后帧找回同侧手，并降低重复识别两只手的风险。
+先看主机已出画却仍提供错误候选的片段。检查能否拒绝错误观测、可靠地切换副机，以及输入单片时是否仍能保持旧版能力。
 
 ## 代码位置
+
+双机先查 [证据](../../../Hands/LensLab_Dual01/Scripts/evidence.py)、[联合求解](../../../Hands/LensLab_Dual01/Scripts/recover.py)、[映射](../../../Hands/LensLab_Dual01/Scripts/bind.py) 和 [同口径评分](../../../Hands/LensLab_Dual01/Scripts/score.py)。以下为原有单机对照。
 
 egofield82.py 的 nearfield、restore_fast、unsupported，association8.py、sustain8.py、reacquire8.py、veil8.py。接入点为 near_game82.py 的 recognize。
 

@@ -8,7 +8,7 @@
 
 [阶段总结](Summary.md)　·　[分会话工作区](Next.md)　·　[清理说明](Cleanup.md)
 
-8.2 近景基准位于 Hands/AutoHands8。A 线在 [Hands/Dev_A01](../Hands/Dev_A01/) 独立开发，其他方向按编号准备工作副本。近景版和评测工具的源码副本在 [Baseline](Baseline/)。历史搬迁校验值对应搬迁完成时，之后清理的缓存明细见 [清理清单](History/Cleanup-20261221/cleared.csv)。
+8.2 近景基准位于 Hands/AutoHands8。[Hands/Dev_A01](../Hands/Dev_A01/) 仅保留作单机维护。双机主线从 [Dual02 任务单](Next/D-Evaluation/Dual02/README.md) 接手，另建实验目录。近景版和评测工具的源码副本在 [Baseline](Baseline/)。历史搬迁校验值对应搬迁完成时，之后清理的缓存明细见 [清理清单](History/Cleanup-20261221/cleared.csv)。
 
 ## 研发与复测
 

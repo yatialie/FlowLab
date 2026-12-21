@@ -1,16 +1,18 @@
 # B · 手腕深度与位置
 
-[先读项目开发总计划书](../../../项目开发总计划书.md)　·　[阶段总结](../../Summary.md)　·　[会话分工](../../Next.md)　·　[最新数据](../../../Deliveries/NightShift-FOV/Report.md)
+[先读项目开发总计划书](../../../项目开发总计划书.md) · [双机选位任务单](../D-Evaluation/Dual02/README.md) · [分工](../../Next.md) · [Dual01 数据](../../../Deliveries/NightShift-Dual01/Report.md)
 
-## 新会话可直接发送
+## 开场任务
 
-> 我负责 B 线。拆解单机位手腕深度误差，先区分相机投影、角色尺寸和时序漂移，再实现通用修正。单独保存实验结果并给出各档视野对比。 工作根目录是 C:\FlowLab。先读根目录《项目开发总计划书.md》，再看 AGENTS.md、Project/Summary.md、Project/Next.md 及本目录 README.md。按 Project/Next.md 准备 B01 独立工作副本并在其中工作，未合并前保留 8.2 基准。遵循单机位、非 VR、不手工精修的要求。
+> 在 C:\FlowLab 先读根目录《项目开发总计划书.md》。B01 先从双机融合中的手腕异常入手，核对时间映射、两路标定、同侧对应和角色尺寸。固定求解器比较 A、B、A+B。单独收到单机维护任务时再用 8.2 开发副本。 旧版结果只读保留，新样本不用 VR，不手工修补动作。
 
 ## 首个问题
 
-固定已有手势与有效帧，分开检查画面横向、纵向、镜头深度三个分量，重点看单目尺度和手模尺寸。对比相机视野已知与自动估计时必须标明差异。
+核对相机相对位置与裁切，把横向、纵向和深度误差拆开。A 单机不得读 B 的观测。报告两路可靠、一条可用和冲突时的差异。
 
 ## 代码位置
+
+双机先查 [证据](../../../Hands/LensLab_Dual01/Scripts/evidence.py)、[联合求解](../../../Hands/LensLab_Dual01/Scripts/recover.py)、[映射](../../../Hands/LensLab_Dual01/Scripts/bind.py) 和 [同口径评分](../../../Hands/LensLab_Dual01/Scripts/score.py)。以下为原有单机对照。
 
 bind8.py、calibrate8.py、splice8.py，solve.py 的 align_rays 与 prep。depth.py 还负责双手几何避让，修改时检查指间重叠。
 

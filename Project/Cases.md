@@ -2,7 +2,7 @@
 
 [项目开发总计划书](../项目开发总计划书.md)　·　[本机首页](../Project.html)　·　[项目说明](../README.md)　·　[目录和依赖](Map.md)
 
-新研发会话可查看 [阶段总结](Summary.md)、[下一阶段分工](Next.md) 和 [清理范围](Cleanup.md)。以下为保留的正式成果与历史审片。
+新研发会话可查看 [阶段总结](Summary.md)、[下一阶段分工](Next.md) 和 [清理范围](Cleanup.md)。当前计划见 [Dual02 双机选位](Next/D-Evaluation/Dual02/README.md)，尚未新增拍摄结果。以下为保留的正式成果与历史审片。
 
 ## 最新工作台与评测
 

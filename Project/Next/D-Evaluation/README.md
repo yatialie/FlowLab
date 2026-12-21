@@ -1,16 +1,18 @@
-# D · 评测与独立验收
+# D · 双机配对评测与旧版验收
 
-[先读项目开发总计划书](../../../项目开发总计划书.md)　·　[阶段总结](../../Summary.md)　·　[会话分工](../../Next.md)　·　[最新数据](../../../Deliveries/NightShift-FOV/Report.md)
+[先读项目开发总计划书](../../../项目开发总计划书.md) · [双机选位任务单](../D-Evaluation/Dual02/README.md) · [分工](../../Next.md) · [Dual01 数据](../../../Deliveries/NightShift-Dual01/Report.md)
 
-## 新会话可直接发送
+## 开场任务
 
-> 我负责 D 线。先搭建与封存基准隔离的评测流程，检查输入签名与缓存，再复核三档视野、隐藏道具和普通游戏回归。只处理评分与验收，不调动作。 工作根目录是 C:\FlowLab。先读根目录《项目开发总计划书.md》，再看 AGENTS.md、Project/Summary.md、Project/Next.md 及本目录 README.md。在 Project/Next/D-Evaluation/D01 下独立工作，未合并前保留 8.2 基准。遵循单机位、非 VR、不手工精修的要求。
+> 在 C:\FlowLab 先读根目录《项目开发总计划书.md》。D01 为 Dual02 提供最小配对评测。先核对同一算法的 A、B、A+B，固定主机比较摆位，检查错帧、错缓存、缺失与退步。旧的 LensLab 和 Game01 按影响范围复查，不为搭建完整平台推迟选位。 旧版结果只读保留，新样本不用 VR，不手工修补动作。
 
 ## 首个问题
 
-先验证现有基准文件及两份发布记录。在独立实验输出目录中复现逐手逐帧评分，按同帧、同侧、同指和相同的原始分母比较。记录版本、输入视频、水平视野、脚本摘要、运行时读回和输出目录。
+复核 Dual01 主机被挡 930 个样本，其中 530 个在副机画内且视线绕开道具。为每个候选保存独立版本、主副机参数、时间对应、分母和 UE 实机读回。原始动作、遮挡标签只用于评分。
 
 ## 代码位置
+
+双机先查 [证据](../../../Hands/LensLab_Dual01/Scripts/evidence.py)、[联合求解](../../../Hands/LensLab_Dual01/Scripts/recover.py)、[映射](../../../Hands/LensLab_Dual01/Scripts/bind.py) 和 [同口径评分](../../../Hands/LensLab_Dual01/Scripts/score.py)。以下为原有单机对照。
 
 Hands/LensLab/Scripts 内的 process_clip.py、process_all.py、rebind.py、same.py、scoring.py、control_score.py、verify.py。先看 lab.py 的路径常量和 take.py 的锁定逻辑。
 
@@ -22,4 +24,4 @@ LensLab 原脚本会按固定目录寻找缓存并写入交付。新复测另设
 
 ## 会话记录
 
-已有 [Game01](Game01/README.md) 和 [Dual01](Dual01/README.md) 记录。下一项 D01 负责统一候选复测，复用已有测试能力，另建 `D01/README.md`。可复制 [实验记录模板](../../Next/Template.md)。写清目标、改动、复测结果、失败项和可继续的位置。
+已有 [Game01](Game01/README.md) 和 [Dual01](Dual01/README.md) 记录。D01 配合 Dual02 做候选配对复测，复用已有测试能力，另建 `D01/README.md`。可复制 [实验记录模板](../../Next/Template.md)。写清目标、改动、复测结果、失败项和可继续的位置。
