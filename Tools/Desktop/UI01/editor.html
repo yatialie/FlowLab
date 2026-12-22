@@ -2,17 +2,18 @@
   <nav id="flModes" aria-label="动捕模式">
     <button id="flBody" aria-pressed="true"><svg viewBox="0 0 20 20"><circle cx="10" cy="3.3" r="1.9"/><path d="M2 6.4 10 8l8-1.6M10 8v4m-4 6 4-6 4 6"/></svg>全身动捕</button>
     <button id="flHands" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M6 11V4a1.2 1.2 0 0 1 2.5 0v5-6.5a1.25 1.25 0 0 1 2.5 0V9 3.7a1.25 1.25 0 0 1 2.5 0v6.1V6a1.25 1.25 0 0 1 2.5 0v6.3C16 20 8 20 5.5 16L2 10.7c-.7-1.5.9-2.6 2-1.6L6 11Z"/></svg>手部动捕</button>
+    <button id="flLidar" aria-pressed="false" title="导入 iPhone 后置 LiDAR 的 Stray Scanner ZIP"><svg viewBox="0 0 20 20"><path d="M7 2H2v5m11-5h5v5M2 13v5h5m6 0h5v-5"/><circle cx="10" cy="10" r="4"/><circle cx="10" cy="10" r=".7"/></svg>LiDAR</button>
   </nav>
   <aside class="sidebar source-editor fl-hand" id="hSource" aria-label="手部素材与跟踪状态">
     <section class="card">
       <div class="card-head">
-        <h3 class="card-title editor-title"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1"/><path d="m7 6 3 2-3 2z"/></svg>视频编辑器</h3>
+        <h3 class="card-title editor-title"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1"/><path d="m7 6 3 2-3 2z"/></svg><span id="hSourceTitle">视频编辑器</span></h3>
         <div class="h-row"><label class="h-check" id="hPointsLabel" title="实线表示直接检出，虚线表示跨帧推算" hidden><input id="hPoints" type="checkbox" checked>叠加</label><button class="link-btn" id="hImport">导入视频</button></div>
       </div>
       <div id="hDrop" class="dropzone" tabindex="0" role="button" aria-label="选择手部视频">
         <svg class="drop-icon" viewBox="0 0 24 24"><path d="M4 14v5h16v-5M12 16V3m-5 5 5-5 5 5"/></svg>
-        <p class="drop-title">拖入视频，或点击选择</p>
-        <p class="drop-sub">MP4 · MOV · AVI · MKV · WebM · M4V</p>
+        <p class="drop-title" id="hDropTitle">拖入视频，或点击选择</p>
+        <p class="drop-sub" id="hFormats">MP4 · MOV · AVI · MKV · WebM · M4V · ZIP</p>
       </div>
       <div id="hClip" hidden>
         <div class="h-source-frame">
@@ -26,6 +27,12 @@
         <div class="h-meta" id="hMeta"></div>
       </div>
       <p class="error" role="alert" id="hError" hidden></p>
+    </section>
+    <section class="card" id="hSensor" hidden>
+      <div class="card-head"><h3 class="card-title editor-title">单机深度记录</h3><span class="h-meta" id="hSpace"></span></div>
+      <div class="h-hint" id="hSensorText"></div>
+      <div id="hDepthStats" hidden></div>
+      <button class="link-btn" id="hInstructions">拍摄与导入说明</button>
     </section>
     <section class="card" id="hEvidence">
       <div class="card-head">
@@ -57,6 +64,7 @@
         <div id="hViews" class="h-segment">
           <button data-screen="mesh" aria-pressed="true">3D 视图</button>
           <button data-screen="source" disabled>原片</button>
+          <button data-screen="depth" id="hDepthView" disabled hidden title="近处暖色，远处冷色，低置信度调暗">深度图</button>
           <button data-screen="ue" disabled>UE 录像</button>
           <button data-screen="compare" disabled>同步对比</button>
         </div>
@@ -101,13 +109,16 @@
           <select id="hPreset" class="input" name="preset">
             <option value="near">第一人称游戏 · 近景 8.2</option>
             <option value="real">真人实录 · 8.1</option>
+            <option value="lidar">iPhone LiDAR · 单机 ZIP</option>
             <option value="game">第一人称游戏 · 标准 8.1</option>
           </select>
         </label>
         <div class="field-grid">
           <label class="field"><span>识别精度</span><select id="hQuality" class="input" name="quality"><option value="full">精度优先</option><option value="fast">轻量</option></select></label>
-          <label class="field"><span>水平视角 (°)</span><input id="hFov" class="input" name="fov" placeholder="自动估算" type="number" min="10" max="155" step="any"></label>
+          <label class="field" id="hFovField"><span>水平视角 (°)</span><input id="hFov" class="input" name="fov" placeholder="自动估算" type="number" min="10" max="155" step="any"></label>
+          <label class="field" id="hSideField" hidden><span>跟踪对象</span><select id="hHand" name="hand" class="input"><option value="auto">近景主手</option><option value="both">双手</option><option value="left">左手</option><option value="right">右手</option></select></label>
         </div>
+        <label class="h-option" id="hSpaceField" hidden><span>固定首帧空间 <small>补偿手机移动</small></span><input id="hStabilize" type="checkbox" name="stabilize" value="1"></label>
         <div id="hLensNote" class="setting-help"></div>
         <hr class="property-divider">
         <label class="h-option"><span>Blender 和 FBX <small id="hFixed">近景版固定导出</small></span><input type="checkbox" id="hBlend" checked disabled></label>
@@ -141,6 +152,17 @@
     <header class="model-dialog-head"><h2>导出手部动作</h2><form method="dialog"><button class="editor-icon" aria-label="关闭">✕</button></form></header>
     <p id="hSaveTitle"></p><div id="hLinks"></div>
     <button id="hOpenExport" class="btn-secondary small block">打开输出目录</button>
+  </dialog>
+  <dialog id="hGuide" class="model-dialog">
+    <header class="model-dialog-head"><h2>iPhone 单机手部采集</h2><form method="dialog"><button class="editor-icon" aria-label="关闭">✕</button></form></header>
+    <ol>
+      <li>用 Stray Scanner 后置镜头横拍，建议先选 30 fps。保持手腕和手掌入画，开头让主手清楚可见。</li>
+      <li>录完点 Share，把完整 ZIP 拖进 LiDAR。保留 rgb.mp4、odometry.csv、camera_matrix.csv、depth 和 confidence。无须解压或粘贴墙码。</li>
+      <li>近景主手按首次清晰观测选择。可指定左手、右手或双手。明显跳变或长时间丢失时停在原主体，避免自动接到别人身上。</li>
+      <li>默认动画跟随相机。固定首帧空间会用 ARKit 位姿抵消手机运动。两种模式都会另存相机和世界坐标轨迹。</li>
+      <li>深度图近暖远冷，暗色代表低置信。深度只平移手掌与手指的整体位置，持物、透明材质和握拳时仍可能误判。</li>
+    </ol>
+    <p class="h-hint">FlowLab {{VERSION}} · 本机处理 · 单次小于 1 GiB，最多 5,400 个采集帧。请保持窗口开启。</p>
   </dialog>
 </template>
 <script type="module" src="/hands/editor.js"></script>

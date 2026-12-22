@@ -8,7 +8,7 @@ async function call(path,body) {
   return data;
 }
 
-export function install({active,handFile}) {
+export function install({active,handFile,handJob}) {
   const sheet=document.createElement("link");sheet.rel="stylesheet";sheet.href="/hands/ue/static/bridge.css";document.head.append(sheet);
   const toolbar=document.createElement("div");
   toolbar.id="fbTools";
@@ -25,7 +25,12 @@ export function install({active,handFile}) {
   picker.id="fbFile";picker.type="file";picker.accept=".mp4,.m4v,.mov,.mkv,.avi,.webm";picker.hidden=true;
   document.body.append(picker);
   const busy=d=>["running","stopping"].includes(d?.status);
-  const label=d=>d.mode==="hands"?"手部":d.route==="MMR"?"全身 · Blender":"全身 · UE 直转";
+  const label=d=>d.preset==="lidar"?"手部 · LiDAR":d.mode==="hands"?"手部":d.route==="MMR"?"全身 · Blender":"全身 · UE 直转";
+  const phone=()=>active()&&$("hPreset").value==="lidar";
+  function pick(){
+    picker.accept=phone()?".zip":active()?".mp4,.m4v,.mov,.mkv,.avi,.webm,.zip":".mp4,.m4v,.mov,.mkv,.avi,.webm";
+    picker.click();
+  }
   const route=$("fbRoute");
   route.onchange=()=>{if(dlg.open)show();};
   const updateRoute=()=>{
@@ -48,8 +53,9 @@ export function install({active,handFile}) {
   function show() {
     updateRoute();
     msg("fbKind",active()?"手部 · "+$("hPreset").selectedOptions[0].text:"全身 · 固定机位 · 自动选主角 · HaMeR");
-    msg("fbHint",active()?"选择视频后自动处理，使用独立工程 FlowBridge。":
+    msg("fbHint",phone()?"导入 Stray Scanner ZIP。已识别的同参数动作可直接转为 Manny。":active()?"选择视频后自动处理，使用独立工程 FlowBridge。":
       route.value==="MMR"?"新任务先在 Blender 烘焙，再导入 UE 5.9 的 Manny 骨架。":"本次直接在 UE 转换，重启后默认使用 Blender。");
+    msg("fbNew",phone()?"选择另一个 ZIP":"选择另一段原片");
     if(!dlg.open)dlg.showModal();
   }
   $("fbClose").onclick=()=>dlg.close();
@@ -137,21 +143,26 @@ export function install({active,handFile}) {
       if(working)timer=setTimeout(guard(()=>refresh(current?.id)),1250);
     }
   }
-  async function start(file) {
+  async function start(file,reuse=false) {
     if(!file||working||uploading)return;
     warn();show();
-    if(!file.size||file.size>=1024**3)throw Error("请选择非空且小于 1 GB 的视频。");
+    if(!reuse&&(!file.size||file.size>=1024**3))throw Error("请选择非空且小于 1 GiB 的素材。");
     const form=new FormData();
     form.set("mode",active()?"hands":"body");
     if(!active())form.set("route",route.value);
     if(active()) {
-      if(!$("hFov").checkValidity())throw Error("水平视角须在 10° 至 155° 之间。");
-      form.set("preset",$("hPreset").value);form.set("quality",$("hQuality").value);
-      form.set("fov",$("hFov").value);form.set("blend","0");
+      const zip=/\.zip$/i.test(file.name);
+      if(!zip&&!$("hFov").checkValidity())throw Error("水平视角须在 10° 至 155° 之间。");
+      form.set("preset",zip?"lidar":$("hPreset").value);form.set("quality",$("hQuality").value);
+      form.set("fov",zip?"":$("hFov").value);form.set("blend","0");
+      if(zip){
+        form.set("hand",$("hHand").value);form.set("stabilize",Number($("hStabilize").checked));
+      }
     }
     form.set("review",Number($("fbReview").checked));
-    form.set("video",file);uploading=true;tools();movieOff();
-    $("fbSelected").hidden=false;msg("fbName",file.name);msg("fbStatus","正在复制原始视频到本机独立任务…");
+    if(reuse)form.set("reuse",file.id);else form.set("video",file);
+    uploading=true;tools();movieOff();
+    $("fbSelected").hidden=false;msg("fbName",file.name);msg("fbStatus","正在复制原始素材到本机独立任务…");
     $("fbOps").replaceChildren();$("fbPath").hidden=true;$("fbProgress").hidden=true;
     try { const d=await call("",form);await refresh(d.id); }
     catch(e){await refresh();throw e;}
@@ -160,10 +171,13 @@ export function install({active,handFile}) {
   picker.onchange=guard(async()=>{
     const f=picker.files[0];picker.value="";if(f)await start(f);
   });
-  $("fbNew").onclick=()=>picker.click();
+  $("fbNew").onclick=pick;
   $("fbStart").onclick=guard(async()=>{
     if(working){show();await refresh(working.id);return;}
-    const f=source();if(f)await start(f);else picker.click();
+    const f=source(),job=handJob();
+    if(f)await start(f);
+    else if(phone()&&job?.status==="done"&&job.preset==="lidar")await start(job,true);
+    else pick();
   });
   $("fbTasks").onclick=guard(async()=>{warn();show();await refresh();});
   refresh().catch(()=>{});

@@ -21,7 +21,8 @@ import webview
 
 
 ROOT = Path(__file__).resolve().parents[2]
-TITLE = "FlowHMR"
+IS_FLOWLAB = os.environ.get("FLOWLAB_DESKTOP") == "1"
+TITLE = "FlowLab" if IS_FLOWLAB else "FlowHMR"
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from desktop_downloads import configure_downloads
@@ -419,7 +420,10 @@ def desktop_port(requested):
     # to run beside a source checkout using the usual port.
     if requested != 60550 or not (ROOT / "runtime/python.exe").is_file():
         return requested
-    marker = ROOT / ".cache/desktop-port.txt"
+    if IS_FLOWLAB:
+        # The original desktop also uses 60551 for its optional MCP sidecar.
+        requested = 60560
+    marker = ROOT / (".cache/flowlab-port.txt" if IS_FLOWLAB else ".cache/desktop-port.txt")
     try:
         previous = int(marker.read_text(encoding="ascii"))
     except (OSError, ValueError):
@@ -524,7 +528,7 @@ def main():
         window.events.shown += lambda: threading.Thread(target=start_workspace, daemon=True).start()
         window.events.closed += backend.close
         webview.start(gui="edgechromium", private_mode=False,
-                      storage_path=os.fspath(ROOT / ".cache/webview2"),
+                      storage_path=os.fspath(ROOT / (".cache/flowlab-webview" if IS_FLOWLAB else ".cache/webview2")),
                       icon=os.fspath(ROOT / "assets/flowhmr.ico"))
         if trial_failed.is_set():
             raise SystemExit(1)

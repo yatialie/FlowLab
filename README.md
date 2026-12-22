@@ -6,9 +6,27 @@
 
 [本机项目首页](Project.html)　·　[研发交接](AGENTS.md)　·　[案例与版本](Project/Cases.md)　·　[目录与依赖](Project/Map.md)　·　[全部文件清单](Project/Inventory/files.csv)　·　[整理记录](Project/Handoff.md)
 
-## 当前研发重点
+## 当前桌面版 · 2026.12.22.1
 
-[Dual02 双机位遮挡验证](Project/Next/D-Evaluation/Dual02/README.md) 为下一项任务。先比较互补视角，再验证同步、标定和融合，最后做真人与桌面试用。复杂智能判断和自动精修后置。现有桌面仍使用单片输入，单机游戏录像继续支持。
+双击桌面 **FlowLab** 或运行 [01_FlowHMR.cmd](01_FlowHMR.cmd)。[开始试用](使用与验收.md) · [UI04 验收记录](Project/Next/UI04/README.md) · [恢复本机快捷方式](Tools/CreateShortcut.ps1)
+
+| 录制内容 | 工作台入口 | 主要输出 |
+|---|---|---|
+| 单人全身视频 | 全身动捕 | 3D 预览、Blender、Manny 动画 |
+| 真人或游戏的普通手部视频 | 手部动捕，选择真人、近景或标准游戏 | 手模、跟踪时间轴、FBX |
+| iPhone 后置 LiDAR | LiDAR，直接导入 Stray Scanner 分享的完整 ZIP | 深度图、相机与世界坐标轨迹、可编辑手模和 UE 动画 |
+
+每次识别单独保存。普通视频不带实测深度。双机研究已暂停。GitHub 发布源码与文档，完整本机环境需另备运行库、模型与 UE 资源。
+
+## 既有研究与本机审片
+
+[Head03 手机实录与 UE 双机模拟](Deliveries/NightShift-Head03/Review.html) 已接入真实 Stray Scanner 数据。[实验交接](Project/Next/D-Evaluation/Dual03/Head03/README.md)。两段真人只有主机，已用 UI04 在桌面复测。
+
+[Head02 无标记双视频研究](Deliveries/NightShift-Head02/Review.html) 测了共同背景、弱光、空房、不同焦距与转头。相对追踪有条件可行，纯视频尺度不可靠，保留单机入口。[技术报告](Project/Next/D-Evaluation/Dual03/Head02/Report.md)
+
+[Head01 头戴主机动态标定](Deliveries/NightShift-Head01/Review.html) 已完成 480 帧独立 UE 研究，附空间标定演示与 4K 手部回放。[记录与复测](Project/Next/D-Evaluation/Dual03/Head01/README.md)。未改动桌面与单片入口。
+
+[Dual02 / Dual03 R01 图文报告和四格片](Deliveries/NightShift-Dual02/Review.html) 已完成 3 个副机位置的 UE 换弹对照与 7 个固定位置的码板标定研究。[后续 Dual03](Project/Next/D-Evaluation/Dual03/README.md) 优先复验左前与右前、校时及坏片回退。真人未验证，桌面仍使用单片输入。
 
 ## 从哪里看最新进度
 
@@ -28,7 +46,7 @@ GitHub 私有仓库保存源码、计划、评分程序及精选报告。以下�
 
 | 目的 | 启动或查看 | 说明 |
 |---|---|---|
-| 统一桌面 · 推荐 | [01_FlowHMR.cmd](01_FlowHMR.cmd) | 全身与手部切换，一键生成 Manny 动画、FBX 与回放。全身默认经 Blender 防滑 |
+| 统一桌面 · 推荐 | [01_FlowHMR.cmd](01_FlowHMR.cmd) | 全身、手部、LiDAR 切换，一键生成 Manny 动画、FBX 与回放。全身默认经 Blender 防滑 |
 | 给普通第一人称游戏录像做动捕 | [07_AutoHands82.cmd](07_AutoHands82.cmd) | 8.2 近景预览版。选择视频或把视频拖到脚本上 |
 | 使用带选项的桌面窗口 | [06_AutoHands81.cmd](06_AutoHands81.cmd) | 8.1。可选普通游戏、真人实录、导出设置 |
 | 对照原骨骼与反推结果 | [换弹审片](Deliveries/NightShift-FOV/Review.html) | LensLab。切换视野时保留当前帧，K 叠加关节 |

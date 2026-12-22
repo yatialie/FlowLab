@@ -9,7 +9,7 @@ const move=(id,host)=>host.append(template.getElementById(id));
 document.querySelector(".workspace-tab").replaceWith(template.getElementById("flModes"));
 for (const id of ["hSource","hView","hTimeline"]) move(id,workspace);
 for (const id of ["hHistory","hProps"]) move(id,workspace.querySelector(".properties-editor"));
-for (const id of ["hFooter","hSave"]) move(id,root);
+for (const id of ["hFooter","hSave","hGuide"]) move(id,root);
 
 const set=(id,text)=>$(id).textContent=text;
 const show=(id,visible)=>$(id).hidden=!visible;
@@ -32,14 +32,19 @@ async function api(path,body) {
   return data;
 }
 const stateLabels={running:"识别中",stopping:"停止中",done:"已完成",failed:"未完成",interrupted:"已中断",cancelled:"已停止"};
-const presets={near:"8.2 近景",game:"8.1 游戏",real:"8.1 实录"};
+const presets={near:"8.2 近景",game:"8.1 游戏",real:"8.1 实录",lidar:"LiDAR"};
 const evidence=["无输出","直接检出","跨帧推算"];
 const qualifiers=["","","弱证据","时序","暗部补检","光流","暂不显示","边缘补检","遮挡"];
-const formats={fbx:"FBX 动画",blend:"Blender 工程",motion:"UE 动作流 · AHP",npz:"手部数据 · NPZ",ue:"UE 录像",compare:"同步对比视频",track:"跟踪状态 · CSV",fingers:"手指证据 · CSV",review:"复查点 · CSV",report:"识别报告 · MD"};
+const formats={fbx:"FBX 动画",blend:"Blender 工程",motion:"UE 动作流 · AHP",npz:"手部数据 · NPZ",joints:"21 点轨迹 · CSV",sensor:"传感器轨迹 · NPZ",timing:"时间映射 · CSV",diagnostics:"采集信息 · JSON",depth:"深度图视频",ue:"UE 录像",compare:"同步对比视频",track:"跟踪状态 · CSV",fingers:"手指证据 · CSV",review:"复查点 · CSV",report:"识别报告 · MD"};
 let job=null, file=null, sourceUrl="", blob=null, screen="mesh", side="both";
 let stage=null, loading=null, stageReady=false, hasOpened=false, selecting=0, listing=0;
 let running=null, submitting=false, timer=0, results=[], lastSide="";
 const active=()=>root.classList.contains("fl-hands");
+const lidar=()=>$("hPreset").value==="lidar";
+const isZip=f=>/\.zip$/i.test(f?.name||"");
+const stash={};
+let currentMode="hands";
+const lastKey=()=>"flowlab-"+(currentMode==="lidar"?"lidar":"hand")+"-last";
 const busy=j=>j?.status==="running"||j?.status==="stopping";
 const has=k=>job?.files?.includes(k);
 const transport=createTransport(onFrame,error);
@@ -55,9 +60,13 @@ function updateActions() {
   $("hStart").disabled=!canStart || !!running || submitting;
   set("hStart",submitting?"正在导入…":busy(job)?"正在识别…":running?"查看运行中的任务":job?"重新识别":"开始手部识别");
   if(running && running!==job?.id) $("hStart").disabled=false;
-  for(const id of ["hImport","hClear","hDefaults","hPreset","hQuality","hFov","hRecord"]) $(id).disabled=submitting;
+  for(const id of ["hImport","hClear","hDefaults","hPreset","hQuality","hHand","hRecord","hStabilize","flLidar","flHands","flBody"]) $(id).disabled=submitting;
+  $("hFov").disabled=submitting||lidar();
+  $("hHand").disabled=$("hStabilize").disabled=submitting||!lidar();
   $("hBlend").disabled=submitting || $("hPreset").value==="near";
-  $("flHands").classList.toggle("busy",!!running);
+  const run=results.find(d=>d.id===running);
+  $("flHands").classList.toggle("busy",!!run&&run.preset!=="lidar");
+  $("flLidar").classList.toggle("busy",run?.preset==="lidar");
   $("hExport").disabled=hMenu.disabled=!job?.files?.length;
   $("hLaunch").disabled=!has("motion");
   for(const b of $("hViews").children) {
@@ -75,16 +84,48 @@ function options(d) {
     $("hFov").value=d.fov??"";
     $("hRecord").checked=d.movie;
     $("hBlend").checked=d.blend;
+    $("hHand").value=d.hand||"auto";
+    $("hStabilize").checked=!!d.stabilize;
   }
+  const phone=lidar();
+  currentMode=phone?"lidar":"hands";
+  $("flLidar").setAttribute("aria-pressed",String(active()&&phone));
+  $("flHands").setAttribute("aria-pressed",String(active()&&!phone));
+  $("fileInput").accept=active()?(phone?".zip":"video/*,.zip"):"video/*";
+  for (const id of ["hSideField","hSpaceField","hSensor","hDepthView"])show(id,phone);
+  show("hFovField",!phone);
+  set("hDropTitle",phone?"拖入 Stray Scanner ZIP":"拖入视频，或点击选择");
+  set("hFormats",phone?"原始录制包 · 无须解压":"MP4 · MOV · AVI · MKV · WebM · M4V · ZIP");
+  set("hImport",phone?"导入 ZIP":"导入视频");
+  set("hSourceTitle",phone?"iPhone 录制":"视频编辑器");
+  $("hDrop").setAttribute("aria-label",phone?"选择 Stray Scanner ZIP":"选择手部视频");
+  const sensor=job?.lidar;
+  set("hSpace",sensor?.mode||"");
+  show("hDepthStats",!!sensor);
+  set("hSensorText",sensor?
+    [sensor.samples+" 帧采集",sensor.imu+" 条 IMU",sensor.repeated+" 帧保留上次采样",
+      sensor.missingDepth?sensor.missingDepth+" 帧深度不可用":"",
+      Object.keys(sensor.stops).length?"检测到主体中断，未自动接续":""].filter(Boolean).join(" · "):
+    "用 Stray Scanner 分享一条完整记录。系统读取镜头参数、ARKit 位姿和 LiDAR 深度。");
+  if(sensor)set("hDepthStats","当帧深度 "+sensor.measured+"　邻帧 "+sensor.temporal+"　仅 RGB "+sensor.rgb+"（手帧）");
   const near=$("hPreset").value==="near";
   if(near)$("hBlend").checked=true;
   show("hFixed",near);
-  set("hLensNote",job?.angle?"本次水平视角 "+Number(job.angle).toFixed(1)+"° · 留空自动估算":"可填 10° 至 155°，留空自动估算。");
+  set("hLensNote",phone?(sensor?"已读取镜头参数 · "+Number(job.angle).toFixed(1)+"°":"默认跟随相机，同时导出世界坐标。"):
+    job?.angle?"本次水平视角 "+Number(job.angle).toFixed(1)+"° · 留空自动估算":"可填 10° 至 155°，留空自动估算。");
+  set("hTip",phone?"深度仅校正掌部位置。手靠近边缘、握拳或遮挡时请复查。":"每次识别单独保存，保留原片和历史结果。");
   set("hState","AutoHands "+presets[$("hPreset").value]+($("hQuality").value==="full"?"   ·   FAH-L":"   ·   FAH-S"));
   updateActions();
 }
-$("hDefaults").onclick=()=>{$("hForm").reset();options();};
-$("hPreset").onchange=$("hQuality").onchange=()=>options();
+$("hDefaults").onclick=()=>{const phone=lidar();$("hForm").reset();if(phone)$("hPreset").value="lidar";options();};
+$("hPreset").onchange=protect(async()=>{
+  const next=$("hPreset").value;
+  if((next==="lidar")!==(currentMode==="lidar")){
+    await switchInput(next==="lidar",next);
+  } else options();
+});
+$("hQuality").onchange=()=>options();
+$("hInstructions").onclick=()=>$("hGuide").showModal();
 
 function describe() {
   const d=job;
@@ -108,13 +149,16 @@ function onFrame(i) {
   landmarks.paint(i);
   set("hFrame","第 "+(i+1)+" 帧 · F"+i);
   $("hFrame").title="界面从第 1 帧计数，UE 录像和 CSV 从 F0 计数";
-  const pair=t.L[i]+t.R[i]+(job.states?.L[i]||"")+(job.states?.R[i]||"");
+  const sensor=job.lidar;
+  const pair=t.L[i]+t.R[i]+(job.states?.L[i]||"")+(job.states?.R[i]||"")+
+    (sensor?sensor.depth.L[i]+sensor.depth.R[i]+sensor.repeat[i]:"");
   if(lastSide!==pair) {
     lastSide=pair;
     for(const k of ["L","R"]) {
       const type=Number(t[k][i]), tag=$("hTag"+k);
       const state=job.states?.[k][i], detail=qualifiers[state];
-      tag.textContent=evidence[type]+(detail?" · "+detail:"");
+      tag.textContent=sensor&&type ? (sensor.repeat[i]==="1"?"保留前帧": ["仅 RGB","邻帧深度","当帧深度"][sensor.depth[k][i]]) :
+        evidence[type]+(detail?" · "+detail:"");
       tag.style.color=state==="2"?"var(--model-warning)":["var(--muted)","var(--direct)","var(--estimated)"][type];
     }
   }
@@ -176,7 +220,7 @@ function showView(key) {
   transport.view(url);
   landmarks.paint(transport.frame);
   updateActions();
-  overlay(mesh?(stageReady?"":job?.status==="done"?"正在加载动作…":"导入视频或选择历史任务"):"");
+  overlay(mesh?(stageReady?"":job?.status==="done"?"正在加载动作…":lidar()?"导入完整 ZIP 或选择历史任务":"导入视频或选择历史任务"):"");
   if(mesh && stageReady) {stage.resize();onFrame(transport.frame);}
 }
 $("hExpand").onclick=()=>{
@@ -214,13 +258,14 @@ for(const id of ["hGrid","hSkin","hBones","hFollow"]) {
 function resetSource(d,chosen) {
   transport.pause();
   if(blob)URL.revokeObjectURL(blob);
-  blob=chosen?URL.createObjectURL(chosen):null;
+  blob=chosen&&!isZip(chosen)?URL.createObjectURL(chosen):null;
   job=d;file=chosen;
-  sourceUrl=blob || (d?.source?endpoint(d.id,"source"):"");
+  sourceUrl=blob || (d?.preview?endpoint(d.id,"source"):"");
   const item=d||chosen;
   error();stageReady=false;stage?.load(null);tracks();describe();
   void landmarks.load(d);
   show("hDrop",!item);show("hClip",!!item);show("hSourceNote",!!item&&!sourceUrl);
+  $("hSourceVideo").parentElement.hidden=isZip(item)&&!sourceUrl;
   set("hSourceNote","原片已移走");
   set("hName",item?.name??"");$("hName").title=item?.name??"";
   set("hMeta",d?.frames?[d.width+" × "+d.height,Number(d.fps.toFixed(3))+" fps",d.frames+" 帧"].join(" · "):chosen?formatBytes(chosen.size):"");
@@ -228,8 +273,10 @@ function resetSource(d,chosen) {
   options(d);
   transport.reset(d,sourceUrl);
   showView(d?.status==="done"?"mesh":sourceUrl?"source":"mesh");
-  if(d) localStorage.setItem("flowlab-hand-last",d.id);
-  if(!d) localStorage.removeItem("flowlab-hand-last");
+  if(isZip(item)&&!sourceUrl)overlay(busy(d)?"正在读取手机记录，完成后可逐帧审片":
+    d?.status==="done"?"当前任务缺少原片预览":d?.message||"已选中手机数据包，点击右侧开始手部识别");
+  if(d) localStorage.setItem(lastKey(),d.id);
+  if(!d) localStorage.removeItem(lastKey());
   renderHistory();
 }
 $("hSourceVideo").addEventListener("loadedmetadata",()=>{
@@ -243,9 +290,13 @@ $("hSourceVideo").onerror=()=>{
 };
 function choose(f) {
   if(submitting)return;
-  if(f && !/\.(mp4|m4v|mov|avi|mkv|webm)$/i.test(f.name))return error("请选择支持的视频格式。");
+  if(f && !/\.(mp4|m4v|mov|avi|mkv|webm|zip)$/i.test(f.name))return error("请选择手部视频或 Stray Scanner ZIP。");
   if(f && f.size>=1024**3)return error("导入上限为 1 GB，请先截取片段。");
-  if(f && !f.size)return error("视频是空文件。");
+  if(f && !f.size)return error("所选文件为空。");
+  if(f&&isZip(f)!==lidar()){
+    remember();
+    $("hPreset").value=isZip(f)?"lidar":"near";
+  }
   ++selecting;resetSource(null,f);
 }
 $("hClear").onclick=()=>choose(null);
@@ -319,7 +370,7 @@ function renderHistory() {
     row.title=d.name;
     row.setAttribute("aria-current",String(job?.id===d.id));
     row.innerHTML='<span class="run-thumb"></span><span class="run-info"><span class="run-name"></span><span class="run-sub"></span></span><span class="run-state"></span>';
-    if(d.source) {
+    if(d.preview) {
       const img=new Image();img.alt="";img.loading="lazy";
       img.onload=()=>row.firstChild.classList.add("ready");
       img.src="/hands/jobs/"+d.id+"/thumb";row.firstChild.append(img);
@@ -342,8 +393,9 @@ async function history(initial=false) {
   clearTimeout(timer);
   if(running)timer=setTimeout(poll,900);
   if(initial && !job && !file) {
-    const saved=localStorage.getItem("flowlab-hand-last");
-    const first=running || rows.find(d=>d.id===saved)?.id || rows.find(d=>d.status==="done")?.id || rows[0]?.id;
+    const saved=localStorage.getItem(lastKey());
+    const matches=rows.filter(d=>(d.preset==="lidar")===lidar());
+    const first=matches.find(busy)?.id || matches.find(d=>d.id===saved)?.id || (lidar()?null:matches.find(d=>d.status==="done")?.id || matches[0]?.id);
     if(first) await openJob(first);
     else resetSource(null,null);
   }
@@ -401,23 +453,49 @@ $("hExport").onclick=save;
 $("hFolder").onclick=$("hOpenExport").onclick=protect(()=>api("/"+job.id+"/open/folder",{}));
 $("hLaunch").onclick=protect(()=>api("/"+job.id+"/open/play",{}));
 
-async function mode(hands) {
-  if(hands===active())return;
+function remember(){
+  stash[currentMode]={file,job,frame:transport.frame,settings:{preset:currentMode==="lidar"?"lidar":lidar()?"near":$("hPreset").value,
+    quality:$("hQuality").value,fov:$("hFov").value,blend:$("hBlend").checked,movie:$("hRecord").checked,
+    hand:$("hHand").value,stabilize:$("hStabilize").checked}};
+}
+async function switchInput(phone,preset){
+  remember();
+  ++selecting;
+  const cached=stash[phone?"lidar":"hands"];
+  $("hForm").reset();
+  $("hPreset").value=preset||(phone?"lidar":"near");
+  if(cached?.job){await openJob(cached.job.id,cached.frame);return;}
+  resetSource(null,cached?.file||null);
+  if(cached){options(cached.settings);return;}
+  if(phone)$("hImport").focus();
+}
+async function mode(hands,phone=false) {
+  if(hands===active()){
+    if(hands&&lidar()!==phone)await switchInput(phone);
+    return;
+  }
   if(hands) {
     if(!$("iconPause").classList.contains("hidden"))$("btnPlay").click();
     $("previewVideo").pause();
   }else transport.pause();
   root.classList.toggle("fl-hands",hands);
   $("flBody").setAttribute("aria-pressed",String(!hands));
-  $("flHands").setAttribute("aria-pressed",String(hands));
+  $("flHands").setAttribute("aria-pressed",String(hands&&!phone));
+  $("flLidar").setAttribute("aria-pressed",String(hands&&phone));
   document.querySelectorAll(".editor-menu[open]").forEach(menu=>menu.open=false);
-  if(!hands)return;
+  if(!hands){$("fileInput").accept="video/*";return;}
   stage?.resize();transport.paint();
-  if(!hasOpened){hasOpened=true;await history(true);}
+  if(!hasOpened){
+    hasOpened=true;
+    $("hPreset").value=phone?"lidar":"near";options();
+    await history(true);
+  }else if(lidar()!==phone)await switchInput(phone);
+  else options();
 }
 $("flBody").onclick=protect(()=>mode(false));
 $("flHands").onclick=protect(()=>mode(true));
-import("/hands/ue/static/bridge.js").then(m=>m.install({active,handFile:()=>file}));
+$("flLidar").onclick=protect(()=>mode(true,true));
+import("/hands/ue/static/bridge.js").then(m=>m.install({active,handFile:()=>file,handJob:()=>job}));
 window.addEventListener("keydown",e=>{
   if(!active()||e.isComposing||e.altKey||e.ctrlKey||e.metaKey||document.querySelector("dialog:modal"))return;
   if(e.code==="Escape"&&root.classList.contains("h-wide")) {wide(false);return;}

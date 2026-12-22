@@ -1,6 +1,4 @@
 @echo off
 setlocal
-set "FLOWLAB_BODY=Lab52"
-set "PYTHONPATH=C:\FlowLab\Tools\Desktop"
-cd /d C:\FlowLab\FlowHMR
-start "" "C:\FlowLab\FlowHMR\FlowHMR.exe"
+cd /d "%~dp0"
+start "" "%~dp0FlowHMR\runtime\pythonw.exe" -I -B "%~dp0Tools\LaunchFlowLab.py"

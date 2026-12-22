@@ -10,14 +10,14 @@
 - 研发结束更新编号记录和总计划书的状态、证据、失败项与下一步。并行研发仅改本线记录和独立代码，集成时一并更新总计划书。没有新结果时不修改已验收数字。按本次任务授权决定是否推送，不自动上传本地数据。
 - 项目已经创建。看完 README 和案例索引后先读 [阶段总结](Project/Summary.md) 与 [下一阶段分工](Project/Next.md)，再根据用户当前任务选择相应的工作记录。新请求优先于历史建议。
 - 本机多个 Codex 会话会共享同一目录。以 8.2 近景版和 LensLab 当前结果作可复核基准。用 [基准核验脚本](Project/Tools/baseline.py) 检查源码、依赖与交付签名。该脚本不带参数时只读。
-- 未指定专项而要求继续研发时，先看 [Dual02 双机位选位任务单](Project/Next/D-Evaluation/Dual02/README.md)。以 Dual01 的右前方布局为对照，比较不同副机位置，D01 配套复核。原 8.2、Dual01 和 Game01 R01 只读保留。已有 [A01 副本](Hands/Dev_A01/) 仅供单机兼容排错。[工作区准备工具](Project/Tools/prepare_session.py) 只复制 8.2，不会建立双机实验环境。
+- 未指定专项而要求继续研发时，先看 [UI04 单机 LiDAR](Project/Next/UI04/README.md)，优先处理试拍和软件反馈。用户将双机测试留到后续。原 8.2、Dual01 和 Game01 R01 只读保留。已有 [A01 副本](Hands/Dev_A01/) 仅供单机兼容排错。[工作区准备工具](Project/Tools/prepare_session.py) 只复制 8.2，不会建立双机实验环境。
 - 开发副本用自己的 RunNear.cmd。根目录 07 仍调用封存的 AutoHands8。每个会话把新输出、中间文件和最新结论记入各自的编号目录。共享脚本、正式报告、UE 原工程和汇总文档交由单独的集成会话统一更新，或遵循用户指定的协作方式。
 - 已清除旧编译缓存、暂停残片与重复工作视频。保留的旧交付能直接审片。若要重新打包旧版，先看 [清理范围及恢复入口](Project/Cleanup.md)。
 
 ## 用户已明确的方向
 
-- 聚焦普通第一人称游戏与真人实录。新样本不用 VR 游戏。现有 VR 视频只保留作历史回归。手部遮挡以真实双视角互补为研发重点。只有单路原片时保留现有单机功能，不把长时遮挡姿势预测列为重点。[Dual01](Project/Next/D-Evaluation/Dual01/README.md) 已完成两条 UE 合成换弹实验，未合并桌面版，真人双机待验证。
-- 优先验证副机视线、同步标定、双手对应、融合和失效回退。复杂智能判断、动作意图推断和自动精修后置。保留现有基础约束、防滑、异常提示和可编辑导出。全身路线与高速动作独立推进。评估时不手工补动作，不把特定视频的时间点、手势或标签写入推理。
+- 聚焦普通第一人称游戏与真人实录。新样本不用 VR 游戏。现有 VR 视频只保留作历史回归。目前先用单机位和 LiDAR 处理手部。只有单路原片时保留现有单机功能，不把长时遮挡姿势预测列为重点。[Dual01](Project/Next/D-Evaluation/Dual01/README.md) 已完成两条 UE 合成换弹实验，未合并桌面版，真人双机待验证。
+- 优先验证掌部深度、位姿、时间轴、手侧、失效回退和导出。普通 RGB 流程不依赖传感器。复杂智能判断、动作意图推断和自动精修后置。保留现有基础约束、防滑、异常提示和可编辑导出。全身路线与高速动作独立推进。评估时不手工补动作，不把特定视频的时间点、手势或标签写入推理。
 - 使用独立 UE 场景，暂不接入其他游戏项目。给用户看原片与 UE 实际运行视口的高清同步对比，保留没跟上的时段。区分单帧检出、跨帧推算和没有输出。
 - 中文交流，先给结论、视频和限制。用户说只探讨、暂停时按当次指令执行。
 
@@ -25,7 +25,7 @@
 
 | 工作 | 首先查看 |
 |---|---|
-| 统一桌面 | [01 启动](01_FlowHMR.cmd) → [UI01 工作台](Project/Next/UI01/README.md) → [UI02 生成 UE](Project/Next/UI02/README.md) → [UI03 全身防滑](Project/Next/UI03/README.md) |
+| 统一桌面 | [01 启动](01_FlowHMR.cmd) → [UI01 工作台](Project/Next/UI01/README.md) → [UI02 生成 UE](Project/Next/UI02/README.md) → [UI03 全身防滑](Project/Next/UI03/README.md) → [UI04 单机 LiDAR](Project/Next/UI04/README.md) |
 | 一键动画与评测 | [独立 FlowBridge](UE_UI02/FlowBridge.uproject) · [Game01 20 条基准](Project/Next/D-Evaluation/Game01/README.md) · [双机实验](Project/Next/D-Evaluation/Dual01/README.md) |
 | 8.2 近景版 | [入口](Hands/AutoHands8/Tools/near_game82.py) → [近景过滤与恢复](Hands/AutoHands8/Tools/egofield82.py) → [骨架求解](Hands/AutoHands8/Tools/solve82.py) |
 | 8.1 桌面版 | [studio.py](Hands/AutoHands8/Tools/studio.py) → [pipeline.py](Hands/AutoHands8/Tools/pipeline.py) → [final8.py](Hands/AutoHands8/Tools/final8.py) |
@@ -39,7 +39,7 @@
 
 1. 在 PowerShell 使用项目自带的 `FlowHMR\runtime\python.exe`。现有模型、FAH、MANO、CUDA 依赖、Blender 与 UE 的位置见 [目录说明](Project/Map.md)。
 2. [换弹报告](Deliveries/NightShift-FOV/Report.md) 的主表使用同一 UE 手模。每档 252 帧，2,520 个指尖样本。指尖按同帧同侧相对手腕误差小于 20 mm 判定，缺失计未达标。手枪和步枪的结果不同。原始模板没有独立指尖骨，指尖按末节长度估算。比较时保持口径一致。
-3. 单机输入为本段 RGB 和本机位视野。双机增加同一次表演的独立副机 RGB、时间映射与相机标定，分别报告 A、B、A+B。不得把有手候选等同于所有指尖可见。原骨骼、道具运动和人工标记用于制作参考或评分。现有 LensLab 按锁定的算法摘要和输入做校验，脚本可能复用旧结果。评估新算法时为新版本独立保存任务、录制与验收记录，避免把旧缓存误当成新结果。
+3. 普通单机输入为本段 RGB 和本机位视野。单机 LiDAR 还读同次录制的镜头内参、位姿、深度与置信图，分开报告采集帧和播放帧。双机增加同一次表演的独立副机 RGB、时间映射与相机标定，分别报告 A、B、A+B。不得把有手候选等同于所有指尖可见。原骨骼、道具运动和人工标记用于制作参考或评分。现有 LensLab 按锁定的算法摘要和输入做校验，脚本可能复用旧结果。评估新算法时为新版本独立保存任务、录制与验收记录，避免把旧缓存误当成新结果。
 4. [《逃生》报告](Deliveries/NightShift-Outlast/实测说明.md) 的手数匹配与换弹指尖精度是不同指标。近景版用过本片反馈，属于回归复测。战地 1 的完整录像上次主动暂停，只有 160 秒同步预览可作为已核实视频。
 5. 交接时没有待接管的后台测试或定时任务。多会话开发期间先确认其他会话是否正在占用显卡、运行测试或使用目标编号。
 

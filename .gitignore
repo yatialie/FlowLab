@@ -29,6 +29,7 @@
 !/Project/Next/D-Evaluation/Game01/Audit/release.json
 !/Project/Baseline/v82.json
 !/Tools/*.py
+!/Tools/CreateShortcut.ps1
 !/Tools/clips.txt
 !/Tools/Desktop/**/*.py
 !/Tools/Desktop/**/*.js
@@ -101,6 +102,8 @@
 /FlowHMR/tools/*
 !/FlowHMR/tools/windows/
 !/FlowHMR/tools/windows/desktop.py
+!/FlowHMR/tools/windows/start-web.ps1
+!/FlowHMR/tools/windows/stop-web.ps1
 /Hands/weights/
 /Hands/mano/
 /Hands/deps/

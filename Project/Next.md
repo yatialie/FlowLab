@@ -2,14 +2,15 @@
 
 [先读项目开发总计划书](../项目开发总计划书.md)　·　[阶段总结](Summary.md)　·　[项目说明](../README.md)　·　[封存清单](Baseline/v82.json)　·　[清理记录](Cleanup.md)
 
-不同会话共用 `C:\FlowLab`，以总计划书第 1 节为准。**新一轮先看 [Dual02 双机选位任务单](Next/D-Evaluation/Dual02/README.md)**。已有 [UI01](Next/UI01/README.md)、[UI02](Next/UI02/README.md)、[UI03](Next/UI03/README.md)、[Game01](Next/D-Evaluation/Game01/README.md) 与 [Dual01](Next/D-Evaluation/Dual01/README.md) 记录。下表是计划，未启动新任务。
+不同会话共用 `C:\FlowLab`，以总计划书第 1 节为准。**新一轮先看 [UI04 单机 LiDAR](Next/UI04/README.md)，优先处理单机用户试拍。双机测试暂缓。**。已有 [UI01](Next/UI01/README.md)、[UI02](Next/UI02/README.md)、[UI03](Next/UI03/README.md)、[Game01](Next/D-Evaluation/Game01/README.md) 与 [Dual01](Next/D-Evaluation/Dual01/README.md) 记录。
 
 | 优先级与任务 | 目标 | 首先看什么 | 记录位置 |
 |---|---|---|---|
-| 首要 · [Dual02](Next/D-Evaluation/Dual02/README.md) | 比较互补副机位置，重点查食指、拇指、持物和双手交叉 | [Dual01](Next/D-Evaluation/Dual01/README.md) 的两条换弹和 930 个主机受挡指尖 | Next/D-Evaluation/Dual02/ |
+| 当前 · [UI04](Next/UI04/README.md) | 单机 ZIP、逐帧复查、普通视频与一键生成回归 | [试用指南](../使用与验收.md) | Next/UI04/ |
+| 已完成受控比较 · [Dual02](Next/D-Evaluation/Dual02/README.md) | 左前方待复验，右前方保留。步枪右食指仍差 | [研究记录](Next/D-Evaluation/Dual02/R01.md) | Next/D-Evaluation/Dual02/ |
 | 配套 · [D01 评分](Next/D-Evaluation/README.md) | 分开对比 A、B、A+B，检查输入、缓存与旧基准 | [既有分组](../Deliveries/NightShift-Dual01/Checks/scores.json) | Next/D-Evaluation/D01/ |
-| 随后 · Dual03 | 固定相机同步、标定、两路融合、一路失效回退 | [总计划第 5.7 节](../项目开发总计划书.md#work) | Next/D-Evaluation/Dual03/ |
-| 试用 · Dual04、UI04 | 真人复验、双片导入、时间轴、机位来源与可编辑导出 | [UI02](Next/UI02/README.md) 和 [UI03](Next/UI03/README.md) | Next/D-Evaluation/Dual04/ 与 Next/UI04/ |
+| 暂缓 · [Dual03](Next/D-Evaluation/Dual03/README.md) | 独立动作复验、真实时间校准与自动失效回退 | [总计划第 5.7 节](../项目开发总计划书.md#work) | Next/D-Evaluation/Dual03/ |
+| 暂缓 · Dual04 及双机界面 | 真人复验、双片导入、时间轴、机位来源与可编辑导出 | [UI02](Next/UI02/README.md) 和 [UI03](Next/UI03/README.md) | Next/D-Evaluation/Dual04/ |
 | 独立 · Body01 | 排查冲刺开头丢帧与根骨路线 | [Game01 的 B07、B03、B06](Next/D-Evaluation/Game01/Report/Report.md) | Next/Body01/ |
 | 按故障启动 · [A01](Next/A-Occlusion/README.md)、[B01](Next/B-Depth/README.md)、[C01](Next/C-Fingers/README.md) | 单片兼容、手腕深度、可见指节与转换错误 | 对应失败片段和两路证据 | 各自方向目录 |
 | 暂缓 · Object01、复杂自动精修 | 先收集可重复的误修与人工耗时 | [总计划第 5.5–5.6 节](../项目开发总计划书.md#work) | 有证据后再立项 |
@@ -48,7 +49,9 @@ A、B、C 可使用 [工作副本工具](Tools/prepare_session.py)。B01 是示�
 
 ## 建议的验收顺序
 
-双机先按同一主机比较不同副机位置，明确原本受挡、原本清楚、出画和两路无证据四种情况，实测 A、B、A+B。验证同步、标定和回退后再做真人双机。用原片及 UE 实际视口提供四格对比，保留缺失和退步片段。
+本轮先看 LiDAR 的采集帧、深度来源、保留前帧和缺失，再看普通全身、手部的原片与导出。
+
+恢复双机研究后，先按同一主机比较不同副机位置，明确原本受挡、原本清楚、出画和两路无证据四种情况，实测 A、B、A+B。验证同步、标定和回退后再做真人双机。用原片及 UE 实际视口提供四格对比，保留缺失和退步片段。
 
 改动单机或共用模块时，使用三档视野和隐藏道具对照、Game01 手部与《逃生》复测。全身维护用 Game01 全身与真人对照。禁止手工修补自动结果。
 

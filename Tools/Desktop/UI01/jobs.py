@@ -18,11 +18,14 @@ PYTHON = LAB / "FlowHMR/runtime/python.exe"
 HOME = LAB / "Results/UI01"
 LEGACY = HANDS / "UserRuns"
 EXTENSIONS = {".mp4", ".mov", ".avi", ".mkv", ".webm", ".m4v"}
+PHONE = "lidar"
 FILES = {
     "motion": "Performance.ahp", "fbx": "Performance.fbx", "blend": "Performance.blend",
     "ue": "Performance-UE.mp4", "compare": "Performance-Compare.mp4",
     "track": "tracking.csv", "review": "review.csv", "report": "说明.md",
     "fingers": "finger_evidence.csv", "npz": "Hands.npz",
+    "depth": "Depth.mp4", "joints": "Joints.csv", "sensor": "Capture.npz",
+    "timing": "Timeline.csv", "diagnostics": "Sensor.json",
 }
 # Freeze the same host environment as 06/07, before the body runtime selects CUDA DLLs.
 CHILD_ENV = {k: v for k, v in os.environ.items()
@@ -58,8 +61,15 @@ def local(path, base):
 
 def options(form):
     preset, quality = form.get("preset"), form.get("quality")
-    if preset not in ("near", "real", "game") or quality not in ("full", "fast"):
+    if preset not in ("near", "real", "game", PHONE) or quality not in ("full", "fast"):
         raise ValueError("请选择有效的动作来源和识别精度。")
+    if preset == PHONE:
+        side = form.get("hand", "auto")
+        if side not in ("auto", "left", "right", "both"):
+            raise ValueError("请选择要跟踪的手。")
+        return dict(preset=preset, quality=quality, fov=None, hand=side,
+                    stabilize=form.get("stabilize") == "1", movie=form.get("movie") == "1",
+                    blend=form.get("blend") == "1")
     try:
         fov = float(form["fov"]) if form.get("fov") else None
         if fov is not None and not 10 <= fov <= 155:
@@ -68,6 +78,13 @@ def options(form):
         raise ValueError("水平视角应在 10° 到 155° 之间，留空可自动估算。") from None
     return dict(preset=preset, quality=quality, fov=fov, movie=form.get("movie") == "1",
                 blend=preset == "near" or form.get("blend") == "1")
+
+
+def validate_source(preset, ext):
+    if preset == PHONE and ext != ".zip":
+        raise ValueError("LiDAR 需要 Stray Scanner 分享的完整 ZIP。普通视频请选择真人实录。")
+    if preset != PHONE and ext not in EXTENSIONS:
+        raise ValueError("请导入视频，手机深度包请在手部动捕中选择 LiDAR。")
 
 
 def read_tracks(export, frames):
@@ -120,8 +137,9 @@ class Take:
             if self.folder.resolve().parent != HOME.resolve():
                 raise FileNotFoundError
             self.data = live or load(self.folder / "task.json")
-            if self.data.get("id") != key or self.data.get("ext") not in EXTENSIONS:
+            if self.data.get("id") != key or self.data.get("ext") not in EXTENSIONS | {".zip"}:
                 raise FileNotFoundError
+            validate_source(self.data.get("preset"), self.data["ext"])
             self.source = self.folder / ("input" + self.data["ext"])
             self.source_base = self.folder
             self.run = self.folder / "Run"
@@ -153,13 +171,18 @@ class Take:
 
     def info(self, full=False):
         d = dict(self.data, legacy=self.old)
-        d["source"] = self.source.suffix.lower() in EXTENSIONS and local(self.source, self.source_base)
+        d["source"] = (self.source.suffix.lower() in EXTENSIONS | {".zip"}
+                       and local(self.source, self.source_base))
+        d["preview"] = (d["source"] if self.source.suffix.lower() != ".zip"
+                        else self.done and local(self.run / "constant.mp4", self.folder))
         if self.done:
             meta = load(self.export / "summary.json")
             d.update(frames=int(meta.get("frames", 0)), fps=meta.get("fps", 0),
                      width=meta.get("width"), height=meta.get("height"),
                      angle=meta.get("camera", {}).get("fov"))
             if full:
+                if self.data["preset"] == PHONE:
+                    d["lidar"] = meta.get("lidar", {})
                 d["files"] = [k for k in FILES if self.has(k)]
                 if self.has("track"):
                     d["tracks"], d["marks"] = read_tracks(self.export, d["frames"])
@@ -221,8 +244,7 @@ class Jobs:
         else:
             raise ValueError("请先选择视频。")
         ext = Path(name).suffix.lower()
-        if ext not in EXTENSIONS:
-            raise ValueError("请使用 MP4、MOV、AVI、MKV、M4V 或 WebM 视频。")
+        validate_source(settings["preset"], ext)
         with self.lock:
             if self.active:
                 raise ValueError("已有手部任务在运行。")
@@ -239,7 +261,8 @@ class Jobs:
                 folder.rmdir()
                 raise ValueError("视频是空文件。")
             task = dict(id=key, name=name, ext=ext, created=time.time(), status="running",
-                        message="正在检查视频", progress=0, **settings)
+                        message="正在检查手机数据包" if ext == ".zip" else "正在检查视频",
+                        progress=0, **settings)
             write_task(task)
             self.active = task
             threading.Thread(target=self._run, args=(task,), daemon=True).start()
@@ -265,6 +288,8 @@ class Jobs:
                         with self.lock:
                             if d["status"] == "running":
                                 progress(line.strip(), d)
+                                if line.startswith("LIDAR_ERROR "):
+                                    d["failure"] = line[12:].strip()[:240]
                 passed = p.wait() == 0
         except Exception as exc:
             with (folder / "run.log").open("a", encoding="utf-8") as log:
@@ -279,7 +304,7 @@ class Jobs:
                 elif passed and (Take(d["id"], d).export / "Performance.ahp").is_file():
                     d.update(status="done", message="已完成", progress=100)
                 else:
-                    d.update(status="failed", message="识别未完成，请在任务目录查看 run.log")
+                    d.update(status="failed", message=d.pop("failure", "识别未完成，请在任务目录查看 run.log"))
                 self.active = None
                 write_task(d)
 

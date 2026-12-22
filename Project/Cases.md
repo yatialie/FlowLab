@@ -2,12 +2,17 @@
 
 [项目开发总计划书](../项目开发总计划书.md)　·　[本机首页](../Project.html)　·　[项目说明](../README.md)　·　[目录和依赖](Map.md)
 
-新研发会话可查看 [阶段总结](Summary.md)、[下一阶段分工](Next.md) 和 [清理范围](Cleanup.md)。当前计划见 [Dual02 双机选位](Next/D-Evaluation/Dual02/README.md)，尚未新增拍摄结果。以下为保留的正式成果与历史审片。
+新研发会话可查看 [阶段总结](Summary.md)、[下一阶段分工](Next.md) 和 [清理范围](Cleanup.md)。最新双机试验见 [Dual02 / Dual03 R01](Next/D-Evaluation/Dual02/R01.md)。
 
 ## 最新工作台与评测
 
 | 内容 | 资料 | 适用范围 |
 |---|---|---|
+| UI04 · 桌面 2026.12.22.1 | [试用说明](../使用与验收.md) · [两条原始 ZIP 复测](Next/UI04/README.md) | 单机 LiDAR、相机和世界轨迹、Blender 与 FBX 重载、独立 UE 手模及 Manny 回放 |
+| Head03 | [实录与代理测试](Next/D-Evaluation/Dual03/Head03/README.md) · [本机审片](../Deliveries/NightShift-Head03/Review.html) | 两条真实手机单机录像，三段 UE 双机模拟。区分真人稳定性和合成真值误差 |
+| Head02 | [无标记双视频](Next/D-Evaluation/Dual03/Head02/Report.md) · [空间与手部审片](../Deliveries/NightShift-Head02/Review.html) | 7 组条件。3 组主要场景相对位姿 472 / 480 有解，纯视频实际尺度未通过 |
+| Head01 | [头戴动态标定](Next/D-Evaluation/Dual03/Head01/Report.md) · [同步回放](../Deliveries/NightShift-Head01/Review.html) | 固定副机，头戴主机转动与平移，环境和支架标记互补。480 帧 UE 试验，未验证真人 |
+| Dual02 / Dual03 R01 | [技术报告](Next/D-Evaluation/Dual02/R01.md) · [机位图与 4K 审片](../Deliveries/NightShift-Dual02/Review.html) | 固定双机板标定、三种摆位及错时试验。两条 UE 换弹中左前方 67.3%，未做真人或桌面集成 |
 | 统一工作台与一键生成 | [UI01](Next/UI01/README.md) · [UI02](Next/UI02/README.md) · [UI03](Next/UI03/README.md) | 01 可切换手部和全身，默认全身经 Blender 转到 Manny。旧版直转保留 |
 | Game01 R01 | [测试库](Next/D-Evaluation/Game01/README.md) · [评分](Next/D-Evaluation/Game01/Report/Report.md) · [本机审片](Next/D-Evaluation/Game01/Report/Review.html) | 16 条全身、4 条第一人称，951 帧。同组复测，不能替代真人验收 |
 | Dual01 | [实验记录](Next/D-Evaluation/Dual01/README.md) · [报告](../Deliveries/NightShift-Dual01/Report.md) · [本机审片](../Deliveries/NightShift-Dual01/Review.html) | 两条 UE 模板动作，同一新算法单机 40.2%、双机 62.0%。尚未集成 |

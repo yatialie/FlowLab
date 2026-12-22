@@ -55,10 +55,14 @@ def install(app):
     @app.after_request
     def editor(response):
         if request.path == "/" and response.status_code == 200 and response.mimetype == "text/html":
+            from UI04 import VERSION
             response.direct_passthrough = False
             html = response.get_data(as_text=True)
+            html = html.replace("<title>FlowHMR</title>", f"<title>FlowLab · {VERSION}</title>")
+            html = re.sub(r'<span class="logo"[^>]*>FlowHMR[^<]*</span>',
+                          f'<span class="logo" title="FlowLab {VERSION} · 本机工作台">FlowLab</span>', html, count=1)
             html = html.replace("</head>", '<link rel="stylesheet" href="/hands/editor.css"></head>')
-            ui = (HERE / "editor.html").read_text(encoding="utf-8")
+            ui = (HERE / "editor.html").read_text(encoding="utf-8").replace("{{VERSION}}", VERSION)
             response.set_data(html.replace("</body>", ui + "\n</body>"))
             response.headers.pop("ETag", None)
             response.headers.pop("Last-Modified", None)
@@ -152,7 +156,7 @@ def install(app):
     def media(key, kind):
         take = jobs.get(key)
         src = take.file(kind)
-        download = kind not in ("source", "ue", "compare") or "save" in request.args
+        download = kind not in ("source", "ue", "compare", "depth") or "save" in request.args
         name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", take.data["name"])[:96]
         name = name.rsplit(".", 1)[0] + "-" + src.name
         return send_file(src, as_attachment=download, download_name=name, conditional=True,

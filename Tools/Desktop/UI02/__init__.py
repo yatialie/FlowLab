@@ -7,7 +7,7 @@ import time
 from pathlib import Path
 from uuid import uuid4
 from flask import request, jsonify, send_file, abort
-from UI01.jobs import PYTHON, CHILD_ENV, EXTENSIONS, NO_WINDOW, options, load, local
+from UI01.jobs import PYTHON, CHILD_ENV, NO_WINDOW, options, load, local, validate_source
 from .stream import LAB, EDITOR, PROJECT, ROOT, save
 
 HERE=Path(__file__).resolve().parent
@@ -60,13 +60,23 @@ class Bridge:
         return sorted(rows,key=lambda i:i['created'],reverse=True)
 
     def start(self,form,file):
-        if not file or not file.filename:raise ValueError('请选择原始视频。')
-        name=Path(file.filename).name
-        ext=Path(name).suffix.lower()
         mode=form.get('mode')
-        if ext not in EXTENSIONS or mode not in ('hands','body'):
+        if mode not in ('hands','body'):
             raise ValueError('请导入原始视频文件。')
         config=options(form) if mode=='hands' else {'route':form.get('route','MMR')}
+        previous=None
+        if file and file.filename:
+            name=Path(file.filename).name
+        elif config.get('preset')=='lidar' and form.get('reuse'):
+            previous=self.ordinary.get(form['reuse'])
+            if (previous.old or not previous.done or previous.data.get('preset')!='lidar'
+                    or not local(previous.source,previous.folder)):
+                raise ValueError('无法读取历史 LiDAR 记录，请重新导入 ZIP。')
+            name=previous.data['name']
+        else:
+            raise ValueError('请选择原始视频或手机数据包。')
+        ext=Path(name).suffix.lower()
+        validate_source(config.get('preset'),ext)
         if mode=='body' and config['route'] not in ('MMR','UE'):raise ValueError('未知的重定向方式。')
         config.update(movie=False)
         with self.lock:
@@ -76,7 +86,13 @@ class Bridge:
             folder=directory(key,new_mmr=config.get('route')=='MMR')
             folder.mkdir(parents=True)
             dest=folder/('input'+ext)
-            file.save(dest)
+            if previous:
+                import shutil
+                shutil.copyfile(previous.source,dest)
+                if all(previous.data.get(item)==config[item] for item in ('quality','hand','stabilize')):
+                    config['solvedHand']=previous.key
+            else:
+                file.save(dest)
             if not dest.stat().st_size:
                 dest.unlink();folder.rmdir()
                 raise ValueError('视频是空文件。')

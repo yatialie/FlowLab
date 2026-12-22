@@ -22,6 +22,26 @@ def event(percent,message):
 
 
 def identify(folder,task,video):
+    if task.get('solvedHand'):
+        import shutil
+        key=task['solvedHand']
+        if task.get('preset')!='lidar' or task['mode']!='hands' or not re.fullmatch('[0-9a-f]{32}',key):
+            raise ValueError('无效的手机手部记录。')
+        source=LAB/'Results/UI01'/key/'Run'
+        if source.resolve().parent.parent!=(LAB/'Results/UI01').resolve():
+            raise ValueError('手部记录目录无效。')
+        event(28,'检查原始 ZIP 与已识别的手部动作')
+        if read(source/'input.json')['hash']!=digest(video):
+            raise ValueError('原始 ZIP 已变化，请重新识别后再生成动画。')
+        run=folder/'Run'
+        (run/'Export').mkdir(parents=True)
+        for item in ['constant.mp4','Export/Performance.ahp','Export/Hands.npz','Export/RigTargets.npz','Export/summary.json']:
+            src=source/item
+            if not src.resolve().is_relative_to(source.resolve()) or not src.is_file():
+                raise ValueError('历史结果不完整，请重新识别。')
+            shutil.copy2(src,run/item)
+        save(run/'input.json',dict(read(source/'input.json'),prepared=str(run/'constant.mp4')))
+        return run/'Export',run/'constant.mp4',0
     if task['mode']=='hands':
         launch=[PY,'-B','-u',HERE.parent/'UI01/worker.py',folder]
         cwd=LAB/'Hands/AutoHands8'
@@ -29,14 +49,17 @@ def identify(folder,task,video):
         launch=[PY,'-B','-u',HERE/'body_capture.py',video,folder/'Solve']
         cwd=LAB/'FlowHMR'
     event(2,'正在载入本地识别模型')
+    failure=None
     with sp.Popen(launch,cwd=cwd,env=ENV,creationflags=NO_WINDOW,stdout=sp.PIPE,stderr=sp.STDOUT,
                   encoding='utf-8',errors='replace') as p:
         for line in p.stdout:
             print(line.rstrip(),flush=True)
+            if line.startswith('LIDAR_ERROR '):
+                failure=line[12:].strip()
             if line.startswith('@@ '):
                 _,progress,title=line.strip().split(' ',2)
                 event(2+57*float(progress),title)
-    if p.returncode:raise RuntimeError('视频识别未完成，详见任务日志')
+    if p.returncode:raise RuntimeError(failure or '视频识别未完成，详见任务日志')
     if task['mode']=='hands':
         run=next((folder/'UserRuns').glob('Near-*')) if task['preset']=='near' else folder/'Run'
         assert read(run/'input.json')['hash']==digest(video)
@@ -168,7 +191,7 @@ def main(folder):
     if not PROJECT.is_file() or not TOOL.is_file():raise FileNotFoundError('缺少 UE 5.9 或 FlowBridge 工程')
     if not (ROOT/'Binaries/Win64/UnrealEditor-FlowBridge.dll').is_file():raise RuntimeError('需要编译 FlowBridgeEditor')
     initial=digest(video)
-    save(folder/'source.json',dict(name=task['name'],sha256=initial,mode=task['mode'],reuse=False))
+    save(folder/'source.json',dict(name=task['name'],sha256=initial,mode=task['mode'],reuse=bool(task.get('solvedHand'))))
     solved,prepared,offset=identify(folder,task,video)
     if task['mode']=='body' and task.get('route')=='MMR':
         sys.path.insert(0,str(HERE.parent/'UI03'))
@@ -183,7 +206,7 @@ def main(folder):
         meta.update(compare(out,spec,prepared,offset,solved))
     if digest(video)!=initial:raise ValueError('原始视频发生变化')
     meta.update(inputHash=initial,totalSeconds=time.time()-start,sourceStart=offset,review=task['review'],
-                mode=task['mode'],fps=spec['fps'],reuse=False)
+                mode=task['mode'],fps=spec['fps'],reuse=bool(task.get('solvedHand')))
     save(out/'complete.json',meta)
     print('UE_DONE',meta['asset'],flush=True)
 

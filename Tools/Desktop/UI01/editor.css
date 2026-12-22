@@ -15,7 +15,21 @@
 #flModes button[aria-pressed=true] svg { color:var(--active); }
 :root[data-theme=dark] #flModes button[aria-pressed=true] svg { color:#8dbbf0; }
 #flModes button:hover, .h-segment button:enabled:hover, #hMarks button:hover { background:var(--line); color:var(--text); }
-#flHands.busy::after { content:""; width:6px; height:6px; border-radius:50%; background:var(--accent); }
+#flModes .busy::after { content:""; width:6px; height:6px; border-radius:50%; background:var(--accent); }
+#hGuide { width:min(455px,92vw); padding:16px; max-height:85vh; overflow:auto; }
+#hGuide ol { margin:12px 0; padding-left:20px; line-height:1.75; font-size:13px; }
+#hGuide li+li { margin-top:8px; }
+#hGuide li::marker { color:var(--muted); font-weight:600; }
+#hGuide .model-dialog-head { margin:0; padding:0 0 10px; }
+#hGuide .model-dialog-head h2 { margin:0; font-size:15px; }
+#hSensor .h-hint { margin:2px 0 6px; line-height:1.65; }
+#hDepthStats { line-height:1.6; margin:6px 0; font-size:11px; font-variant-numeric:tabular-nums; }
+#hSpaceField small { color:var(--muted); margin-left:4px; }
+#hView .viewport-menus { min-width:0; }
+@container hand-view (width < 445px) {
+  #hView .viewport-header { height:auto; flex-wrap:wrap; gap:3px; }
+  #hView .downloads { margin-left:auto; }
+}
 @media(max-width:1060px) {
   #flModes button { padding:0 7px }
   .topbar-actions { gap:5px }
