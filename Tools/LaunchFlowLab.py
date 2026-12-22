@@ -18,7 +18,10 @@ def main():
         )
         return
     os.chdir(host)
-    os.environ.update(FLOWLAB_BODY="Lab52", FLOWLAB_DESKTOP="1", PYTHONPATH=str(desktop))
+    sys.path.insert(0, str(desktop))
+    from UI04 import VERSION
+    os.environ.update(FLOWLAB_BODY="Lab52", FLOWLAB_DESKTOP="1", FLOWLAB_PAIR_VERSION=VERSION,
+                      PYTHONPATH=str(desktop))
     sys.argv = [str(entry), "--port", "60550"]
     runpy.run_path(str(entry), run_name="__main__")
 

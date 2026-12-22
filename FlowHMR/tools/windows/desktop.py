@@ -22,7 +22,8 @@ import webview
 
 ROOT = Path(__file__).resolve().parents[2]
 IS_FLOWLAB = os.environ.get("FLOWLAB_DESKTOP") == "1"
-TITLE = "FlowLab" if IS_FLOWLAB else "FlowHMR"
+PAIR_VERSION = os.environ.get("FLOWLAB_PAIR_VERSION") if IS_FLOWLAB else None
+TITLE = f"FlowLab · {PAIR_VERSION}" if PAIR_VERSION else "FlowLab" if IS_FLOWLAB else "FlowHMR"
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from desktop_downloads import configure_downloads
@@ -437,6 +438,8 @@ def desktop_port(requested):
                 port = listener.getsockname()[1]
         except OSError:
             try:
+                if PAIR_VERSION and get_backend_json(port, "/hands/version", timeout=.8).get("version") != PAIR_VERSION:
+                    continue
                 directory = get_backend_json(port, "/api/info", timeout=.8)["model_files"]["directory"]
                 if Path(directory).resolve() != (ROOT / "models").resolve():
                     continue
@@ -528,7 +531,7 @@ def main():
         window.events.shown += lambda: threading.Thread(target=start_workspace, daemon=True).start()
         window.events.closed += backend.close
         webview.start(gui="edgechromium", private_mode=False,
-                      storage_path=os.fspath(ROOT / (".cache/flowlab-webview" if IS_FLOWLAB else ".cache/webview2")),
+                      storage_path=os.fspath(ROOT / (f".cache/flowlab-{PAIR_VERSION}-webview" if PAIR_VERSION else ".cache/flowlab-webview" if IS_FLOWLAB else ".cache/webview2")),
                       icon=os.fspath(ROOT / "assets/flowhmr.ico"))
         if trial_failed.is_set():
             raise SystemExit(1)

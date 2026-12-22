@@ -26,6 +26,9 @@ FILES = {
     "fingers": "finger_evidence.csv", "npz": "Hands.npz",
     "depth": "Depth.mp4", "joints": "Joints.csv", "sensor": "Capture.npz",
     "timing": "Timeline.csv", "diagnostics": "Sensor.json",
+    "secondary": "Secondary.mp4", "pairing": "Pair.json", "pairs": "PairFrames.csv",
+    "single": "Primary.npz",
+    "tips": "Fingertips.csv",
 }
 # Freeze the same host environment as 06/07, before the body runtime selects CUDA DLLs.
 CHILD_ENV = {k: v for k, v in os.environ.items()
@@ -183,6 +186,8 @@ class Take:
             if full:
                 if self.data["preset"] == PHONE:
                     d["lidar"] = meta.get("lidar", {})
+                    if self.data.get("paired"):
+                        d["pairInfo"] = meta.get("pair", {})
                 d["files"] = [k for k in FILES if self.has(k)]
                 if self.has("track"):
                     d["tracks"], d["marks"] = read_tracks(self.export, d["frames"])
@@ -230,8 +235,10 @@ class Jobs:
                         continue
         return sorted(entries, key=lambda row: row["created"], reverse=True)
 
-    def start(self, form, video):
+    def start(self, form, video, secondary=None):
+        from UI06.inputs import configure
         settings = options(form)
+        old = None
         if video and video.filename:
             name = Path(video.filename).name
             origin = None
@@ -245,6 +252,7 @@ class Jobs:
             raise ValueError("请先选择视频。")
         ext = Path(name).suffix.lower()
         validate_source(settings["preset"], ext)
+        add_secondary = configure(settings, form, secondary, old)
         with self.lock:
             if self.active:
                 raise ValueError("已有手部任务在运行。")
@@ -260,6 +268,14 @@ class Jobs:
                 path.unlink()
                 folder.rmdir()
                 raise ValueError("视频是空文件。")
+            if add_secondary:
+                try:
+                    add_secondary(folder)
+                except Exception:
+                    (folder / ("secondary" + settings["auxExt"])).unlink(missing_ok=True)
+                    path.unlink()
+                    folder.rmdir()
+                    raise
             task = dict(id=key, name=name, ext=ext, created=time.time(), status="running",
                         message="正在检查手机数据包" if ext == ".zip" else "正在检查视频",
                         progress=0, **settings)

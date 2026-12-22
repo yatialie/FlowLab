@@ -26,13 +26,29 @@ def export(data, obs, res, options, run, out, work, fov):
     original = res["valid"]
     state = res["depth_state"]
     valid = original[idx] & data["usable"][:, None]
-    direct = valid & data["direct"][:, None]
+    auxiliary = res.get("secondary", np.zeros_like(original))
+    direct = valid & data["direct"][:, None] & ~auxiliary[idx]
     uv = masked(obs["uv"][idx], valid)
+    if auxiliary.any():
+        rays = res["camera"] @ data["K"][:, None].swapaxes(-2, -1)
+        pixels = rays[..., :2] / rays[..., 2:].clip(1.0e-6)
+        uv[auxiliary[idx] & valid] = pixels[idx][auxiliary[idx] & valid]
     xyz = masked(res["pose"][idx] / 100, valid)
     depth = state[idx].copy()
     depth[~valid] = 0
     risks = np.where(direct, 1.0 - obs["q"][idx], 1.0).clip(0, 1)
-    rig = retarget(res["pose"][idx], valid, direct, size, focal, fps, risks)
+    if "events" in res:
+        from UI07.fit import preview_pose
+        source_to_tick={int(k):i for i,k in enumerate(idx) if data["direct"][i]}
+        events=[dict(e,t=source_to_tick[e["t"]]) for e in res["events"]]
+        rig,res['previewScale']=preview_pose(res['pose'][idx],events,options,valid,direct,size,focal,fps,risks)
+        # Repeated ticks must replay the original pose, not re-solve a contact with a new time.
+        if not data["direct"].all():
+            take=np.array([source_to_tick[int(k)] for k in idx])
+            for key in ("P","Q","kps"):
+                rig[key]=rig[key][take]
+    else:
+        rig = retarget(res["pose"][idx], valid, direct, size, focal, fps, risks)
     np.savez(work / "delivery.npz", **rig)
     pack(rig, out / "Performance.ahp", False, work / "animation.npz")
     fixed = masked(rig["kps"][:, ::-1][:, :, np.argsort(np.r_[0, 5:21, 1:5])], valid)
@@ -59,7 +75,7 @@ def export(data, obs, res, options, run, out, work, fov):
         focal=focal,
         cuts=rig["cuts"],
         weak=empty,
-        secondary=empty,
+        secondary=auxiliary[idx] & valid,
         optical=empty,
         withheld=empty,
         depth_state=depth,
@@ -73,6 +89,7 @@ def export(data, obs, res, options, run, out, work, fov):
         world_m=world,
         camera_m=camera,
         valid=original,
+        wrist_inferred=auxiliary,
         depth_state=state,
         R=data["R"],
         camera_center_m=data["center"] / 100,
@@ -99,7 +116,11 @@ def export(data, obs, res, options, run, out, work, fov):
                             round(sec, 7),
                             side,
                             j,
-                            STATE[state[i, h]] if original[i, h] else "missing",
+                            "secondary-inferred-wrist"
+                            if auxiliary[i, h]
+                            else STATE[state[i, h]]
+                            if original[i, h]
+                            else "missing",
                             *[round(x, 7) if np.isfinite(x) else "" for x in pts],
                         ]
                     )
@@ -114,7 +135,13 @@ def export(data, obs, res, options, run, out, work, fov):
                     "LR"[h],
                     int(valid[i, h]),
                     int(direct[i, h]),
-                    STATE[depth[i, h]] if direct[i, h] else "held" if valid[i, h] else "missing",
+                    STATE[depth[i, h]]
+                    if direct[i, h]
+                    else "secondary-inferred-wrist"
+                    if valid[i, h] and auxiliary[idx[i], h] and data["direct"][i]
+                    else "held"
+                    if valid[i, h]
+                    else "missing",
                 ]
             )
     with (out / "Timeline.csv").open("w", encoding="utf-8-sig", newline="") as f:
@@ -136,7 +163,7 @@ def export(data, obs, res, options, run, out, work, fov):
         w.writerow(["frame", "time_s", "priority", "reason"])
         for i in np.flatnonzero(np.any(valid[1:] != valid[:-1], axis=1)) + 1:
             w.writerow([i, round(i / fps, 7), 1, "visibility_change"])
-    counts = [int(((state == s) & original).sum()) for s in range(3)]
+    counts = [int(((state == s) & original & ~auxiliary).sum()) for s in range(3)]
     info = dict(
         samples=len(t),
         elapsed=round(float(t[-1]), 5),
@@ -151,6 +178,7 @@ def export(data, obs, res, options, run, out, work, fov):
         measured=counts[2],
         temporal=counts[1],
         rgb=counts[0],
+        wristInferred=int(auxiliary.sum()),
     )
     save(out / "Sensor.json", info)
     info["depth"] = {s: "".join(map(str, depth[:, h])) for h, s in enumerate("LR")}

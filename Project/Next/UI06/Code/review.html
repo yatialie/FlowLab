@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlowLab · 双机手部实测</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1500px;background:#10161e;color:#edf2f7;font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;padding:0 4vw 50px}
+header,.row,.nav,.key{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;padding:25px 0 17px;border-bottom:1px solid #34404d}
+header b{font-size:20px;letter-spacing:.5px}small,header span,.muted{color:#a8bacb}h1{font-size:clamp(23px,3vw,34px);margin:19px 0 3px;letter-spacing:.2px}
+p{margin:3px 0 14px}a{color:#92dcfa;text-underline-offset:4px}video{width:100%;max-height:68vh;background:#080d12;display:block;border-radius:9px}
+button,select{cursor:pointer;font:inherit;border-radius:6px;background:#223040;border:1px solid #354658;color:#eef3f8;padding:6px 12px}
+button:hover,button:focus{border-color:#7fe1bf}strong,b.em{color:#8aeac8}#counter{font:16px Consolas,monospace;margin-left:auto;font-variant-numeric:tabular-nums}
+#tools{background:#151f2b;padding:15px 18px;border-radius:0 0 8px 8px}#tracks{display:grid;grid-template-columns:52px 1fr 96px;gap:6px;margin:12px 0;align-items:center}canvas{width:100%;height:20px;cursor:crosshair;border-radius:3px}#tracks span{font-size:13px}
+.key{font-size:13px;color:#b9cad8}.key i{display:inline-block;margin-right:6px;width:10px;height:10px;border-radius:2px}
+.nav{margin:15px 0 23px}.nav button{padding:7px 11px;font-size:14px}main{display:grid;gap:13px;grid-template-columns:1fr 1fr}article{background:#17212d;border:1px solid #2b3847;border-radius:10px;padding:15px 21px}
+h2{font-size:18px;margin:0 0 10px}td,th{text-align:right;border-bottom:1px solid #314153;padding:6px 0}td:first-child,th:first-child{text-align:left}table{font-variant-numeric:tabular-nums;width:100%;font-size:14px;margin:8px 0 14px}
+small{display:block;margin-top:8px}footer{margin-top:17px}a{margin-right:16px}
+@media(max-width:760px){main{display:block}article{margin-top:10px}#counter{margin-left:0}#tools{padding:10px}.row,.key{gap:7px}}
+</style>
+<header><b>FlowLab <span> /  双机手部实测</span></b><span>2026.12.22.2　 ·　 30 fps　 ·　 675 帧</span></header>
+<h1>副机帮助找回左手，指尖接触仍需复查</h1>
+<p class="muted">上排是同一动作的两路实拍，下排是同一 UE 手模的两次实际回放。单机对照和双机使用相同的近景筛选。建议先看 18.3 秒之后。</p>
+<video controls playsinline preload="metadata" muted src="FlowLab-Dual-LiDAR.mp4"></video>
+<div id="tools">
+<div class="row"><button id="begin">从头播放</button><button id="prev">← 上一帧</button><button id="next">下一帧 →</button><select aria-label="速度" id="rate"><option value=".25">0.25 倍</option><option value=".5">0.5 倍</option><option value="1" selected>原速</option></select><span id="counter"></span></div>
+<div id="tracks"><span>左手</span><canvas id="l" width="2025" height="28"></canvas><span id="ls"></span><span>右手</span><canvas id="r" width="2025" height="28"></canvas><span id="rs"></span></div>
+<div class="key" id="key"></div></div>
+<div class="nav"><button data-i="62">02.07　副机开始</button><button data-i="150">05.00　捏指</button><button data-i="330">11.00　摊掌</button><button data-i="550">18.33　推算左腕</button><button data-i="567">18.90　主机接回</button><button data-i="600">20.00　右手偏差</button><button data-i="630">21.00　比心</button></div>
+<main>
+<article><h2>同一段素材的跟踪情况</h2><table><tr><th>方法</th><th>左手</th><th>右手</th></tr>
+<tr><td>原版单机（含误跟）</td><td>539</td><td>139</td></tr>
+<tr><td>单机加近景筛选</td><td>550</td><td>622</td></tr>
+<tr><td>双机融合</td><td><strong>667</strong></td><td><strong>622</strong></td></tr></table>
+<p>两只手各有 675 帧。左手新增 117 帧，其中 95 帧由副机核对后接回主机，22 帧使用副机手型和推算手腕。右手恢复主要来自排除持机人的手。</p>
+<small>左手仍缺 8 帧，右手缺 53 帧。出画也计缺失。有手部输出并不代表每根手指都可见。</small></article>
+<article><h2>手型精度提高了多少</h2>
+<p>两路均能独立核对的 324 个手帧中，指尖投影相对掌心的平均偏差由画宽的 <strong>2.151% 降到 2.100%</strong>，相对下降约 2.4%。其中 79 个手帧改善、9 个变差、236 个保持原结果。</p>
+<p>每两秒人工抽查一组画面。在单、双机都能输出的位置，主机画面偏差从 15.2 增至 16.6 像素，副机从 23.4 降至 22.1 像素。比心时 UE 手模的指尖仍留有间隙。</p>
+<small>评测基于图像和另一套关键点检测。没有真人三维真值，不能据此宣称毫米精度或所有动作都改善。</small></article></main>
+<footer><a href="FlowLab-Dual-LiDAR.mp4">打开 4K 视频</a><a href="../../Project/Next/UI06/README.md">技术记录</a><a href="PairFrames.csv">逐帧机位来源</a><a href="Manny.mp4">Manny 重定向回放</a></footer>
+<script>
+const v=document.querySelector('video'), get=i=>document.getElementById(i), tracks=__TRACKS__;
+const labels=['无输出','主机','双机修正','双机确认','副机 · 腕推算'],colors=['#485567','#6da5d1','#61cea9','#b2d987','#f5bb63'];
+get('key').innerHTML=labels.map((s,i)=>'<span><i style="background:'+colors[i]+'"></i>'+s+'</span>').join('');
+const current=()=>Math.max(0,Math.min(674,Math.floor(v.currentTime*30+.001)));
+function seek(i){v.pause();v.currentTime=(Math.max(0,Math.min(674,i))+.1)/30;refresh()}
+function refresh(){
+ let i=current();get('counter').textContent='F '+String(i).padStart(3,"0")+' / 674    '+(i/30).toFixed(2)+' s';
+ for(const k of ['l','r']){const a=tracks[k],ctx=get(k).getContext('2d');
+ for(let j=0;j<a.length;j++){ctx.fillStyle=colors[a[j]];ctx.fillRect(j*3,0,3,28)}
+ ctx.fillStyle='#fff';ctx.fillRect(i*3,0,4,28);
+ get(k+'s').textContent=labels[a[i]];get(k+'s').style.color=colors[a[i]];}
+}
+for(const k of ['l','r'])get(k).onclick=e=>seek(Math.floor(e.offsetX/get(k).clientWidth*675));
+get('prev').onclick=()=>seek(current()-1);get('next').onclick=()=>seek(current()+1);get('rate').onchange=e=>v.playbackRate=Number(e.target.value);
+get('begin').onclick=()=>{v.currentTime=0;v.play()};
+document.querySelectorAll('[data-i]').forEach(el=>el.onclick=()=>seek(+el.dataset.i));
+window.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();seek(current()+(e.key==='ArrowLeft'?-1:1))}},true);
+function progress(){refresh();if(!v.paused)requestAnimationFrame(progress)}
+v.onplay=progress;v.onseeked=v.onpause=refresh;v.onloadedmetadata=()=>seek(630);refresh();
+</script></html>

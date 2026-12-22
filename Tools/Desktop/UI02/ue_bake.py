@@ -89,7 +89,7 @@ def make_level(mesh,seq,bounds):
         setp(lc,source_width=300.,source_height=210.,attenuation_radius=1750.,intensity=float(power),
              light_color=u.Color(*color,255),cast_shadows=False)
     if hands:
-        cam=spawn(u.CameraActor,'First person',0,12,160,90)
+        cam=spawn(u.CameraActor,'First person',0,12+float(spec.get('eyeDeltaCm',0.)),160,90)
         fov=float(spec['fov'])
     else:
         dist=max(420.,(high[0]-low[0]+130.)*1.25,(high[2]-low[2]+50.)*1.95)+(high[1]-low[1])*.5

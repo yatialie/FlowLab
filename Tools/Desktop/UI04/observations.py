@@ -88,7 +88,7 @@ def appearance(file, pixels, valid):
     return similarity
 
 
-def extract(folder, file, data, cut):
+def extract(folder, file, data, cut, *, selector=None):
     K = data["K"]
     n = len(K)
     checksum = digest(file)
@@ -102,6 +102,8 @@ def extract(folder, file, data, cut):
             json.loads(str(raw["config"]))["sha"] == checksum and int(raw["n"]) == n,
             "手部识别帧与视频不一致。",
         )
+        if selector is not None:
+            selector(raw, data)
         if not len(raw["side"]):
             # A failed pass must not index an empty observation array.
             passes.append(

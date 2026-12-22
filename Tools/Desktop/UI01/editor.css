@@ -25,6 +25,16 @@
 #hSensor .h-hint { margin:2px 0 6px; line-height:1.65; }
 #hDepthStats { line-height:1.6; margin:6px 0; font-size:11px; font-variant-numeric:tabular-nums; }
 #hSpaceField small { color:var(--muted); margin-left:4px; }
+#hAuxName { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12px; min-width:0; }
+#hAuxRow { margin-bottom:5px; }
+#hPairBox .h-hint { line-height:1.55; margin:6px 0 0; overflow-wrap:anywhere; }
+#hPairBox.drag { box-shadow:inset 0 0 0 2px var(--active); }
+#hPairState { color:var(--direct); font-size:11px; line-height:1.6; margin-top:5px; }
+#hPairBox .card-head { margin-bottom:5px; }
+@container hand-view (width < 600px) {
+  #hView:has(#hSecondaryView:not([hidden])) #hViews button { padding-inline:4px; }
+  #hView:has(#hSecondaryView:not([hidden])) .viewport-menus .editor-title { display:none; }
+}
 #hView .viewport-menus { min-width:0; }
 @container hand-view (width < 445px) {
   #hView .viewport-header { height:auto; flex-wrap:wrap; gap:3px; }

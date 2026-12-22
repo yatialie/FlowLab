@@ -33,9 +33,15 @@ def identify(folder,task,video):
         event(28,'检查原始 ZIP 与已识别的手部动作')
         if read(source/'input.json')['hash']!=digest(video):
             raise ValueError('原始 ZIP 已变化，请重新识别后再生成动画。')
+        if task.get('paired'):
+            if read(source/'input.json').get('secondaryHash')!=digest(folder/('secondary'+task['auxExt'])):
+                raise ValueError('副机视频已变化，请重新识别。')
         run=folder/'Run'
         (run/'Export').mkdir(parents=True)
-        for item in ['constant.mp4','Export/Performance.ahp','Export/Hands.npz','Export/RigTargets.npz','Export/summary.json']:
+        files=['constant.mp4','Export/Performance.ahp','Export/Hands.npz','Export/RigTargets.npz','Export/summary.json']
+        if task.get('paired'):
+            files+=['Export/Pair.json','Export/PairFrames.csv','Export/Primary.npz']
+        for item in files:
             src=source/item
             if not src.resolve().is_relative_to(source.resolve()) or not src.is_file():
                 raise ValueError('历史结果不完整，请重新识别。')
@@ -191,6 +197,8 @@ def main(folder):
     if not PROJECT.is_file() or not TOOL.is_file():raise FileNotFoundError('缺少 UE 5.9 或 FlowBridge 工程')
     if not (ROOT/'Binaries/Win64/UnrealEditor-FlowBridge.dll').is_file():raise RuntimeError('需要编译 FlowBridgeEditor')
     initial=digest(video)
+    extra=folder/('secondary'+task['auxExt']) if task.get('paired') else None
+    second=digest(extra) if extra else None
     save(folder/'source.json',dict(name=task['name'],sha256=initial,mode=task['mode'],reuse=bool(task.get('solvedHand'))))
     solved,prepared,offset=identify(folder,task,video)
     if task['mode']=='body' and task.get('route')=='MMR':
@@ -205,6 +213,9 @@ def main(folder):
         meta.update(record(out,spec,meta))
         meta.update(compare(out,spec,prepared,offset,solved))
     if digest(video)!=initial:raise ValueError('原始视频发生变化')
+    if extra:
+        if digest(extra)!=second:raise ValueError('副机视频发生变化')
+        meta.update(secondaryHash=second,pair=read(solved/'Pair.json'))
     meta.update(inputHash=initial,totalSeconds=time.time()-start,sourceStart=offset,review=task['review'],
                 mode=task['mode'],fps=spec['fps'],reuse=bool(task.get('solvedHand')))
     save(out/'complete.json',meta)

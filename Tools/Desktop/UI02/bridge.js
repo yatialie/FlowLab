@@ -8,7 +8,7 @@ async function call(path,body) {
   return data;
 }
 
-export function install({active,handFile,handJob}) {
+export function install({active,handFile,handJob,attachPair}) {
   const sheet=document.createElement("link");sheet.rel="stylesheet";sheet.href="/hands/ue/static/bridge.css";document.head.append(sheet);
   const toolbar=document.createElement("div");
   toolbar.id="fbTools";
@@ -25,7 +25,7 @@ export function install({active,handFile,handJob}) {
   picker.id="fbFile";picker.type="file";picker.accept=".mp4,.m4v,.mov,.mkv,.avi,.webm";picker.hidden=true;
   document.body.append(picker);
   const busy=d=>["running","stopping"].includes(d?.status);
-  const label=d=>d.preset==="lidar"?"手部 · LiDAR":d.mode==="hands"?"手部":d.route==="MMR"?"全身 · Blender":"全身 · UE 直转";
+  const label=d=>d.paired?(d.pairFallback?"双机 · 已回退":"双机 LiDAR"):d.preset==="lidar"?"手部 · LiDAR":d.mode==="hands"?"手部":d.route==="MMR"?"全身 · Blender":"全身 · UE 直转";
   const phone=()=>active()&&$("hPreset").value==="lidar";
   function pick(){
     picker.accept=phone()?".zip":active()?".mp4,.m4v,.mov,.mkv,.avi,.webm,.zip":".mp4,.m4v,.mov,.mkv,.avi,.webm";
@@ -156,6 +156,7 @@ export function install({active,handFile,handJob}) {
       form.set("preset",zip?"lidar":$("hPreset").value);form.set("quality",$("hQuality").value);
       form.set("fov",zip?"":$("hFov").value);form.set("blend","0");
       if(zip){
+        if(reuse||file===handFile())attachPair(form);
         form.set("hand",$("hHand").value);form.set("stabilize",Number($("hStabilize").checked));
       }
     }

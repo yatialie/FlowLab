@@ -6,6 +6,12 @@ if os.environ.get("FLOWLAB_BODY")=="Lab52" and Path(sys.argv[0]).name.lower()=="
     from flowhmr import model_files as mf
     mf.SMPLH_FILES['lab52']='lab52/Lab52.npz'
     mf.SMPLH_REFERENCE_ORDER=(*mf.SMPLH_REFERENCE_ORDER,'lab52')
+    if os.environ.get("FLOWLAB_UI", "1") != "0":
+        # The desktop keeps the selected FBX in the library. Only its motion reader
+        # uses a locally prepared binding, when one exists for these exact bytes.
+        from flowhmr import character_files
+        from UI05.bindings import MotionFiles
+        character_files.CharacterFiles = MotionFiles
     import flask
     old=flask.Flask
     class LabApp(old):

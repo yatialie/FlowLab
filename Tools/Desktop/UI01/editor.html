@@ -28,8 +28,21 @@
       </div>
       <p class="error" role="alert" id="hError" hidden></p>
     </section>
+    <section class="card" id="hPairBox" hidden>
+      <div class="card-head"><h3 class="card-title editor-title">双机融合</h3><span class="h-meta" id="hPairStatus">可选</span></div>
+      <input id="hAuxInput" hidden type="file" accept=".mp4,.mov,.m4v,.mkv,.avi,.webm">
+      <div class="h-between" id="hAuxRow" hidden>
+        <strong id="hAuxName"></strong>
+        <button type="button" id="hAuxClear" class="editor-icon" title="移除副机，使用单机" aria-label="移除副机">✕</button>
+      </div>
+      <button type="button" id="hAuxAdd" class="btn-secondary small block">＋ 添加副机视频</button>
+      <p class="h-hint" id="hPairNote">先选主机 ZIP，再添加同一动作的普通视频。</p>
+      <div id="hPairState" aria-live="off" hidden></div>
+      <div id="hTipState" class="h-hint" hidden></div>
+      <button id="hTipJump" type="button" class="link-btn" hidden>下一段指尖接触</button>
+    </section>
     <section class="card" id="hSensor" hidden>
-      <div class="card-head"><h3 class="card-title editor-title">单机深度记录</h3><span class="h-meta" id="hSpace"></span></div>
+      <div class="card-head"><h3 class="card-title editor-title">主机深度记录</h3><span class="h-meta" id="hSpace"></span></div>
       <div class="h-hint" id="hSensorText"></div>
       <div id="hDepthStats" hidden></div>
       <button class="link-btn" id="hInstructions">拍摄与导入说明</button>
@@ -65,6 +78,7 @@
           <button data-screen="mesh" aria-pressed="true">3D 视图</button>
           <button data-screen="source" disabled>原片</button>
           <button data-screen="depth" id="hDepthView" disabled hidden title="近处暖色，远处冷色，低置信度调暗">深度图</button>
+          <button data-screen="secondary" id="hSecondaryView" disabled hidden title="按主机时间轴查看副机">副机</button>
           <button data-screen="ue" disabled>UE 录像</button>
           <button data-screen="compare" disabled>同步对比</button>
         </div>
@@ -109,7 +123,7 @@
           <select id="hPreset" class="input" name="preset">
             <option value="near">第一人称游戏 · 近景 8.2</option>
             <option value="real">真人实录 · 8.1</option>
-            <option value="lidar">iPhone LiDAR · 单机 ZIP</option>
+            <option value="lidar">iPhone LiDAR · 可加副机</option>
             <option value="game">第一人称游戏 · 标准 8.1</option>
           </select>
         </label>
@@ -154,10 +168,11 @@
     <button id="hOpenExport" class="btn-secondary small block">打开输出目录</button>
   </dialog>
   <dialog id="hGuide" class="model-dialog">
-    <header class="model-dialog-head"><h2>iPhone 单机手部采集</h2><form method="dialog"><button class="editor-icon" aria-label="关闭">✕</button></form></header>
+    <header class="model-dialog-head"><h2>iPhone 手部采集与可选副机</h2><form method="dialog"><button class="editor-icon" aria-label="关闭">✕</button></form></header>
     <ol>
       <li>用 Stray Scanner 后置镜头横拍，建议先选 30 fps。保持手腕和手掌入画，开头让主手清楚可见。</li>
       <li>录完点 Share，把完整 ZIP 拖进 LiDAR。保留 rgb.mp4、odometry.csv、camera_matrix.csv、depth 和 confidence。无须解压或粘贴墙码。</li>
+      <li>双机时，再添加同一动作的普通视频。副机尽量固定，双手和手腕同时入画，开头做几次不同的手势。程序会自动校时，匹配不足时保留主机结果。</li>
       <li>近景主手按首次清晰观测选择。可指定左手、右手或双手。明显跳变或长时间丢失时停在原主体，避免自动接到别人身上。</li>
       <li>默认动画跟随相机。固定首帧空间会用 ARKit 位姿抵消手机运动。两种模式都会另存相机和世界坐标轨迹。</li>
       <li>深度图近暖远冷，暗色代表低置信。深度只平移手掌与手指的整体位置，持物、透明材质和握拳时仍可能误判。</li>

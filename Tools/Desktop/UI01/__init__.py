@@ -63,6 +63,7 @@ def install(app):
                           f'<span class="logo" title="FlowLab {VERSION} · 本机工作台">FlowLab</span>', html, count=1)
             html = html.replace("</head>", '<link rel="stylesheet" href="/hands/editor.css"></head>')
             ui = (HERE / "editor.html").read_text(encoding="utf-8").replace("{{VERSION}}", VERSION)
+            ui += '\n<script type="module" src="/hands/body/character.js"></script>'
             response.set_data(html.replace("</body>", ui + "\n</body>"))
             response.headers.pop("ETag", None)
             response.headers.pop("Last-Modified", None)
@@ -102,12 +103,24 @@ def install(app):
     def too_large(_):
         return jsonify(error="文件超过桌面版的单次导入上限 1 GB。"), 413
 
+    @api.get("/version")
+    def desktop_version():
+        from UI04 import VERSION
+        return jsonify(version=VERSION, paired=True)
+
     @api.get("/<filename>")
     def asset(filename):
         if filename not in ("editor.css", "editor.js", "stage.js", "transport.js", "overlay.js"):
             abort(404)
         return send_file(HERE / filename, conditional=False, mimetype=(
             "text/css" if filename.endswith(".css") else "text/javascript"))
+
+    @api.get("/body/<filename>")
+    def body_asset(filename):
+        if filename not in ("character.js", "character.css"):
+            abort(404)
+        return send_file(HERE.parent / "UI05" / filename, conditional=False,
+                         mimetype="text/css" if filename.endswith(".css") else "text/javascript")
 
     @api.get("/rig.bin")
     def geometry():
@@ -123,7 +136,7 @@ def install(app):
 
     @api.post("/jobs")
     def create():
-        key = jobs.start(request.form, request.files.get("video"))
+        key = jobs.start(request.form, request.files.get("video"), request.files.get("secondary"))
         return jsonify(id=key), 202
 
     @api.post("/jobs/<key>/stop")
@@ -156,7 +169,7 @@ def install(app):
     def media(key, kind):
         take = jobs.get(key)
         src = take.file(kind)
-        download = kind not in ("source", "ue", "compare", "depth") or "save" in request.args
+        download = kind not in ("source", "ue", "compare", "depth", "secondary") or "save" in request.args
         name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", take.data["name"])[:96]
         name = name.rsplit(".", 1)[0] + "-" + src.name
         return send_file(src, as_attachment=download, download_name=name, conditional=True,

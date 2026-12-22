@@ -1,0 +1,11 @@
+#bodyCharacter .card-head { gap: 4px; flex-wrap: wrap; }
+#bodyCharacter .block { display: flex; gap: 6px; justify-content: center; align-items: center; border-radius: 4px; }
+#bodyImport svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+#bodyCharacter p { font-size: 11px; line-height: 1.55; margin: 6px 0 0; overflow-wrap: anywhere; }
+#bodyFormats, #bodyModelHint { color: var(--muted); }
+#bodyFormats span { white-space: nowrap; }
+#bodyModelStatus { font-size: 12px; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; margin-bottom: 8px; }
+#bodyModelStatus:empty, #bodyCharacter .hidden { display: none; }
+#bodyUse { margin-bottom: 6px; }
+/* Reserve the whole source panel while the user is confirming detected tracks. */
+.source-editor:has(#personCard.attention) #bodyCharacter { display: none; }

@@ -6,7 +6,7 @@
 
 [本机项目首页](Project.html)　·　[研发交接](AGENTS.md)　·　[案例与版本](Project/Cases.md)　·　[目录与依赖](Project/Map.md)　·　[全部文件清单](Project/Inventory/files.csv)　·　[整理记录](Project/Handoff.md)
 
-## 当前桌面版 · 2026.12.22.1
+## 当前桌面版 · 2026.12.22.3
 
 双击桌面 **FlowLab** 或运行 [01_FlowHMR.cmd](01_FlowHMR.cmd)。[开始试用](使用与验收.md) · [UI04 验收记录](Project/Next/UI04/README.md) · [恢复本机快捷方式](Tools/CreateShortcut.ps1)
 
@@ -14,9 +14,10 @@
 |---|---|---|
 | 单人全身视频 | 全身动捕 | 3D 预览、Blender、Manny 动画 |
 | 真人或游戏的普通手部视频 | 手部动捕，选择真人、近景或标准游戏 | 手模、跟踪时间轴、FBX |
+| LiDAR + 普通副机 | LiDAR → 导入 ZIP → 添加副机视频 → 开始双机识别 | [指尖优化前后对比](Deliveries/FlowLab-UI07/Review.html) · [UI07 测试记录](Project/Next/UI07/README.md) |
 | iPhone 后置 LiDAR | LiDAR，直接导入 Stray Scanner 分享的完整 ZIP | 深度图、相机与世界坐标轨迹、可编辑手模和 UE 动画 |
 
-每次识别单独保存。普通视频不带实测深度。双机研究已暂停。GitHub 发布源码与文档，完整本机环境需另备运行库、模型与 UE 资源。
+双机完成后可用「下一段指尖接触」定位候选，导出 Fingertips.csv 查看两路证据。历史结果保留原算法版本，请重新双机识别以应用新约束。每次识别单独保存。普通视频不带实测深度。双机试用支持同一次表演的 LiDAR 与普通视频。GitHub 发布源码与文档，完整本机环境需另备运行库、模型与 UE 资源。
 
 ## 既有研究与本机审片
 
@@ -47,6 +48,7 @@ GitHub 私有仓库保存源码、计划、评分程序及精选报告。以下�
 | 目的 | 启动或查看 | 说明 |
 |---|---|---|
 | 统一桌面 · 推荐 | [01_FlowHMR.cmd](01_FlowHMR.cmd) | 全身、手部、LiDAR 切换，一键生成 Manny 动画、FBX 与回放。全身默认经 Blender 防滑 |
+| 全身自定义角色 | [角色导入与测试](Project/Next/UI05/README.md) | 左侧「导入角色模型」或「角色库」→「应用角色」。通过「导出动作」保存，顶部一键 UE 仍用 Manny |
 | 给普通第一人称游戏录像做动捕 | [07_AutoHands82.cmd](07_AutoHands82.cmd) | 8.2 近景预览版。选择视频或把视频拖到脚本上 |
 | 使用带选项的桌面窗口 | [06_AutoHands81.cmd](06_AutoHands81.cmd) | 8.1。可选普通游戏、真人实录、导出设置 |
 | 对照原骨骼与反推结果 | [换弹审片](Deliveries/NightShift-FOV/Review.html) | LensLab。切换视野时保留当前帧，K 叠加关节 |

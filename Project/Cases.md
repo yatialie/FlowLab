@@ -2,12 +2,15 @@
 
 [项目开发总计划书](../项目开发总计划书.md)　·　[本机首页](../Project.html)　·　[项目说明](../README.md)　·　[目录和依赖](Map.md)
 
-新研发会话可查看 [阶段总结](Summary.md)、[下一阶段分工](Next.md) 和 [清理范围](Cleanup.md)。最新双机试验见 [Dual02 / Dual03 R01](Next/D-Evaluation/Dual02/R01.md)。
+新研发会话可查看 [阶段总结](Summary.md)、[下一阶段分工](Next.md) 和 [清理范围](Cleanup.md)。最新真人双机实测见 [UI07](Next/UI07/README.md)。
 
 ## 最新工作台与评测
 
 | 内容 | 资料 | 适用范围 |
 |---|---|---|
+| UI07 · 逐指校正 | [测试与限制](Next/UI07/README.md) · [UE 新旧版回放](../Deliveries/FlowLab-UI07/Review.html) | 原双机版与新双机版、指尖间距、轮廓证据和退步 |
+| UI06 · 双机 LiDAR | [实测与限制](Next/UI06/README.md) · [逐帧回放](../Deliveries/FlowLab-UI06/Review.html) | 675 帧手机主机与 621 帧普通副机，近景筛选、自动校时、手型融合、UE 对比与回退 |
+| UI05 · 全身导入角色模型 | [测试记录](Next/UI05/README.md) · [本机对比](../Results/UI05/R03/FlowLab-Compare.mp4) | 已适配一个用户人形 FBX，复用 66 帧深蹲，桌面预览与带蒙皮 FBX 回读 |
 | UI04 · 桌面 2026.12.22.1 | [试用说明](../使用与验收.md) · [两条原始 ZIP 复测](Next/UI04/README.md) | 单机 LiDAR、相机和世界轨迹、Blender 与 FBX 重载、独立 UE 手模及 Manny 回放 |
 | Head03 | [实录与代理测试](Next/D-Evaluation/Dual03/Head03/README.md) · [本机审片](../Deliveries/NightShift-Head03/Review.html) | 两条真实手机单机录像，三段 UE 双机模拟。区分真人稳定性和合成真值误差 |
 | Head02 | [无标记双视频](Next/D-Evaluation/Dual03/Head02/Report.md) · [空间与手部审片](../Deliveries/NightShift-Head02/Review.html) | 7 组条件。3 组主要场景相对位姿 472 / 480 有解，纯视频实际尺度未通过 |

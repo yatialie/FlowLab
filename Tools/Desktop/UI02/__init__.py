@@ -59,7 +59,8 @@ class Bridge:
                     except (FileNotFoundError,ValueError,KeyError):continue
         return sorted(rows,key=lambda i:i['created'],reverse=True)
 
-    def start(self,form,file):
+    def start(self,form,file,secondary=None):
+        from UI06.inputs import configure
         mode=form.get('mode')
         if mode not in ('hands','body'):
             raise ValueError('请导入原始视频文件。')
@@ -77,6 +78,7 @@ class Bridge:
             raise ValueError('请选择原始视频或手机数据包。')
         ext=Path(name).suffix.lower()
         validate_source(config.get('preset'),ext)
+        add_secondary=configure(config,form,secondary,previous)
         if mode=='body' and config['route'] not in ('MMR','UE'):raise ValueError('未知的重定向方式。')
         config.update(movie=False)
         with self.lock:
@@ -89,13 +91,22 @@ class Bridge:
             if previous:
                 import shutil
                 shutil.copyfile(previous.source,dest)
-                if all(previous.data.get(item)==config[item] for item in ('quality','hand','stabilize')):
+                if (not secondary and bool(previous.data.get('paired'))==bool(config.get('paired'))
+                        and all(previous.data.get(item)==config[item] for item in ('quality','hand','stabilize'))):
                     config['solvedHand']=previous.key
             else:
                 file.save(dest)
             if not dest.stat().st_size:
                 dest.unlink();folder.rmdir()
                 raise ValueError('视频是空文件。')
+            if add_secondary:
+                try:
+                    add_secondary(folder)
+                except Exception:
+                    (folder/('secondary'+config['auxExt'])).unlink(missing_ok=True)
+                    dest.unlink()
+                    folder.rmdir()
+                    raise
             data=dict(config,id=key,name=name,mode=mode,ext=ext,review=form.get('review','1')=='1',
                       status='running',message='正在准备原始视频',progress=1,created=time.time())
             save(folder/'task.json',data)
@@ -140,6 +151,8 @@ class Bridge:
                 elif rc==0 and done.get('asset')==expected:
                     data.update(status='done',message='UE 动画已生成',progress=100,fps=done['fps'],
                                 video=bool(done['review']),elapsed=round(done['totalSeconds'],1))
+                    if data.get('paired') and not done.get('pair',{}).get('enabled'):
+                        data.update(pairFallback=True,message='UE 已生成 · 仅用主机。'+done.get('pair',{}).get('reason',''))
                 else:
                     data.update(status='failed',message=failure)
                 self.active=None
@@ -178,7 +191,7 @@ def attach(app,api,hand_jobs):
 
     @api.post('/ue/jobs')
     def bridge_create():
-        return jsonify(id=bridge.start(request.form,request.files.get('video'))),202
+        return jsonify(id=bridge.start(request.form,request.files.get('video'),request.files.get('secondary'))),202
 
     @api.post('/ue/jobs/<key>/stop')
     def bridge_stop(key):

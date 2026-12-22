@@ -10,13 +10,13 @@
 - 研发结束更新编号记录和总计划书的状态、证据、失败项与下一步。并行研发仅改本线记录和独立代码，集成时一并更新总计划书。没有新结果时不修改已验收数字。按本次任务授权决定是否推送，不自动上传本地数据。
 - 项目已经创建。看完 README 和案例索引后先读 [阶段总结](Project/Summary.md) 与 [下一阶段分工](Project/Next.md)，再根据用户当前任务选择相应的工作记录。新请求优先于历史建议。
 - 本机多个 Codex 会话会共享同一目录。以 8.2 近景版和 LensLab 当前结果作可复核基准。用 [基准核验脚本](Project/Tools/baseline.py) 检查源码、依赖与交付签名。该脚本不带参数时只读。
-- 未指定专项而要求继续研发时，先看 [UI04 单机 LiDAR](Project/Next/UI04/README.md)，优先处理试拍和软件反馈。用户将双机测试留到后续。原 8.2、Dual01 和 Game01 R01 只读保留。已有 [A01 副本](Hands/Dev_A01/) 仅供单机兼容排错。[工作区准备工具](Project/Tools/prepare_session.py) 只复制 8.2，不会建立双机实验环境。
+- 未指定专项而要求继续研发时，先看 [UI07 指尖校正](Project/Next/UI07/README.md) 与 [UI06 双机](Project/Next/UI06/README.md)，优先处理试拍和软件反馈，保留单机入口。原 8.2、Dual01 和 Game01 R01 只读保留。已有 [A01 副本](Hands/Dev_A01/) 仅供单机兼容排错。[工作区准备工具](Project/Tools/prepare_session.py) 只复制 8.2，不会建立双机实验环境。
 - 开发副本用自己的 RunNear.cmd。根目录 07 仍调用封存的 AutoHands8。每个会话把新输出、中间文件和最新结论记入各自的编号目录。共享脚本、正式报告、UE 原工程和汇总文档交由单独的集成会话统一更新，或遵循用户指定的协作方式。
 - 已清除旧编译缓存、暂停残片与重复工作视频。保留的旧交付能直接审片。若要重新打包旧版，先看 [清理范围及恢复入口](Project/Cleanup.md)。
 
 ## 用户已明确的方向
 
-- 聚焦普通第一人称游戏与真人实录。新样本不用 VR 游戏。现有 VR 视频只保留作历史回归。目前先用单机位和 LiDAR 处理手部。只有单路原片时保留现有单机功能，不把长时遮挡姿势预测列为重点。[Dual01](Project/Next/D-Evaluation/Dual01/README.md) 已完成两条 UE 合成换弹实验，未合并桌面版，真人双机待验证。
+- 聚焦普通第一人称游戏与真人实录。新样本不用 VR 游戏。现有 VR 视频只保留作历史回归。当前用手机 LiDAR 配普通副机复核手型、接触和松开。只有单路原片时保留现有单机功能，不把长时遮挡姿势预测列为重点。[Dual01](Project/Next/D-Evaluation/Dual01/README.md) 已完成两条 UE 合成换弹实验，该实验单独保留。UI06、UI07 已有同一组真人双机样本，尚待独立复验。
 - 优先验证掌部深度、位姿、时间轴、手侧、失效回退和导出。普通 RGB 流程不依赖传感器。复杂智能判断、动作意图推断和自动精修后置。保留现有基础约束、防滑、异常提示和可编辑导出。全身路线与高速动作独立推进。评估时不手工补动作，不把特定视频的时间点、手势或标签写入推理。
 - 使用独立 UE 场景，暂不接入其他游戏项目。给用户看原片与 UE 实际运行视口的高清同步对比，保留没跟上的时段。区分单帧检出、跨帧推算和没有输出。
 - 中文交流，先给结论、视频和限制。用户说只探讨、暂停时按当次指令执行。
@@ -25,7 +25,7 @@
 
 | 工作 | 首先查看 |
 |---|---|
-| 统一桌面 | [01 启动](01_FlowHMR.cmd) → [UI01 工作台](Project/Next/UI01/README.md) → [UI02 生成 UE](Project/Next/UI02/README.md) → [UI03 全身防滑](Project/Next/UI03/README.md) → [UI04 单机 LiDAR](Project/Next/UI04/README.md) |
+| 统一桌面 | [01 启动](01_FlowHMR.cmd) → [UI01 工作台](Project/Next/UI01/README.md) → [UI02 生成 UE](Project/Next/UI02/README.md) → [UI03 全身防滑](Project/Next/UI03/README.md) → [UI04 单机 LiDAR](Project/Next/UI04/README.md) → [UI05 角色](Project/Next/UI05/README.md) → [UI06 双机](Project/Next/UI06/README.md) → [UI07 指尖](Project/Next/UI07/README.md) |
 | 一键动画与评测 | [独立 FlowBridge](UE_UI02/FlowBridge.uproject) · [Game01 20 条基准](Project/Next/D-Evaluation/Game01/README.md) · [双机实验](Project/Next/D-Evaluation/Dual01/README.md) |
 | 8.2 近景版 | [入口](Hands/AutoHands8/Tools/near_game82.py) → [近景过滤与恢复](Hands/AutoHands8/Tools/egofield82.py) → [骨架求解](Hands/AutoHands8/Tools/solve82.py) |
 | 8.1 桌面版 | [studio.py](Hands/AutoHands8/Tools/studio.py) → [pipeline.py](Hands/AutoHands8/Tools/pipeline.py) → [final8.py](Hands/AutoHands8/Tools/final8.py) |

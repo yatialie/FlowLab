@@ -37,6 +37,51 @@ const evidence=["无输出","直接检出","跨帧推算"];
 const qualifiers=["","","弱证据","时序","暗部补检","光流","暂不显示","边缘补检","遮挡"];
 const formats={fbx:"FBX 动画",blend:"Blender 工程",motion:"UE 动作流 · AHP",npz:"手部数据 · NPZ",joints:"21 点轨迹 · CSV",sensor:"传感器轨迹 · NPZ",timing:"时间映射 · CSV",diagnostics:"采集信息 · JSON",depth:"深度图视频",ue:"UE 录像",compare:"同步对比视频",track:"跟踪状态 · CSV",fingers:"手指证据 · CSV",review:"复查点 · CSV",report:"识别报告 · MD"};
 let job=null, file=null, sourceUrl="", blob=null, screen="mesh", side="both";
+Object.assign(formats,{secondary:"副机同步视频",pairing:"双机诊断 · JSON",pairs:"逐帧机位来源 · CSV",single:"主机对照 · NPZ"});
+let auxFile=null,keepAux=false;
+formats.tips="指尖接触与间距 · CSV";
+const touchAt=(pair,i)=>pair?.tipFrames?.[i]?.some(x=>x[2]===1);
+$("hTipJump").onclick=()=>{
+  const n=job?.frames||0;
+  for(let k=1;k<=n;k++){
+    const i=(transport.frame+k)%n;
+    if(touchAt(job.pairInfo,i)&&!touchAt(job.pairInfo,i-1))return transport.seek(i);
+  }
+};
+const paired=()=>lidar()&&!!(auxFile||keepAux);
+function attachPair(form){
+  if(!paired())return;
+  form.set("pair","1");
+  if(auxFile)form.set("secondary",auxFile);
+}
+function showPair(){
+  const src=auxFile?.name||(keepAux?job?.auxName:"");
+  const pair=job?.pairInfo;
+  const modified=!!job&&!!(auxFile||keepAux!==!!job.paired);
+  show("hPairBox",lidar());show("hAuxRow",!!src);
+  show("hSecondaryView",lidar()&&has("secondary"));
+  set("hAuxName",src||"");$("hAuxName").title=src||"";
+  set("hAuxAdd",src?"更换副机视频":"＋ 添加副机视频");
+  set("hPairStatus",modified?"待重新识别":pair?.enabled?"已对齐":pair?.reason?"已回退":src?"双机":"可选");
+  set("hPairNote",modified?"当前预览保留上次结果。重新识别后使用新设置。":
+    pair?.enabled?"同步 "+pair.sync.pairs+" 帧 · 副机起点约在主机 "+(-pair.sync.offset/pair.sync.rate).toFixed(2)+" 秒。融合左 "+pair.used[0]+" 帧、右 "+pair.used[1]+" 帧。":
+    pair?.reason|| (src?"自动校时与手侧核对。不可靠的片段使用主机。":"先选主机 ZIP，再添加同一次拍摄的普通视频。"));
+  show("hPairState",!!pair?.enabled);
+  show("hTipJump",!!pair?.refinement?.touchFrames);
+  show("hTipState",!!pair?.refinement||!!pair?.tipWarning);
+  set("hTipState",pair?.tipWarning||"双机逐指校正");
+}
+function chooseAux(f){
+  if(submitting||!f)return;
+  if(!lidar()||!(file||job?.source))return error("请先选择主机 ZIP。");
+  if(!f.size||!/[.](mp4|mov|m4v|mkv|avi|webm)$/i.test(f.name))return error("副机请选择非空的普通视频。");
+  if(f.size+(file?.size||0)>=1024**3)return error("两份素材合计须小于 1 GiB，请缩短录制。");
+  if(!paired()&&!job?.paired&&$("hHand").value==="auto")$("hHand").value="both";
+  auxFile=f;keepAux=false;error();options();
+}
+$("hAuxAdd").onclick=()=>$("hAuxInput").click();
+$("hAuxClear").onclick=()=>{auxFile=null;keepAux=false;error();options();};
+$("hAuxInput").onchange=e=>{chooseAux(e.target.files[0]);e.target.value="";};
 let stage=null, loading=null, stageReady=false, hasOpened=false, selecting=0, listing=0;
 let running=null, submitting=false, timer=0, results=[], lastSide="";
 const active=()=>root.classList.contains("fl-hands");
@@ -63,6 +108,9 @@ function updateActions() {
   for(const id of ["hImport","hClear","hDefaults","hPreset","hQuality","hHand","hRecord","hStabilize","flLidar","flHands","flBody"]) $(id).disabled=submitting;
   $("hFov").disabled=submitting||lidar();
   $("hHand").disabled=$("hStabilize").disabled=submitting||!lidar();
+  $("hAuxAdd").disabled=submitting||!(file||job?.source);
+  $("hAuxClear").disabled=submitting;
+  if(paired()&&canStart&&!running&&!submitting)set("hStart",job?"重新双机识别":"开始双机识别");
   $("hBlend").disabled=submitting || $("hPreset").value==="near";
   const run=results.find(d=>d.id===running);
   $("flHands").classList.toggle("busy",!!run&&run.preset!=="lidar");
@@ -94,6 +142,7 @@ function options(d) {
   $("fileInput").accept=active()?(phone?".zip":"video/*,.zip"):"video/*";
   for (const id of ["hSideField","hSpaceField","hSensor","hDepthView"])show(id,phone);
   show("hFovField",!phone);
+  showPair();
   set("hDropTitle",phone?"拖入 Stray Scanner ZIP":"拖入视频，或点击选择");
   set("hFormats",phone?"原始录制包 · 无须解压":"MP4 · MOV · AVI · MKV · WebM · M4V · ZIP");
   set("hImport",phone?"导入 ZIP":"导入视频");
@@ -105,7 +154,8 @@ function options(d) {
   set("hSensorText",sensor?
     [sensor.samples+" 帧采集",sensor.imu+" 条 IMU",sensor.repeated+" 帧保留上次采样",
       sensor.missingDepth?sensor.missingDepth+" 帧深度不可用":"",
-      Object.keys(sensor.stops).length?"检测到主体中断，未自动接续":""].filter(Boolean).join(" · "):
+      sensor.wristInferred?sensor.wristInferred+" 个手帧使用副机手型和推算手腕":"",
+      Object.keys(sensor.stops).length?(job.pairInfo?.enabled?"主机中断已交由副机复查":"检测到主体中断，未自动接续"):""].filter(Boolean).join(" · "):
     "用 Stray Scanner 分享一条完整记录。系统读取镜头参数、ARKit 位姿和 LiDAR 深度。");
   if(sensor)set("hDepthStats","当帧深度 "+sensor.measured+"　邻帧 "+sensor.temporal+"　仅 RGB "+sensor.rgb+"（手帧）");
   const near=$("hPreset").value==="near";
@@ -114,10 +164,10 @@ function options(d) {
   set("hLensNote",phone?(sensor?"已读取镜头参数 · "+Number(job.angle).toFixed(1)+"°":"默认跟随相机，同时导出世界坐标。"):
     job?.angle?"本次水平视角 "+Number(job.angle).toFixed(1)+"° · 留空自动估算":"可填 10° 至 155°，留空自动估算。");
   set("hTip",phone?"深度仅校正掌部位置。手靠近边缘、握拳或遮挡时请复查。":"每次识别单独保存，保留原片和历史结果。");
-  set("hState","AutoHands "+presets[$("hPreset").value]+($("hQuality").value==="full"?"   ·   FAH-L":"   ·   FAH-S"));
+  set("hState","AutoHands "+(paired()?"双机 LiDAR":presets[$("hPreset").value])+($("hQuality").value==="full"?"   ·   FAH-L":"   ·   FAH-S"));
   updateActions();
 }
-$("hDefaults").onclick=()=>{const phone=lidar();$("hForm").reset();if(phone)$("hPreset").value="lidar";options();};
+$("hDefaults").onclick=()=>{const phone=lidar();$("hForm").reset();if(phone)$("hPreset").value="lidar";if(paired())$("hHand").value="both";options();};
 $("hPreset").onchange=protect(async()=>{
   const next=$("hPreset").value;
   if((next==="lidar")!==(currentMode==="lidar")){
@@ -150,6 +200,17 @@ function onFrame(i) {
   set("hFrame","第 "+(i+1)+" 帧 · F"+i);
   $("hFrame").title="界面从第 1 帧计数，UE 录像和 CSV 从 F0 计数";
   const sensor=job.lidar;
+  if(job.pairInfo?.enabled){
+    const p=job.pairInfo;
+    const name=k=>t[k][i]==="0"?"无输出":sensor.repeat[i]==="1"?"保留前帧":
+      p.inferredFrames[k][i]==="1"?"副机 · 腕推算":p.resumedFrames[k][i]==="1"?"双机确认":p.acceptedFrames[k][i]==="1"?"双机":"主机";
+    set("hPairState","左手 "+name("L")+"　右手 "+name("R"));
+    if(p.refinement){
+      const finger=k=>(k[0]==="L"?"左":"右")+["拇","食","中","环","小"][Number(k[1])]+"指";
+      const marks=p.tipFrames?.[i]||[];
+      set("hTipState",marks.length?marks.map(([a,b,contact])=>finger(a)+" · "+finger(b)+(contact?" 接触":" 接近")).join("　"):"双机逐指校正");
+    }
+  }
   const pair=t.L[i]+t.R[i]+(job.states?.L[i]||"")+(job.states?.R[i]||"")+
     (sensor?sensor.depth.L[i]+sensor.depth.R[i]+sensor.repeat[i]:"");
   if(lastSide!==pair) {
@@ -157,7 +218,7 @@ function onFrame(i) {
     for(const k of ["L","R"]) {
       const type=Number(t[k][i]), tag=$("hTag"+k);
       const state=job.states?.[k][i], detail=qualifiers[state];
-      tag.textContent=sensor&&type ? (sensor.repeat[i]==="1"?"保留前帧": ["仅 RGB","邻帧深度","当帧深度"][sensor.depth[k][i]]) :
+      tag.textContent=sensor&&type ? (sensor.repeat[i]==="1"?"保留前帧": type===2?"副机 · 腕推算":["仅 RGB","邻帧深度","当帧深度"][sensor.depth[k][i]]) :
         evidence[type]+(detail?" · "+detail:"");
       tag.style.color=state==="2"?"var(--model-warning)":["var(--muted)","var(--direct)","var(--estimated)"][type];
     }
@@ -259,7 +320,7 @@ function resetSource(d,chosen) {
   transport.pause();
   if(blob)URL.revokeObjectURL(blob);
   blob=chosen&&!isZip(chosen)?URL.createObjectURL(chosen):null;
-  job=d;file=chosen;
+  job=d;file=chosen;auxFile=null;keepAux=!!d?.paired;
   sourceUrl=blob || (d?.preview?endpoint(d.id,"source"):"");
   const item=d||chosen;
   error();stageReady=false;stage?.load(null);tracks();describe();
@@ -274,7 +335,7 @@ function resetSource(d,chosen) {
   transport.reset(d,sourceUrl);
   showView(d?.status==="done"?"mesh":sourceUrl?"source":"mesh");
   if(isZip(item)&&!sourceUrl)overlay(busy(d)?"正在读取手机记录，完成后可逐帧审片":
-    d?.status==="done"?"当前任务缺少原片预览":d?.message||"已选中手机数据包，点击右侧开始手部识别");
+    d?.status==="done"?"当前任务缺少原片预览":d?.message||"已选中主机 ZIP，可添加副机或直接开始识别");
   if(d) localStorage.setItem(lastKey(),d.id);
   if(!d) localStorage.removeItem(lastKey());
   renderHistory();
@@ -316,7 +377,13 @@ for(const host of [$("hSource"),$("hStage")]) {
   host.addEventListener("dragleave",()=>host.classList.remove("drag"));
   host.addEventListener("drop",e=>{
     e.preventDefault();host.classList.remove("drag");
-    if(e.dataTransfer.files.length)choose(e.dataTransfer.files[0]);
+    const files=Array.from(e.dataTransfer.files);
+    if(!files.length)return;
+    const zip=files.find(isZip),video=files.find(f=>!isZip(f));
+    if(files.length>2||(files.length===2&&(!zip||!video)))return error("请拖入一份 ZIP 和一段普通视频。");
+    if(zip){choose(zip);if(file===zip&&video)chooseAux(video);}
+    else if(lidar()&&(job?.source||file))chooseAux(video);
+    else choose(video);
   });
 }
 
@@ -376,7 +443,7 @@ function renderHistory() {
       img.src="/hands/jobs/"+d.id+"/thumb";row.firstChild.append(img);
     }
     row.querySelector(".run-name").textContent=d.name;
-    row.querySelector(".run-sub").textContent=presets[d.preset]+" · "+new Date(d.created*1000).toLocaleString("zh-CN",{month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false});
+    row.querySelector(".run-sub").textContent=(d.paired?"双机 LiDAR":presets[d.preset])+" · "+new Date(d.created*1000).toLocaleString("zh-CN",{month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false});
     row.lastChild.textContent=stateLabels[d.status];row.lastChild.classList.add(d.status);
     list.append(row);
   }
@@ -421,6 +488,7 @@ $("hForm").onsubmit=protect(async e=>{
   if(running)return openJob(running);
   if(!file && !job?.source)return;
   const data=new FormData(e.target);
+  attachPair(data);
   if(file)data.append("video",file);else data.set("reuse",job.id);
   data.set("blend",Number($("hBlend").checked));
   data.set("movie",Number($("hRecord").checked));
@@ -454,7 +522,7 @@ $("hFolder").onclick=$("hOpenExport").onclick=protect(()=>api("/"+job.id+"/open/
 $("hLaunch").onclick=protect(()=>api("/"+job.id+"/open/play",{}));
 
 function remember(){
-  stash[currentMode]={file,job,frame:transport.frame,settings:{preset:currentMode==="lidar"?"lidar":lidar()?"near":$("hPreset").value,
+  stash[currentMode]={file,job,auxFile,keepAux,frame:transport.frame,settings:{preset:currentMode==="lidar"?"lidar":lidar()?"near":$("hPreset").value,
     quality:$("hQuality").value,fov:$("hFov").value,blend:$("hBlend").checked,movie:$("hRecord").checked,
     hand:$("hHand").value,stabilize:$("hStabilize").checked}};
 }
@@ -464,9 +532,9 @@ async function switchInput(phone,preset){
   const cached=stash[phone?"lidar":"hands"];
   $("hForm").reset();
   $("hPreset").value=preset||(phone?"lidar":"near");
-  if(cached?.job){await openJob(cached.job.id,cached.frame);return;}
-  resetSource(null,cached?.file||null);
-  if(cached){options(cached.settings);return;}
+  if(cached?.job){await openJob(cached.job.id,cached.frame);if(job?.id!==cached.job.id)return;}
+  else resetSource(null,cached?.file||null);
+  if(cached){auxFile=cached.auxFile;keepAux=cached.keepAux;options(cached.settings);return;}
   if(phone)$("hImport").focus();
 }
 async function mode(hands,phone=false) {
@@ -495,7 +563,7 @@ async function mode(hands,phone=false) {
 $("flBody").onclick=protect(()=>mode(false));
 $("flHands").onclick=protect(()=>mode(true));
 $("flLidar").onclick=protect(()=>mode(true,true));
-import("/hands/ue/static/bridge.js").then(m=>m.install({active,handFile:()=>file,handJob:()=>job}));
+import("/hands/ue/static/bridge.js").then(m=>m.install({active,handFile:()=>file,handJob:()=>job,attachPair}));
 window.addEventListener("keydown",e=>{
   if(!active()||e.isComposing||e.altKey||e.ctrlKey||e.metaKey||document.querySelector("dialog:modal"))return;
   if(e.code==="Escape"&&root.classList.contains("h-wide")) {wide(false);return;}

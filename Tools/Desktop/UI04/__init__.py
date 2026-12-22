@@ -1,3 +1,3 @@
 """FlowLab desktop. The optional phone worker never loads a model in the web server."""
 
-VERSION = "2026.12.22.1"
+VERSION = "2026.12.22.3"

@@ -3,7 +3,9 @@ param([int]$ExpectedPid = 0)
 $ErrorActionPreference = 'Stop'
 $projectRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $stateFile = Join-Path $projectRoot 'logs\web-process.json'
-if ($env:FLOWLAB_DESKTOP -eq '1') { $stateFile = Join-Path $projectRoot 'logs\flowlab\web-process.json' }
+if ($env:FLOWLAB_PAIR_VERSION -match '^[0-9.]+$' -and $env:FLOWLAB_PAIR_VERSION -ne '2026.12.22.2') { $stateFile = Join-Path $projectRoot ('logs\flowlab-' + $env:FLOWLAB_PAIR_VERSION + '\web-process.json') }
+elseif ($env:FLOWLAB_PAIR_VERSION) { $stateFile = Join-Path $projectRoot 'logs\flowlab-pair\web-process.json' }
+elseif ($env:FLOWLAB_DESKTOP -eq '1') { $stateFile = Join-Path $projectRoot 'logs\flowlab\web-process.json' }
 if (-not (Test-Path -LiteralPath $stateFile)) { Write-Host 'No recorded server.'; exit 0 }
 $state = Get-Content -LiteralPath $stateFile -Raw | ConvertFrom-Json
 $rootId = [int]$state.pid

@@ -24,6 +24,11 @@ def event(fraction, label):
 def fit_take(task, options, work):
     from UI02.stream import digest, save
 
+    paired = bool(options.get("paired"))
+
+    def progress(fraction, label):
+        event(fraction * 0.88 if paired else fraction, label)
+
     sys.path.insert(0, str(TOOLS))
     from fusion import boundaries
 
@@ -31,11 +36,11 @@ def fit_take(task, options, work):
     out = run / "Export"
     out.mkdir(parents=True)
     src = task / "input.zip"
-    data = read_archive(src, work, event)
+    data = read_archive(src, work, progress)
     video = data["video"]
     fov = round(float(np.degrees(2 * np.arctan(data["width"] / 2 / np.median(data["K"][:, 0, 0])))), 5)
     check(10 <= fov <= 155, "内参换算出的水平视野不在支持范围内。")
-    prepared = prepare_review(data, run, out, event)
+    prepared = prepare_review(data, run, out, progress)
     save(
         run / "input.json",
         dict(
@@ -51,7 +56,7 @@ def fit_take(task, options, work):
         ("ahead", 0.21, "正向识别近景手部"),
         ("return", 0.43, "反向复核遮挡和出画"),
     ]:
-        event(fraction, caption)
+        progress(fraction, caption)
         subprocess.run(
             [
                 sys.executable,
@@ -69,22 +74,42 @@ def fit_take(task, options, work):
             creationflags=FLAGS,
             stdin=subprocess.DEVNULL,
         )
-    event(0.62, "拟合手型，核对左右手与相机参数")
+    progress(0.62, "拟合手型，核对左右手与相机参数")
     from UI04.observations import extract
     from UI04.solver import fit
     from UI04.palm import calibrate
 
     cuts = boundaries(video, data["samples"])
     cuts[1:] |= np.diff(data["time"]) > 0.15
-    obs = extract(work, video, data, cuts)
-    event(0.66, "求解腕部和指节")
+    selector = None
+    if paired:
+        from UI06.foreground import select
+
+        selector = select
+    obs = extract(work, video, data, cuts, selector=selector)
+    progress(0.66, "求解腕部和指节")
     fitted = fit([obs])
-    event(0.72, "融合掌部深度，转换到 ARKit 世界坐标")
+    progress(0.72, "融合掌部深度，转换到 ARKit 世界坐标")
     result = calibrate(data, obs, fitted, options)
+    if paired:
+        from UI06.worker import solve, report
+
+        primary = result
+        result, info, mapping, aux = solve(data, obs, fitted, primary, task, work, out, options, event)
     from UI04.export import export
 
-    event(0.76, "生成手模、传感器轨迹与时间轴")
+    event(0.805 if paired else 0.76, "生成手模、传感器轨迹与时间轴")
     export(data, obs, result, options, run, out, work, fov)
+    if paired:
+        report(data, out, primary, info, mapping, aux)
+        if 'events' in result:
+            from UI07 import save_evidence
+            from UI02.stream import read
+            save_evidence(data, result, info, out)
+            save(out/'Pair.json', info)
+            meta=read(out/'summary.json')
+            meta['pair'].update(info)
+            save(out/'summary.json',meta)
     if options["blend"]:
         event(0.81, "导出可编辑 Blender 工程和 FBX")
         from post import bake
@@ -97,7 +122,7 @@ def fit_take(task, options, work):
         dest = perform(prepared, work, out, work / "Viewport", out, "Performance", check=False)
         event(0.95, "检查 UE 骨骼和画面时序")
         certify(prepared, work, out, dest, out, "Performance")
-    event(1.0, "单机 LiDAR 识别完成")
+    event(1.0, "双机检查完成" if paired else "单机 LiDAR 识别完成")
 
 
 def run_job(task, options):

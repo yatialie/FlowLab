@@ -31,7 +31,9 @@ $env:FLOWHMR_ATTENTION_BACKEND = 'query_batched'
 $env:FLOWHMR_ATTENTION_QUERY_CHUNK_SIZE = '256'
 $url = "http://127.0.0.1:$Port"
 $logDir = Join-Path $projectRoot 'logs'
-if ($env:FLOWLAB_DESKTOP -eq '1') { $logDir = Join-Path $logDir 'flowlab' }
+if ($env:FLOWLAB_PAIR_VERSION -match '^[0-9.]+$' -and $env:FLOWLAB_PAIR_VERSION -ne '2026.12.22.2') { $logDir = Join-Path $logDir ('flowlab-' + $env:FLOWLAB_PAIR_VERSION) }
+elseif ($env:FLOWLAB_PAIR_VERSION) { $logDir = Join-Path $logDir 'flowlab-pair' }
+elseif ($env:FLOWLAB_DESKTOP -eq '1') { $logDir = Join-Path $logDir 'flowlab' }
 New-Item -ItemType Directory -Path $logDir -Force | Out-Null
 $stateFile = Join-Path $logDir 'web-process.json'
 $serverProcess = $null

@@ -41,12 +41,24 @@ def pack(folder, source, mode, uid):
         with np.load(source/'Hands.npz',allow_pickle=False) as d:
             valid=d['valid']
             flags=np.where(valid, np.where(d['obs'],2,1),0)
+            # The paired solver is already calibrated in metres. The shorter Contour8
+            # preview bones would make Manny compensate the hand size twice.
+            metric=d['xyz'].astype(float)*100 if summary.get('pair') else None
         if not valid.any():
             raise ValueError('没有可重定向的手部轨迹。')
-        with np.load(source/'RigTargets.npz',allow_pickle=False) as d:
-            points=d['cm'].copy()
-            assert points.shape==(frames,2,21,3) and str(d['side'])=='left,right'
-            points[~valid]=0
+        if metric is not None:
+            points=metric
+            import sys
+            sys.path.insert(0,str(LAB/'Tools/Desktop'))
+            from UI06.manny import fit_origin
+            eye_delta=fit_origin(points,valid)
+            points[...,2]+=eye_delta
+        else:
+            with np.load(source/'RigTargets.npz',allow_pickle=False) as d:
+                points=d['cm'].copy()
+                assert str(d['side'])=='left,right'
+        assert points.shape==(frames,2,21,3)
+        points[~valid]=0
         ahp=source/'Performance.ahp'
         with ahp.open('rb') as f:
             magic,version,n,bones=struct.unpack('<4siii',f.read(16))
@@ -59,6 +71,8 @@ def pack(folder, source, mode, uid):
         support={'tracked':valid.sum(0).tolist(),'direct':(flags==2).sum(0).tolist(),
                  'fov':float(summary['camera']['fov']),'aspect':summary['width']/summary['height'],
                  'inputMotion':digest(ahp)}
+        if metric is not None:
+            support.update(jointSource='phone-metric',jointHash=digest(source/'Hands.npz'),eyeDeltaCm=eye_delta)
         prefix=np.empty(0)
     else:
         rate=Fraction(30,1)
