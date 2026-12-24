@@ -1,11 +1,14 @@
 """Opt-in desktop extension. Register a procedural fixed-proportion body only in the private FlowLab backend."""
 import os,sys
 from pathlib import Path
-if os.environ.get("FLOWLAB_BODY")=="Lab52" and Path(sys.argv[0]).name.lower()=="app.py" and Path(sys.executable).resolve().parent==Path("C:/FlowLab/FlowHMR/runtime"):
-    sys.path.insert(0,'C:/FlowLab/FlowHMR')
+if os.environ.get("FLOWLAB_BODY")=="Lab52" and Path(sys.argv[0]).name.lower()=="app.py" and Path(sys.executable).resolve().parent == Path(__file__).resolve().parents[2]/"FlowHMR/runtime":
+    home=Path(__file__).resolve().parents[2]/"FlowHMR"
+    public=os.environ.get("FLOWLAB_PUBLIC")=="1" and (home.parent/"Quick/hand_landmarker.task").is_file()
+    sys.path.insert(0,str(home))
     from flowhmr import model_files as mf
-    mf.SMPLH_FILES['lab52']='lab52/Lab52.npz'
-    mf.SMPLH_REFERENCE_ORDER=(*mf.SMPLH_REFERENCE_ORDER,'lab52')
+    if not public:
+        mf.SMPLH_FILES['lab52']='lab52/Lab52.npz'
+        mf.SMPLH_REFERENCE_ORDER=(*mf.SMPLH_REFERENCE_ORDER,'lab52')
     if os.environ.get("FLOWLAB_UI", "1") != "0":
         # The desktop keeps the selected FBX in the library. Only its motion reader
         # uses a locally prepared binding, when one exists for these exact bytes.
@@ -21,6 +24,9 @@ if os.environ.get("FLOWLAB_BODY")=="Lab52" and Path(sys.argv[0]).name.lower()=="
             if os.environ.get("FLOWLAB_UI", "1") != "0":
                 from UI01 import install
                 install(self)
+                if public:
+                    from UI08 import attach
+                    attach(self)
             @self.after_request
             def label_body(response):
                 if flask.request.path=='/' and response.status_code==200 and response.mimetype=='text/html':

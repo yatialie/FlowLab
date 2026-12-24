@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlowLab · 快速动捕</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#11151b;color:#ebeff6;font:14px/1.65 "Segoe UI","Microsoft YaHei UI",sans-serif;--accent:#83e4c2;--line:#2c333e}
+main{max-width:1490px;margin:0 auto;padding:0 3% 28px}header,.line,.tools,.brand,nav,.tabs{display:flex;align-items:center;gap:12px}header,.line{justify-content:space-between}
+header{height:82px;border-bottom:1px solid var(--line);margin-bottom:26px}.brand{font-weight:700;font-size:24px;letter-spacing:-.8px}.brand svg{width:35px}.badge{font-size:12px;letter-spacing:.4px;font-weight:500;color:var(--accent);background:#1b3330;border-radius:5px;padding:4px 9px}button,a,label{cursor:pointer;color:inherit;text-decoration:none;font:inherit}button,a{font-weight:550;display:inline-block;padding:8px 15px;background:#252e39;border:1px solid #384251;border-radius:8px;text-align:center}button:hover,a:hover{filter:brightness(1.16);border-color:#84d9c1}button:disabled{cursor:default;opacity:.45;filter:none}small,p,aside{color:#9caabd}p{margin:5px 0 16px}small{font-size:13px}h1,h2{margin:0;font-weight:600}h2{font-size:16px}h1{font-size:21px}
+.grid{display:grid;grid-template-columns:minmax(300px,28%) minmax(0,1fr);gap:20px}
+section{border:1px solid var(--line);background:#191f27;border-radius:13px;padding:21px}
+.tabs{gap:4px;background:#0f141b;padding:4px;border-radius:9px;margin:15px 0 20px}.tabs button{width:50%;border:none;background:none;color:#9eafc5}.tabs .on{background:#30413f;color:#93f0d2}
+.choose{display:flex;align-items:center;justify-content:center;flex-direction:column;padding:20px 12px;color:#e0ecf8;border:1px dashed #54677c;background:#141b24;border-radius:10px;text-align:center;min-height:148px;overflow-wrap:anywhere}.choose:hover,.hover{border-color:var(--accent)}.choose svg{width:32px;margin-bottom:8px;color:var(--accent)}.choose small{margin-top:5px;font-size:12px}#aux{margin-top:15px}#aux label{display:block;color:#bfccde;background:#232e3b;padding:10px 12px;border-radius:7px;overflow-wrap:anywhere}#aux button{padding:0;border:0;background:none;color:#ffbda8}.primary{background:var(--accent);color:#092c26;border:0;width:100%;font-size:16px;padding:12px;margin-top:18px}
+.preview{background:radial-gradient(ellipse at center,#1a2936,#0a1017);min-height:320px;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;position:relative;border-radius:8px;overflow:hidden;margin:16px 0}.empty{text-align:center;max-width:380px}.empty svg{width:160px}.empty p{margin:8px 0}.preview video{width:100%;height:100%;position:absolute;inset:0;object-fit:contain}[hidden]{display:none!important}.tools{flex-wrap:wrap;margin-top:14px;gap:8px}.tools a:first-child{color:var(--accent)}progress{width:100%;height:9px;accent-color:var(--accent)}#state{color:#c7d4e1;margin:8px 0}#history{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}#history button{text-align:left;font-size:13px}.foot{margin-top:18px;padding:18px 22px}aside{font-size:13px;line-height:1.8;margin-top:14px}#error{color:#ffa28b}strong{color:#e3eaf2}
+@media(max-width:1050px){section{padding:15px}.grid{grid-template-columns:300px minmax(0,1fr)}.preview{min-height:270px}main{padding:0 2%}header{height:65px;margin-bottom:16px}}
+</style>
+<main>
+<header><div class="brand"><svg viewBox="0 0 36 36" fill="none" stroke="#83e4c2" stroke-width="4" stroke-linecap="round"><path d="M3 19H8L13 5L22 31L27 16H33"/></svg>FlowLab <span class="badge">快速动捕</span></div><nav><small>Windows　/　{{VERSION}}</small><a id="advanced" href="/?studio=1" title="FlowHMR 自定义角色与高级全身流程，需额外模型和授权">高级全身工作台 ↗</a></nav></header>
+<div class="grid">
+<section><h2>输入素材</h2>
+<div class="tabs"><button class="on" id="hands">手部</button><button id="body">全身</button></div>
+<label id="drop" class="choose" for="input"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M5 19V27H27V19 M16 21V4M8 12L16 4L24 12"/></svg><strong id="name">选择视频或手机录制包</strong><small id="help">拖入 MP4、MOV 或 LiDAR ZIP</small></label>
+<input hidden type="file" id="input" accept="video/*,.zip">
+<div id="aux"><div class="line"><small>副机视频 · 可选</small><button id="clear" hidden>移除</button></div><label for="second" id="auxname">＋ 添加同一次表演的普通视频</label><input id="second" type="file" accept="video/*" hidden></div>
+<button class="primary" id="start" disabled>开始识别</button>
+<aside id="tips"></aside>
+<aside>每段最多 5,400 帧，合计不超过 1 GB。素材和结果保存在本机。高级全身功能需额外安装推理组件和授权模型。</aside></section>
+<section><div class="line"><h1>动作预览</h1><span class="badge">本地 CPU</span></div>
+<div class="preview"><div class="empty" id="empty">
+<svg viewBox="0 0 195 136" fill="none"><g stroke="#355066" stroke-width="1"><path d="M0 113H195M20 100H175M35 88H160M45 76H150M10 130L60 68M50 130L77 68M96 130V68M145 130L118 68M185 130L135 68"/></g>
+<path stroke="#87e0c5" stroke-linecap="round" stroke-width="4" d="M93 33L83 53L58 65L38 49M83 53L117 38L128 16M83 53L100 78L70 92L58 115M100 78L128 85L155 107"/>
+<g stroke="#b6f6e2" stroke-width="2" fill="#193830"><circle cx="95" cy="22" r="10"/><circle cx="83" cy="53" r="5"/><circle cx="58" cy="65" r="5"/><circle cx="117" cy="38" r="5"/><circle cx="100" cy="78" r="5"/><circle cx="70" cy="92" r="5"/><circle cx="128" cy="85" r="5"/></g></svg>
+<h2>导入第一段动作</h2><p>识别完成后，可逐帧查看原片上的关节点。</p></div><video id="player" controls muted playsinline hidden></video></div>
+<progress id="meter" hidden max="100" value="0"></progress><div id="state">准备就绪</div><div id="error" role="alert"></div>
+<div class="tools" hidden id="exports"><a id="glb">GLB 骨架</a><a id="csv">CSV 关节</a><a id="npz">NPZ 数据</a><button id="open">打开结果目录</button><button id="back">←</button><button id="forward">→</button></div>
+<aside>预览只绘制直接检出的点，缺失时留空。三维位置由模型估计，深度可靠时用掌面距离定位。普通视频不提供真实尺度。</aside></section>
+</div>
+<section class="foot"><h2>最近完成</h2><div id="history"><small>还没有保存的动作。</small></div></section>
+</main>
+<script>
+const $=k=>document.getElementById(k), v=$('player');
+let mode='hands', file=null, other=null, job='', busy=false, fps=30, url='';
+const post={method:'POST',headers:{'X-FlowLab-UI':'1'}};
+function setMode(m){
+ if(busy)return;
+ mode=m;$('body').className=m==='body'?'on':'';$('hands').className=m==='hands'?'on':'';
+ $('aux').hidden=m==='body';
+ $('tips').textContent=m==='body'?'选择光线充足、人物完整入画的单人视频。导出 33 点髋部相对坐标。':'支持单路视频或 Stray Scanner 原始 ZIP。副机仅在同步可靠时辅助指节方向。绿色为左手，橙色为右手。';
+ $('help').textContent=m==='body'?'拖入普通视频文件':'拖入 MP4、MOV 或 LiDAR ZIP';
+ if(file&&m==='body'&&/\.zip$/i.test(file.name)){file=null;$('input').value=''}
+ $('name').textContent=file?file.name:m==='body'?'选择全身视频':'选择视频或手机录制包';$('start').disabled=!file;
+}
+function choose(f){
+ if(!f||busy)return; file=f;setMode(/\.zip$/i.test(f.name)?'hands':mode);
+ $('error').textContent='';$('state').textContent='等待开始识别';$('exports').hidden=true;
+ if(url)URL.revokeObjectURL(url); v.pause();v.removeAttribute('src');v.hidden=/\.zip$/i.test(f.name);$('empty').hidden=!v.hidden;
+ if(!v.hidden){url=URL.createObjectURL(f);v.src=url}
+}
+$('input').onchange=e=>choose(e.target.files[0]);$('drop').ondragover=e=>e.preventDefault();
+$('drop').ondrop=e=>{e.preventDefault();choose(e.dataTransfer.files[0])};
+$('hands').onclick=()=>setMode('hands');$('body').onclick=()=>setMode('body');
+$('second').onchange=e=>{other=e.target.files[0]||null;$('auxname').textContent=other?other.name:'＋ 添加同一次表演的普通视频';$('clear').hidden=!other};
+$('clear').onclick=()=>{$('second').value='';$('second').onchange({target:$('second')})};
+async function req(path,opts){
+ const r=await fetch('/quick/'+path,opts);
+ if(!r.ok)throw Error(r.status===413?'素材过大。':r.status===409?'已有任务运行中。':'无法访问本机任务，请重试。');
+ return r.json();
+}
+function result(k,t){
+ job=k;fps=t.fps||30;v.hidden=false;$('empty').hidden=true;v.src='/quick/file/'+k+'/preview.mp4';
+ $('state').textContent=t.mode+'　'+t.detected+' / '+t.frames+' 帧检出　'+t.note;
+ $('error').textContent='';$('exports').hidden=false;
+ for(const key of ['glb','csv','npz'])$(key).href='/quick/file/'+k+'/motion.'+key;
+}
+async function recent(){
+ const rows=await req('recent');if(!rows.length)return;$('history').replaceChildren();
+ for(const row of rows){const b=document.createElement('button');b.textContent=row.mode+' · '+row.frames+' 帧  /  '+row.id.slice(0,6);
+ b.onclick=()=>{if(!busy)result(row.id,row)};$('history').append(b)}
+}
+$('start').onclick=async()=>{
+ if(!file||busy)return;
+ busy=true;$('meter').hidden=false;$('meter').value=0;$('error').textContent='';$('state').textContent='正在读取本机素材…';$('exports').hidden=true;
+ const keys=['input','second','start','clear','body','hands'];keys.forEach(k=>$(k).disabled=true);
+ try{const data=new FormData();data.append('mode',mode);data.append('source',file);
+ if(mode==='hands'&&other)data.append('second',other);
+ const {id}=await req('run',{...post,body:data});job=id;
+ for(;;){const t=await req('status/'+id);if(t.error)throw Error(t.error);
+ $('meter').value=t.progress;if(t.done){result(id,t);await recent();break}
+ $('state').textContent=t.text;await new Promise(r=>setTimeout(r,650))}
+ }catch(e){$('error').textContent=e.message;$('state').textContent='处理未完成'}
+ finally{busy=false;keys.forEach(k=>$(k).disabled=false);$('meter').hidden=true}
+};
+$('open').onclick=()=>req('open/'+job,post);$('advanced').onclick=e=>{if(busy)e.preventDefault()};
+for(const [id,n] of [['back',-1],['forward',1]])$(id).onclick=()=>{v.pause();v.currentTime=Math.max(0,v.currentTime+n/fps)};
+setMode(mode);recent();
+</script></html>

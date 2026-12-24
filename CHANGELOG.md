@@ -1,5 +1,12 @@
 # FlowLab 更新记录
 
+## 2026.12.24.2 · Windows 在线安装版
+
+- 增加[单文件安装器](Tools/Package/README.md)，按清单下载并校验独立 Windows 运行环境和 CPU 识别模型，安装后可离线完成基础识别。
+- 安装版默认打开快速动捕，支持全身、手部、手机 ZIP、双机辅助、骨架叠加、历史回放和 GLB、CSV、NPZ 导出。支持切换至高级全身工作台。
+- 支持安装目录独立运行。开发环境继续使用原有手部路径，安装版不包含需要另行准备的高精度资源和 UE 项目。
+- [测试记录与限制](Project/Next/UI08/README.md)。
+
 ## 2026.12.24.1 · 首次开源
 
 [与上一桌面版比较](https://github.com/yatialie/FlowLab/compare/desktop-v2026.12.22.3...desktop-v2026.12.24.1) · [使用指南](使用与验收.md) · [开发与验证](Project/Next.md)

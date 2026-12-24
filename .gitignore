@@ -35,6 +35,11 @@
 !/Tools/Desktop/**/*.py
 !/Tools/Desktop/**/*.js
 !/Tools/Desktop/**/*.css
+!/Tools/Package/*.py
+!/Tools/Package/*.cs
+!/Tools/Package/*.txt
+!/Tools/Package/*.md
+!/Tools/Package/*.cjs
 !/Tools/Desktop/**/*.cjs
 !/Tools/Desktop/**/*.html
 !/Official/Tools/*.py

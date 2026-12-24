@@ -4,6 +4,7 @@
 
 | 目标 | 入口 | 适合的检查 |
 |---|---|---|
+| Windows 安装版 | [安装器](../Tools/Package/README.md) · [UI08 快速动捕](Next/UI08/README.md) | 新目录验证联网与缓存安装、CPU 识别、回放与三类导出 |
 | 桌面启动、历史与导出 | [启动器](../Tools/LaunchFlowLab.py) · [桌面扩展](../Tools/Desktop/sitecustomize.py) · [UI01](Next/UI01/README.md) | [后端检查](../Tools/Desktop/UI01/check_backend.py) 检查任务隔离、时间轴、骨架和已完成的导出 |
 | 全身、Blender 防滑、UE | [UI02 转换](Next/UI02/README.md) · [UI03 防滑](Next/UI03/README.md) · [FlowBridge](../UE_UI02/FlowBridge.uproject) | 短片验证受影响的导入、支撑或导出。Body01 冲刺开头及移动路线参考 [Game01 的 B07、B03、B06](Next/D-Evaluation/Game01/Report/Report.md) |
 | 自定义角色 | [UI05 角色库与绑定](Next/UI05/README.md) | [隔离导入检查](Next/UI05/Code/check.py)。检查原件、骨架和重载。顶部一键 UE 仍用 Manny |

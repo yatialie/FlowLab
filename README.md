@@ -2,9 +2,13 @@
 
 FlowLab 是一套 Windows 本地动捕工作流，可将普通视频、iPhone LiDAR 录制包或同一次表演的双机录像转换为可编辑的 Blender、FBX 和 Unreal Engine 动画。
 
-**2026.12.24.1 · 首次开源**　[更新记录](CHANGELOG.md) · [使用指南](使用与验收.md) · [模块索引](Project/Next.md) · [总计划](项目开发总计划书.md) · [开发约定](AGENTS.md)
+**[下载 Windows x64 安装器](https://github.com/yatialie/FlowLab/releases/download/desktop-v2026.12.24.2/FlowLab-Setup-2026.12.24.2-x64.exe)**　·　[安装说明](Tools/Package/README.md)　·　[发布页与校验值](https://github.com/yatialie/FlowLab/releases/tag/desktop-v2026.12.24.2)
 
-本仓库提供源码、文档和测试工具。桌面双机使用 [UI06](Project/Next/UI06/README.md) 和 [UI07](Project/Next/UI07/README.md)。[个人手模 C01](Project/Next/C-Fingers/C01/R01/README.md) 在独立实验目录中，尚未集成到桌面。
+安装器会联网获取约 760 MB 的官方运行库和模型。快速动捕无需预装 Python、CUDA、Blender 或 UE，支持全身、手部、Stray Scanner ZIP、普通副机辅助以及 GLB、CSV、NPZ 导出。高级全身识别需要额外模型。开发机的 FAH、UI07 高精度接触和 UE 工程不随安装版提供。
+
+**2026.12.24.2 · Windows 在线安装版**　[更新记录](CHANGELOG.md) · [使用指南](使用与验收.md) · [模块索引](Project/Next.md) · [总计划](项目开发总计划书.md) · [开发约定](AGENTS.md)
+
+本仓库提供源码、文档和测试工具。完整开发环境的桌面双机使用 [UI06](Project/Next/UI06/README.md) 和 [UI07](Project/Next/UI07/README.md)。[个人手模 C01](Project/Next/C-Fingers/C01/R01/README.md) 在独立实验目录中，尚未集成到桌面。
 
 ## 获取和检查源码
 
@@ -22,7 +26,7 @@ python -B Project/Tools/check_repo.py
 
 FlowLab 自有代码和文档使用 [MIT 许可证](LICENSE)。FlowHMR 保留 [Apache-2.0](FlowHMR/LICENSE)，其他组件见[第三方说明](THIRD_PARTY_NOTICES.md)。
 
-## 当前桌面版 · 2026.12.24.1
+## 完整开发工作区 · 2026.12.24.2
 
 双击桌面 **FlowLab** 或运行 [01_FlowHMR.cmd](01_FlowHMR.cmd)。[开始试用](使用与验收.md) · [单机 LiDAR](Project/Next/UI04/README.md) · [双机识别](Project/Next/UI06/README.md) · [恢复本机快捷方式](Tools/CreateShortcut.ps1)
 
