@@ -1,9 +1,8 @@
 // Non-destructive UI round-trip. Reopen saved UE jobs, play their dual views and compare served FBX bytes.
 const path=require("node:path"),fs=require("node:fs"),assert=require("node:assert/strict");
 const {chromium}=require(process.env.PLAYWRIGHT_CORE||"playwright-core");
-const lab=path.resolve(__dirname,"../../.."),report=path.join(lab,"Project/Next/UI02");
-const port=+fs.readFileSync(path.join(lab,"FlowHMR/.cache/desktop-port.txt"),"utf8");
-const url="http://127.0.0.1:"+port;
+const desktopCheck = require('../../../Project/Tools/desktop_check.cjs');
+const {lab, origin: url, report} = desktopCheck('UI02', path.resolve(__dirname, '../../../Project/Next/UI02'));
 (async()=>{
   const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||"C:/Program Files/Google/Chrome/Application/chrome.exe",headless:true,
       args:["--disable-background-networking","--disable-sync","--disable-gpu","--enable-unsafe-swiftshader"]});
@@ -14,13 +13,15 @@ const url="http://127.0.0.1:"+port;
     await page.waitForFunction(()=>document.getElementById("fbTasks")&&!btnPlay.disabled);
     const entries=await (await page.request.get(url+"/hands/ue/jobs")).json();
     for(const mode of ["body","hands"]) {
-      const data=entries.find(d=>d.status==="done"&&d.mode===mode&&d.video);
+      // UI02 covers the original UE route. The history also contains UI03 and LiDAR jobs.
+      const data=entries.find(d=>d.status==="done"&&d.mode===mode&&d.video&&d.route!=="MMR"&&d.preset!=="lidar");
       assert.ok(data);
       if(mode==="hands"){
         await page.click("#flHands");
         await page.waitForFunction(()=>hSourceVideo.readyState>=2&&hOverlay.hidden);
       }
       await page.click("#fbTasks");
+      await page.locator("#fbHistory button").nth(entries.indexOf(data)).click();
       await page.waitForFunction(asset=>fbPath.textContent===asset,data.asset);
       const href=await page.locator("#fbOps a").getAttribute("href");
       const response=await page.request.get(url+href);

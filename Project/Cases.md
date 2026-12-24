@@ -2,12 +2,13 @@
 
 [项目开发总计划书](../项目开发总计划书.md)　·　[本机首页](../Project.html)　·　[项目说明](../README.md)　·　[目录和依赖](Map.md)
 
-新研发会话可查看 [阶段总结](Summary.md)、[下一阶段分工](Next.md) 和 [清理范围](Cleanup.md)。最新真人双机实测见 [UI07](Next/UI07/README.md)。
+桌面双机使用 [UI06](Next/UI06/README.md) 与 [UI07](Next/UI07/README.md)。[模块与测试](Next.md) · [历史基准](Summary.md) · [清理范围](Cleanup.md)
 
 ## 最新工作台与评测
 
 | 内容 | 资料 | 适用范围 |
 |---|---|---|
+| C01 R01 · 独立研究 | [个人档案与 UE 复测](Next/C-Fingers/C01/R01/README.md) · [本机审片](../Deliveries/FlowLab-C01/Review.html) | 同一组双机实拍。个人档案未接入桌面，待跨片复验 |
 | UI07 · 逐指校正 | [测试与限制](Next/UI07/README.md) · [UE 新旧版回放](../Deliveries/FlowLab-UI07/Review.html) | 原双机版与新双机版、指尖间距、轮廓证据和退步 |
 | UI06 · 双机 LiDAR | [实测与限制](Next/UI06/README.md) · [逐帧回放](../Deliveries/FlowLab-UI06/Review.html) | 675 帧手机主机与 621 帧普通副机，近景筛选、自动校时、手型融合、UE 对比与回退 |
 | UI05 · 全身导入角色模型 | [测试记录](Next/UI05/README.md) · [本机对比](../Results/UI05/R03/FlowLab-Compare.mp4) | 已适配一个用户人形 FBX，复用 66 帧深蹲，桌面预览与带蒙皮 FBX 回读 |

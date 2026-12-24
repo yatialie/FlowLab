@@ -1,3 +1,4 @@
+# Modified by FlowLab to locate the matching desktop backend. See ../../LICENSE (Apache-2.0).
 param([int]$ExpectedPid = 0)
 
 $ErrorActionPreference = 'Stop'

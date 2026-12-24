@@ -1,6 +1,7 @@
-"""Read-only checks of the moved data and the paths a new local session will use."""
+"""Verify local dependencies and update the inventory receipt in Project/Inventory."""
 from inventory import *
-import urllib.parse as urls,re,subprocess as sp,shutil
+from check_repo import check_docs
+import shutil
 def check_manifests():
  result={}
  for name in ('NightShift-06','NightShift-07','NightShift-FOV','NightShift-Outlast'):
@@ -29,16 +30,7 @@ def quick():
  local=Path(os.environ['LOCALAPPDATA'])
  dep={'Blender':local/'BlenderPortable/blender-4.5.17-windows-x64/blender.exe','UE5.9':Path('C:/Program Files/Epic Games/UE_5.9/Engine/Binaries/Win64/UnrealEditor.exe'),'ffmpeg':Path(shutil.which('ffmpeg')or 'missing'),'ffprobe':Path(shutil.which('ffprobe')or 'missing')}
  for t in dep.values():assert t.is_file(),t
- pages=[F/'项目开发总计划书.md',F/'Project.html',F/'README.md',F/'AGENTS.md',*P.glob('*.md'),*(P/'Next').rglob('*.md')]
- num=0
- for p in pages:
-  doc=read(p)
-  matches=re.findall(r'(?:src|href)="([^"]+)"',doc) if p.suffix=='.html'else re.findall(r'\]\(([^)]+)\)',doc)
-  for link in matches:
-   if '://'in link or link.startswith('#'):continue
-   dest=p.parent/urls.unquote(link.partition('#')[0])
-   if dest.resolve()!=D/'paths.json':assert dest.exists(),(p,dest)
-   num+=1
+ num=check_docs(writing=D/'paths.json')
  data=dict(time=now(),checkedFiles=len(critical),pointers=checks,links=num,deps={k:str(v)for k,v in dep.items()},allLegacy=all(x['legacy']for x in checks.values()))
  save(D/'paths.json',data)
  print('Ready',len(critical),'required files,',num,'links,',len(checks),'pointers. Compatibility',data['allLegacy'])

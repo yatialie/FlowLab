@@ -1,18 +1,14 @@
 # B · 手腕深度与位置
 
-[先读项目开发总计划书](../../../项目开发总计划书.md) · [双机选位任务单](../D-Evaluation/Dual02/README.md) · [分工](../../Next.md) · [Dual01 数据](../../../Deliveries/NightShift-Dual01/Report.md)
+[模块与测试](../../Next.md) · [验收方法](../../../项目开发总计划书.md#tests)
 
-## 开场任务
+## 如何定位
 
-> 在 C:\FlowLab 先读根目录《项目开发总计划书.md》。B01 先从双机融合中的手腕异常入手，核对时间映射、两路标定、同侧对应和角色尺寸。固定求解器比较 A、B、A+B。单独收到单机维护任务时再用 8.2 开发副本。 旧版结果只读保留，新样本不用 VR，不手工修补动作。
-
-## 首个问题
-
-核对相机相对位置与裁切，把横向、纵向和深度误差拆开。A 单机不得读 B 的观测。报告两路可靠、一条可用和冲突时的差异。
+检查时间映射、相机内外参、裁切、同侧对应和角色尺寸。把横向、纵向和深度误差拆开。分别比较两路可靠、单路可用及冲突时的输出。A 单机不能读取 B 的观测。
 
 ## 代码位置
 
-双机先查 [证据](../../../Hands/LensLab_Dual01/Scripts/evidence.py)、[联合求解](../../../Hands/LensLab_Dual01/Scripts/recover.py)、[映射](../../../Hands/LensLab_Dual01/Scripts/bind.py) 和 [同口径评分](../../../Hands/LensLab_Dual01/Scripts/score.py)。以下为原有单机对照。
+桌面实现见 [主机腕部标定](../../../Tools/Desktop/UI04/palm.py)、[副机配准](../../../Tools/Desktop/UI06/registration.py)、[双机融合](../../../Tools/Desktop/UI06/fusion_pair.py) 和 [Manny 转换](../../../Tools/Desktop/UI06/manny.py)。旧换弹对照见 [Dual01](../../../Deliveries/NightShift-Dual01/Report.md)。
 
 bind8.py、calibrate8.py、splice8.py，solve.py 的 align_rays 与 prep。depth.py 还负责双手几何避让，修改时检查指间重叠。
 
@@ -20,8 +16,4 @@ bind8.py、calibrate8.py、splice8.py，solve.py 的 align_rays 与 prep。depth
 
 90°、110°、130° 腕误差中位数各为 75.1、76.1、80.7 毫米。按同一批手帧比较中位数、P90、前后方向偏差、投影位置和手部有效率。补充腕部跳变与双手相对距离，不能只报腕相对指尖指标。
 
-不使用评分时的原骨骼来估算每帧缩放或偏移。保持 A 的检出策略和 C 的手部关节限制不变，便于定位收益。
-
-## 会话记录
-
-当前仅完成方向划分，尚未启动研发。首次动手时在此目录建立本次实验单独的记录，例如 `B01.md`。可复制 [实验记录模板](../../Next/Template.md)。写清目标、改动、复测结果、失败项和可继续的位置。
+不使用评分时的原骨骼来估算每帧缩放或偏移。单独评估手腕改动时固定检出策略和手指约束，联合调整时分项对照。

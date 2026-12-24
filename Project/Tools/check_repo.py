@@ -1,4 +1,5 @@
-"""Read-only review of the Git index. Requires only Git and Python 3.10+."""
+"""Read-only Git index audit, or a fast local navigation check with --docs."""
+import argparse
 import csv
 import hashlib
 import io
@@ -6,7 +7,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
-from urllib.parse import unquote
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
 PLAN = "项目开发总计划书.md"
@@ -14,7 +15,7 @@ GAME = "Project/Next/D-Evaluation/Game01/"
 SOURCE = {".py", ".pyw", ".cs", ".h", ".cpp", ".cjs", ".cmd", ".ps1",
           ".html", ".js", ".css", ".uproject"}
 TEXT = SOURCE | {".md", ".txt", ".csv", ".json", ".ini", ".example", ".patch"}
-SPECIAL = {".gitignore", ".gitattributes", ".ignore", "FlowHMR/LICENSE"}
+SPECIAL = {".gitignore", ".gitattributes", ".ignore", "FlowHMR/LICENSE", "LICENSE"}
 EXCLUDED = re.compile(
     r"(?i)(?:^|/)(?:models?|weights?|mano|runtime|deps|FAH-main|assets|content|"
     r"binaries|intermediate|saved|blenderuser|archive|logs?|results|runs?|userruns|"
@@ -69,6 +70,36 @@ def read_index():
     return files
 
 
+def check_docs(*, writing=None):
+    """Check local navigation without launching Git, models or historic benchmarks."""
+    project = ROOT / "Project"
+    pages = [ROOT / name for name in ("AGENTS.md", "README.md", "使用与验收.md", PLAN, "Project.html")]
+    pages.extend(project.glob("*.md"))
+    # These are verbatim reports with relative paths into a different, archived application.
+    archive = project / "Next/D-Evaluation/MotionFidelity01/Reference/History"
+    pages.extend(p for p in (project / "Next").rglob("*.md") if not p.is_relative_to(archive))
+    checked = 0
+    plan = (ROOT / PLAN).read_text(encoding="utf-8-sig")
+    for page in pages:
+        doc = page.read_text(encoding="utf-8-sig")
+        require(doc.strip() and doc.count("```") % 2 == 0, f"Empty page or open code block: {page}")
+        pattern = r'(?:href|src)="([^"]+)"' if page.suffix == ".html" else r"\]\(([^)]+)\)"
+        for link in re.findall(pattern, doc):
+            url = urlsplit(link)
+            if url.scheme or url.netloc:
+                continue
+            path = (page.parent / unquote(url.path)).resolve() if url.path else page
+            require(path.is_relative_to(ROOT) and (path == writing or path.exists()),
+                    f"{page.relative_to(ROOT)}: missing {link}")
+            # Review pages also use URL fragments as video playback parameters.
+            if url.fragment and path == ROOT / PLAN:
+                require(f'id="{unquote(url.fragment)}"' in plan,
+                        f"{page.relative_to(ROOT)}: missing anchor {link}")
+            checked += 1
+    print(f"PASS: {len(pages)} local pages, {checked} local links (excluding archived Motion Fidelity reports)")
+    return checked
+
+
 def check(files):
     def read(name):
         return json.loads(files[name].decode("utf-8-sig"))
@@ -76,9 +107,18 @@ def check(files):
     def verify(name, expected):
         require(hashlib.sha256(files[name]).hexdigest() == expected, f"Changed baseline: {name}")
 
-    for name in ("README.md", "AGENTS.md", "Project.html"):
-        require(PLAN in files[name][:1800 if name != "Project.html" else 10000].decode("utf-8", "ignore"),
-                f"Plan entry missing: {name}")
+    for name in ("README.md", "AGENTS.md", "Project.html", "Project/Next.md", PLAN,
+                 "LICENSE", "THIRD_PARTY_NOTICES.md", "FlowHMR/LICENSE", "FlowHMR/THIRD_PARTY_NOTICES.md",
+                 "CHANGELOG.md", "Project/Tools/desktop_check.cjs"):
+        require(files.get(name, b"").strip(), f"Missing project entry: {name}")
+    require(files["LICENSE"].startswith(b"MIT License") and b"Apache License" in files["FlowHMR/LICENSE"],
+            "Review license scope")
+    version = re.search(rb'(?m)^VERSION = "([0-9.]+)"', files["Tools/Desktop/UI04/__init__.py"])
+    require(version is not None, "Desktop version missing")
+    for page in ("README.md", "CHANGELOG.md", "使用与验收.md", "Project.html"):
+        require(version.group(1) in files[page], f"Desktop version missing from {page}")
+    require(PLAN.encode() in files["README.md"] or PLAN.encode() in files["Project.html"],
+            "Plan missing from project navigation")
     plan = files[PLAN].decode("utf-8-sig")
     for link in re.findall(r"\]\(([^)]+)\)", plan):
         if "://" in link:
@@ -125,4 +165,9 @@ def check(files):
 
 
 if __name__ == "__main__":
-    check(read_index())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--docs", action="store_true", help="Check local entry links instead of the Git index")
+    if parser.parse_args().docs:
+        check_docs()
+    else:
+        check(read_index())

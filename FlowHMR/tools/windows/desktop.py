@@ -1,3 +1,4 @@
+# Modified by FlowLab for desktop integration and version-specific sessions. See ../../LICENSE (Apache-2.0).
 """Native FlowHMR window using the local WebView2 runtime."""
 
 import argparse

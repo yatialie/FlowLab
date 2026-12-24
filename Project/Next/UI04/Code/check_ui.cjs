@@ -3,13 +3,10 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const {chromium} = require(process.env.PLAYWRIGHT_CORE || 'playwright-core');
-const lab = path.resolve(__dirname, '../../../..');
-const port = fs.readFileSync(path.join(lab,'FlowHMR/.cache/flowlab-port.txt'),'utf8').trim();
-const url = 'http://127.0.0.1:'+port;
-const report = path.resolve(__dirname,'../Runs');
+const desktopCheck = require('../../../Tools/desktop_check.cjs');
+const {origin: url, report} = desktopCheck('UI04', path.resolve(__dirname,'../Runs'));
 const name = process.argv[2];
 const bake = process.argv.includes('--bake');
-fs.mkdirSync(report,{recursive:true});
 (async()=>{
   const browser=await chromium.launch({
     executablePath:process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe',

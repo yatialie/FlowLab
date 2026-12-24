@@ -2,19 +2,19 @@
 
 [项目说明](../README.md)　·　[案例与版本](Cases.md)　·　[文件总表](Inventory/files.csv)　·　[分组统计](Inventory/groups.csv)　·　[目录占用](Inventory/folders.csv)
 
-## 最新状态
+## 桌面和研究目录
 
-新会话先看 [项目开发总计划书](../项目开发总计划书.md) 和 [版本管理与恢复](VersionControl.md)。`Tools/Desktop/UI01–03` 为统一桌面扩展，`UE_UI02` 是一键生成的 FlowBridge 工程。`Results/UI01–03` 是本机任务。`Project/Next/D-Evaluation/Game01` 使用独立测试工程，`Hands/LensLab_Dual01` 为双机实验。
+[01](../01_FlowHMR.cmd) 经 [启动器](../Tools/LaunchFlowLab.py) 加载 `Tools/Desktop/UI01–07`。UI04 处理手机数据，配对时调用 UI06 和 UI07。全身角色导入在 UI05。一键动画使用 [FlowBridge](../UE_UI02/FlowBridge.uproject)。任务保存在 `Results/UI01–03`。
 
-[阶段总结](Summary.md)　·　[分会话工作区](Next.md)　·　[清理说明](Cleanup.md)
+[模块与测试](Next.md) · [版本管理与恢复](VersionControl.md) · [历史基准](Summary.md) · [清理说明](Cleanup.md)
 
-8.2 近景基准位于 Hands/AutoHands8。[Hands/Dev_A01](../Hands/Dev_A01/) 仅保留作单机维护。双机主线从 [Dual02 任务单](Next/D-Evaluation/Dual02/README.md) 接手，另建实验目录。近景版和评测工具的源码副本在 [Baseline](Baseline/)。历史搬迁校验值对应搬迁完成时，之后清理的缓存明细见 [清理清单](History/Cleanup-20261221/cleared.csv)。
+[个人手模](Next/C-Fingers/C01/R01/README.md)、[Game01](Next/D-Evaluation/Game01/README.md) 和 [双机选位](Next/D-Evaluation/Dual02/R01.md) 为独立研究。[Dev_A01](../Hands/Dev_A01/) 是 8.2 单机维护副本，快照见 [Baseline](Baseline/)。
 
 ## 研发与复测
 
 | 用途 | 路径 | 说明 |
 |---|---|---|
-| 当前算法 | [Hands/AutoHands8/Tools](../Hands/AutoHands8/Tools/) | 8.2 的入口 near_game82.py。桌面程序 studio.py 使用 8.1 |
+| 单机手部 | [Hands/AutoHands8/Tools](../Hands/AutoHands8/Tools/) | 8.2 的入口 near_game82.py。桌面程序 studio.py 使用 8.1 |
 | 手模与参数 | [Assets](../Hands/AutoHands8/Assets/) · [Models](../Hands/AutoHands8/Models/) · [Build](../Hands/AutoHands8/Build/) | 模板、校准权重、编译脚本和几何检测库 |
 | 普通游戏输入 | [Data](../Hands/AutoHands8/Data/) · [Sources](../Hands/AutoHands8/Sources/) | Courtyard.mp4 为逃生测试，Campaign.mp4 为战地测试 |
 | 自动处理 | [Full](../Hands/AutoHands8/Full/) · [UserRuns](../Hands/AutoHands8/UserRuns/) | 历史批次与用户运行结果。输入录像、识别过程、终版导出分开保留 |
@@ -37,7 +37,7 @@ Set-Location -LiteralPath 'C:\FlowLab'
 .\FlowHMR\runtime\python.exe -B .\Project\Tools\check_files.py
 ```
 
-如需用新素材运行，可把文件拖到 07_AutoHands82.cmd。新输出会另建目录。8.2 面向普通游戏，8.1 桌面版还提供真人实录模式。统一入口 01 可切换手部和全身。02 至 04 号入口也保留早期全身流程。
+如需用新素材运行，可把文件拖到 07_AutoHands82.cmd。新输出会另建目录。8.2 面向普通游戏，8.1 桌面版还提供真人实录模式。统一入口 01 支持全身、普通手部、单机 LiDAR 和双机。02 至 04 号入口也保留早期全身流程。
 
 | 依赖 | 位置 |
 |---|---|
@@ -63,7 +63,8 @@ Set-Location -LiteralPath 'C:\FlowLab'
 
 - [迁移记录](Inventory/migration.json) 对比目录迁移前后 3,801 个文件的编号、大小与内容摘要。
 - [交付校验](Inventory/checksums.json) 比对第 6、7 版、逃生与视野测试自带的 SHA256SUMS.txt。
-- [当前路径核验](Inventory/paths.json) 记录入口、依赖和导航目标。
+- [路径核验](Inventory/paths.json) 记录入口、依赖和导航目标。运行 `check_files.py` 会刷新该记录。日常只查文档可用 `check_repo.py --docs`，不写文件。
+- 旧库的 `Project/Next/D-Evaluation/MotionFidelity01/Reference/History` 保留原项目相对路径，仅供追溯。默认搜索和链接核验跳过这些归档页。[旧库对照入口](Next/D-Evaluation/MotionFidelity01/README.md) 仍参与核验。
 - [刷新清单](RefreshInventory.cmd) 只重建现有物理文件索引与统计。清单不递归目录联接，不含自身、Git 内部数据与索引运行日志。GiB 采用逻辑大小，可能与磁盘上的实际占用不同。
 
-初次迁移后已建立 Git 私有仓库。`.gitignore` 限制提交范围，`.ignore` 用于本机搜索。授权模型、用户数据和运行库留在本机。
+公开仓库只分发筛选过的源码、文档与评测摘要。`.gitignore` 限制提交范围，`.ignore` 用于本机搜索。授权模型、用户数据和运行库留在本机。

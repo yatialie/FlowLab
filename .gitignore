@@ -4,6 +4,7 @@
 !/.gitignore
 !/.gitattributes
 !/.ignore
+!/LICENSE
 !/*.md
 !/*.cmd
 !/Project.html

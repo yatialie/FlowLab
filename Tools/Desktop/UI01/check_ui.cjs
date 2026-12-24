@@ -3,12 +3,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const {chromium} = require(process.env.PLAYWRIGHT_CORE || 'playwright-core');
-const lab = path.resolve(__dirname, '../../..');
-const port = Number(fs.readFileSync(path.join(lab, 'FlowHMR/.cache/desktop-port.txt'), 'utf8').trim());
-const url = 'http://127.0.0.1:' + port;
-const report = path.join(lab,'Project/Next/UI01');
+const desktopCheck = require('../../../Project/Tools/desktop_check.cjs');
+const {lab, origin: url, report} = desktopCheck('UI01', path.resolve(__dirname, '../../../Project/Next/UI01'));
 const clip = path.join(lab,'Hands/AutoHands8/Tests/Outlast-Smoke.mp4');
-fs.mkdirSync(report, {recursive:true});
 
 (async () => {
   const browser = await chromium.launch({

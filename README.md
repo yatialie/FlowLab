@@ -1,25 +1,48 @@
-# FlowLab  ·  视频动捕与第一人称手部动画
+# FlowLab · 视频动捕与第一人称手部动画
 
-**新会话先读 [《FlowLab 项目开发总计划书》](项目开发总计划书.md)**。从第 1 节确认当前优先级，第 4 节确认版本顺序，第 6 节确认怎么验收。参见 [版本管理与本机恢复](Project/VersionControl.md)。
+FlowLab 是一套 Windows 本地动捕工作流，可将普通视频、iPhone LiDAR 录制包或同一次表演的双机录像转换为可编辑的 Blender、FBX 和 Unreal Engine 动画。
 
-当前 Codex 项目根目录是 **`C:\FlowLab`**。原程序、代码、模型、UE 工程、输入、测试结果和历史交付都在这个目录下。已有程序依赖当前目录关系，整套项目按本机工作区使用。
+**2026.12.24.1 · 首次开源**　[更新记录](CHANGELOG.md) · [使用指南](使用与验收.md) · [模块索引](Project/Next.md) · [总计划](项目开发总计划书.md) · [开发约定](AGENTS.md)
 
-[本机项目首页](Project.html)　·　[研发交接](AGENTS.md)　·　[案例与版本](Project/Cases.md)　·　[目录与依赖](Project/Map.md)　·　[全部文件清单](Project/Inventory/files.csv)　·　[整理记录](Project/Handoff.md)
+本仓库提供源码、文档和测试工具。桌面双机使用 [UI06](Project/Next/UI06/README.md) 和 [UI07](Project/Next/UI07/README.md)。[个人手模 C01](Project/Next/C-Fingers/C01/R01/README.md) 在独立实验目录中，尚未集成到桌面。
 
-## 当前桌面版 · 2026.12.22.3
+## 获取和检查源码
 
-双击桌面 **FlowLab** 或运行 [01_FlowHMR.cmd](01_FlowHMR.cmd)。[开始试用](使用与验收.md) · [UI04 验收记录](Project/Next/UI04/README.md) · [恢复本机快捷方式](Tools/CreateShortcut.ps1)
+已安装 Git 和 Python 3.10 或更高版本时，在空闲目录运行以下命令即可检查源码清单、版本和封存基准摘要。该检查不需要 GPU 或模型。
+
+```powershell
+git clone https://github.com/yatialie/FlowLab.git FlowLab-source
+Set-Location FlowLab-source
+python -B Project/Tools/check_repo.py
+```
+
+**运行完整桌面还需另备依赖。** 请先阅读[环境恢复说明](Project/VersionControl.md)和[目录与依赖](Project/Map.md)。仓库未打包 FlowHMR-Windows 运行库、模型权重、授权骨架与手模、UE 内容、个人数据或安装包。部分脚本使用固定路径，请先核对本地目录。下文的审片视频和历史输出仅在完整工作区可用。
+
+## 许可
+
+FlowLab 自有代码和文档使用 [MIT 许可证](LICENSE)。FlowHMR 保留 [Apache-2.0](FlowHMR/LICENSE)，其他组件见[第三方说明](THIRD_PARTY_NOTICES.md)。
+
+## 当前桌面版 · 2026.12.24.1
+
+双击桌面 **FlowLab** 或运行 [01_FlowHMR.cmd](01_FlowHMR.cmd)。[开始试用](使用与验收.md) · [单机 LiDAR](Project/Next/UI04/README.md) · [双机识别](Project/Next/UI06/README.md) · [恢复本机快捷方式](Tools/CreateShortcut.ps1)
 
 | 录制内容 | 工作台入口 | 主要输出 |
 |---|---|---|
 | 单人全身视频 | 全身动捕 | 3D 预览、Blender、Manny 动画 |
 | 真人或游戏的普通手部视频 | 手部动捕，选择真人、近景或标准游戏 | 手模、跟踪时间轴、FBX |
-| LiDAR + 普通副机 | LiDAR → 导入 ZIP → 添加副机视频 → 开始双机识别 | [指尖优化前后对比](Deliveries/FlowLab-UI07/Review.html) · [UI07 测试记录](Project/Next/UI07/README.md) |
+| LiDAR + 普通副机 | LiDAR → 导入 ZIP → 添加副机视频 → 开始双机识别 | [UI07 测试记录](Project/Next/UI07/README.md) |
 | iPhone 后置 LiDAR | LiDAR，直接导入 Stray Scanner 分享的完整 ZIP | 深度图、相机与世界坐标轨迹、可编辑手模和 UE 动画 |
 
 双机完成后可用「下一段指尖接触」定位候选，导出 Fingertips.csv 查看两路证据。历史结果保留原算法版本，请重新双机识别以应用新约束。每次识别单独保存。普通视频不带实测深度。双机试用支持同一次表演的 LiDAR 与普通视频。GitHub 发布源码与文档，完整本机环境需另备运行库、模型与 UE 资源。
 
-## 既有研究与本机审片
+<details>
+<summary>完整本机工作区的审片、历史入口与目录</summary>
+
+[本机首页](Project.html) · [案例与版本](Project/Cases.md) · [全部文件清单](Project/Inventory/files.csv) · [整理记录](Project/Handoff.md)
+
+## 研究与本机审片
+
+[个人手模 C01 R01](Project/Next/C-Fingers/C01/R01/README.md) 已用一组双机实拍做过独立复测。桌面仍使用 UI07，个人档案尚未接入。右手比例和其他动作需要独立校核。
 
 [Head03 手机实录与 UE 双机模拟](Deliveries/NightShift-Head03/Review.html) 已接入真实 Stray Scanner 数据。[实验交接](Project/Next/D-Evaluation/Dual03/Head03/README.md)。两段真人只有主机，已用 UI04 在桌面复测。
 
@@ -27,23 +50,15 @@
 
 [Head01 头戴主机动态标定](Deliveries/NightShift-Head01/Review.html) 已完成 480 帧独立 UE 研究，附空间标定演示与 4K 手部回放。[记录与复测](Project/Next/D-Evaluation/Dual03/Head01/README.md)。未改动桌面与单片入口。
 
-[Dual02 / Dual03 R01 图文报告和四格片](Deliveries/NightShift-Dual02/Review.html) 已完成 3 个副机位置的 UE 换弹对照与 7 个固定位置的码板标定研究。[后续 Dual03](Project/Next/D-Evaluation/Dual03/README.md) 优先复验左前与右前、校时及坏片回退。真人未验证，桌面仍使用单片输入。
+[Dual02 / Dual03 R01 图文报告和四格片](Deliveries/NightShift-Dual02/Review.html) 为 UE 受控研究，比较 3 个副机位置和 7 个固定位置的码板标定。真人双机桌面功能见 [UI06](Project/Next/UI06/README.md) 和 [UI07](Project/Next/UI07/README.md)。
 
-## 从哪里看最新进度
+## 研发资料
 
-[桌面工作台](Project/Next/UI01/README.md) · [一键生成 UE 动画](Project/Next/UI02/README.md) · [Blender 防滑](Project/Next/UI03/README.md) · [20 条动作评分](Project/Next/D-Evaluation/Game01/Report/Report.md) · [双机位实验](Deliveries/NightShift-Dual01/Report.md)
+按问题查 [模块与测试](Project/Next.md) 或 [案例索引](Project/Cases.md)。本机保留 8.2 [源码快照](Project/Baseline/AutoHands82-source.zip) 和 [核验清单](Project/Baseline/v82.json)。
 
-GitHub 私有仓库保存源码、计划、评分程序及精选报告。以下视频、工程内容、快照包、快捷方式和文件清单需要完整本机工作区。仅克隆源码可运行 `python -B Project/Tools/check_repo.py` 检查代码清单和关键统计。
+GitHub 公开仓库保存源码、计划、评分程序及精选报告。视频、工程内容、快照包和文件清单需要完整本机工作区。仅克隆源码可运行 `python -B Project/Tools/check_repo.py` 检查暂存区中的代码清单和关键统计。
 
-## 新会话接手
-
-1. [阶段总结与实测基准](Project/Summary.md)　·　[历史清理记录](Project/Cleanup.md)
-2. [下一阶段分工与开场任务](Project/Next.md)　·　[单次实验记录模板](Project/Next/Template.md)
-3. [双机选位任务单](Project/Next/D-Evaluation/Dual02/README.md)　·　[A 单机兼容](Project/Next/A-Occlusion/README.md)　·　[B 手腕深度](Project/Next/B-Depth/README.md)　·　[C 手指与接触](Project/Next/C-Fingers/README.md)　·　[D 评测验收](Project/Next/D-Evaluation/README.md)
-
-[8.2 本机代码快照](Project/Baseline/AutoHands82-source.zip) 与[核验清单](Project/Baseline/v82.json)已保存。[Hands/Dev_A01](Hands/Dev_A01/) 是单机维护副本。双机另建独立目录。基准算法和旧交付保留原位。
-
-## 从这里开始
+## 启动与审片
 
 | 目的 | 启动或查看 | 说明 |
 |---|---|---|
@@ -81,4 +96,6 @@ GitHub 私有仓库保存源码、计划、评分程序及精选报告。以下�
 
 打开 [00_Project.cmd](00_Project.cmd) 可离线查看首页。目录较大，直接打开现有根目录即可。只有应用运行库、模型和测试数据已在本机就位时，当前脚本才能完整复现。UE 5.9、Blender、FFmpeg 等外部依赖见[本机环境](Project/Map.md)。
 
-[GitHub 私有仓库](https://github.com/yatialie/FlowLab) 的默认分支为 `main`。Git 仅跟踪选定文件。工程中有授权模型、游戏录像、UE 模板和本机配置，整体目录只适合本机使用。文件索引可用 [RefreshInventory.cmd](Project/RefreshInventory.cmd) 重新生成。
+[GitHub 公开仓库](https://github.com/yatialie/FlowLab) 的默认分支为 `main`。Git 仅跟踪选定文件。工程中有授权模型、游戏录像、UE 模板和本机配置，整体目录只适合本机使用。文件索引可用 [RefreshInventory.cmd](Project/RefreshInventory.cmd) 重新生成。
+
+</details>

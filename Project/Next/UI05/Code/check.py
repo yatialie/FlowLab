@@ -18,6 +18,8 @@ DESKTOP = ROOT / "Tools/Desktop"
 def main():
     custom = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else None
     proof = ROOT / "Results/UI05/R03/Checks" if custom else HERE.parent / "Checks"
+    if os.getenv("FLOWLAB_CHECK_DIR"):
+        proof = Path(os.environ["FLOWLAB_CHECK_DIR"]).resolve() / "UI05"
     proof.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=proof) as scratch:
         base = Path(scratch)

@@ -1,10 +1,10 @@
 // Run against the local desktop only. --submit creates one new job; --ue converts a finished job.
 const fs=require("fs"),path=require("path"),assert=require('node:assert/strict');
 const {chromium}=require(process.env.PLAYWRIGHT_CORE||'playwright-core');
-const lab=path.resolve(__dirname,'../../../..'),report=path.resolve(__dirname,'../Runs');
-const origin='http://127.0.0.1:'+fs.readFileSync(path.join(lab,'FlowHMR/.cache/flowlab-port.txt'),'utf8').trim();
+const desktopCheck = require('../../../Tools/desktop_check.cjs');
+const saved = path.resolve(__dirname, '../Runs');
+const {origin, report} = desktopCheck('UI06', saved);
 const idfile=path.join(report,"desktop.txt"),uefile=path.join(report,"ue.txt");
-fs.mkdirSync(report,{recursive:true});
 (async()=>{
  const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',
  args:['--disable-background-networking','--disable-sync','--disable-gpu','--enable-unsafe-swiftshader']});
@@ -33,9 +33,12 @@ fs.mkdirSync(report,{recursive:true});
    assert(result.paired&&result.hand==='both');fs.writeFileSync(idfile,result.id);
    console.log('NEW',result.id);await p.waitForTimeout(500);await shot('started');
  }else{
-   const id=fs.readFileSync(idfile,'utf8').trim(),job=await get("jobs/"+id);
+   const id=fs.readFileSync(fs.existsSync(idfile)?idfile:path.join(saved,"desktop.txt"),'utf8').trim();
+   assert.match(id,/^[a-f0-9]{32}$/);
+   const job=await get("jobs/"+id);
    assert.equal(job.status,'done');assert(job.pairInfo.enabled);
-   await p.locator('#hRuns .run').filter({hasText:job.name}).first().click();
+   // UI06 and UI07 can use the same ZIP name. Reopen the exact reference job.
+   await p.locator('#hRuns .run').filter({has:p.locator('img[src$="/'+id+'/thumb"]')}).click();
    await p.waitForSelector('#hSecondaryView:enabled');await p.waitForFunction(()=>hSourceVideo.readyState>=2&&!!hCanvas.querySelector("canvas"));
    if(process.argv.includes('--ue')){
      const answer=p.waitForResponse(r=>r.url()===origin+'/hands/ue/jobs'&&r.request().method()==='POST');

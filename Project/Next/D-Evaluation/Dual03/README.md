@@ -1,6 +1,6 @@
 # Dual03 · 同步、标定与失效回退
 
-**2026-12-22 · [Head03 手机实录与 UE 深度模拟](Head03/README.md)**　[本机审片](../../../../Deliveries/NightShift-Head03/Review.html)。两条真人单机已复核，ARKit 补偿相机移动，LiDAR 按可信度修正掌部。两条换弹加全关节深度反而少命中 66 个指尖。后续 [UI04](../../UI04/README.md) 已单独接入手机单机流程。用户决定暂缓双机测试。
+**2026-12-22 · [Head03 手机实录与 UE 深度模拟](Head03/README.md)**　[本机审片](../../../../Deliveries/NightShift-Head03/Review.html)。两条真人单机已复核，ARKit 补偿相机移动，LiDAR 按可信度修正掌部。两条换弹加全关节深度反而少命中 66 个指尖。后续 [UI04](../../UI04/README.md) 已单独接入手机单机流程。当时暂停的双机测试已在 [UI06](../../UI06/README.md) 和 [UI07](../../UI07/README.md) 恢复，独立动作待复验。
 
 **2026-12-22 · 无标记双视频 [Head02](Head02/README.md)**　[图文报告与回放](../../../../Deliveries/NightShift-Head02/Review.html) · [技术记录](Head02/Report.md)。相对定位依赖共见背景。侧后方三组 472 / 480 帧有解，绝对尺度不可靠。两条换弹全自动双机达标 29.6%，低于同焦距只用 A 手部的 36.3%。额外给一次机距的结果另列。暂不建议默认替换。
 

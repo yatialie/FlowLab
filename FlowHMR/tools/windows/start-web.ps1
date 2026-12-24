@@ -1,3 +1,4 @@
+# Modified by FlowLab to isolate backend logs per desktop version. See ../../LICENSE (Apache-2.0).
 param(
     [ValidateRange(1, 65535)][int]$Port = 60550,
     [Alias('NoBrowser')][switch]$ServerOnly,

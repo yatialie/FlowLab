@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlowLab · 双手动作复查</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b131c;color:#e1ebf5;font:15px/1.6 "Microsoft YaHei UI",sans-serif}main{max-width:1460px;margin:auto;padding:20px 30px}h1{font-size:24px;margin:0}header,.row,.toolbar,.summary{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{margin-bottom:14px}small,p{color:#a7b8c9}p{margin:6px 0}button,a{font:inherit;color:inherit;cursor:pointer}button{background:#182736;border:1px solid #334454;border-radius:6px;padding:6px 13px}button:hover,button[aria-pressed=true]{border-color:#68e2bd;color:#85f1ce;background:#16352e}a{color:#97d5ff;text-underline-offset:4px}nav{display:flex;gap:8px;flex-wrap:wrap}video{width:100%;max-height:61vh;background:#060b11;display:block;border-radius:8px}.toolbar{margin:12px 0}.summary{border-block:1px solid #263848;padding:10px 0;margin:14px 0}.summary b{font-size:20px;display:block;font-variant-numeric:tabular-nums}.old{color:#ffc689}.new{color:#73ebcc}.warn{color:#ffc689}#timeline{width:100%;accent-color:#73ebcc;margin:8px 0}output{font:600 17px Consolas;letter-spacing:1px}#hint{color:#e1ebf5;margin:10px 0}footer{padding:12px 0;font-size:14px}aside{color:#a9bfd4}summary{cursor:pointer;color:#9ed8ff}b{font-variant-numeric:tabular-nums}.row>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));width:100%;gap:7px}.row>div button{font-size:14px;padding:5px 6px}
+@media(max-width:700px){main{padding:12px}h1{font-size:20px}.summary>div{flex-basis:46%}button{padding:5px 8px}video{max-height:54vh}}
+</style>
+<main>
+<header><div><small>FLOWLAB　 /　 C01　 /　 R01</small><h1>双手标定与拇指弯曲复查</h1></div>
+<nav><button id="closeup">比心慢放</button><button id="all">双机与 UE 全片</button><button id="manny">Manny 实机</button><button id="aa">抗锯齿对照</button></nav></header>
+<video id="film" controls playsinline muted preload="metadata" poster="F642.jpg"></video>
+<div class="toolbar"><nav><button id="prev">← 上一帧</button><button id="next">下一帧 →</button></nav>
+<output id="clock"></output><aside id="view"></aside></div>
+<input id="timeline" aria-label="主机帧" type="range" min="0" max="674" value="642">
+<div class="row"><div id="keys"></div></div><p id="hint"></p>
+<section class="summary">
+<div><small>右拇指画面转角 · 主机检测</small><b id="source"></b></div>
+<div><small>右拇指画面转角 · UI07</small><b id="before" class="old"></b></div>
+<div><small>右拇指画面转角 · C01</small><b id="after" class="new"></b></div>
+<div><small>C01 双手指尖间隙 · 拇指 / 食指</small><b id="gap"></b></div></section>
+<p id="diag"></p>
+<details><summary>读数说明和测试边界</summary>
+<p>画面转角取拇指首、末两段的二维方向差。主机读数来自视觉检测，UI07 与 C01 来自同一 Contour8 手模在 UE 运行时的骨骼回读。拇指、食指间隙来自两只手对应指尖的皮肤顶点，未计指甲。负数表示凸包重叠。上述读数均不适用于 Manny。</p>
+<p>本片参加过调试。相同 324 个手帧的两路五指平均投影偏差由画宽的 1.9870% 降至 1.9416%，177 个改善、147 个变差。中指和无名指平均值略有退步。90° 是末两节转角复查线。原片没有三维真值。</p>
+<p>左手主机检出 645 帧、推算腕部 22 帧、无输出 8 帧。右手检出 622 帧、无输出 53 帧。检出不能证明每个指尖都看得清。骨长来自这组视频的估算。UE 手模保留绑定尺寸，C01 调整了预览场景比例。</p></details>
+<footer class="row"><nav><a href="Heart-Slow.mp4">慢放视频</a>　<a href="UE-Comparison-4K.mp4">4K 全片</a>　<a href="Manny.mp4">Manny</a>　<a href="Manny-Sampling.mp4">抗锯齿慢放</a>　<a href="F642.jpg">F642 大图</a>　<a href="Frames.csv">逐帧表</a></nav><small>本机研究版　·　30 fps　·　675 帧</small></footer></main>
+<script>
+const $=id=>document.getElementById(id), player=$('film'), timeline=$('timeline'), data=__FRAMES__;
+const modes={aa:['Manny-Sampling.mp4',610,658,4,'左 TAA　 /　 右 FXAA　 ·　 同一动作　 ·　 0.25×'],closeup:['Heart-Slow.mp4',609,659,4,'原片　 /　 UI07　 /　 C01　 ·　 0.25×'], all:['UE-Comparison-4K.mp4',0,674,1,'上排主机与副机　 ·　 下排 UI07 与 C01'],manny:['Manny.mp4',0,674,1,'主机与 Manny 实机　 ·　 下方读数仅对应 Contour8']};
+const picks=[
+[129,'捏指','右手的五指投影改善。对照两路原片检查捏合。'],
+[190,'握拳','拇指弯折减轻，但本帧手内仍有穿插，握拳也偏松。'],
+[207,'食指跳变','左食指相邻帧转角变化超过 25°。可逐帧复查这次快速动作。'],
+[491,'伸指','对照伸指时拇指与食指根部的位置。'],
+[541,'拇指过弯','右拇指末两段三维方向差从 104.4° 降至 66.4°。'],
+[548,'投影退步','此帧右手五指平均投影偏差退步最多，注意副机中向下的食指。'],
+[555,'推算腕部','此处左手手腕靠跨帧推算。'],
+[574,'双手交叉','早期候选在这里发生双手穿插，本轮手模三角面检查未检出。'],
+[630,'拇指贴合','拇指接近，食指仍有间距。'],
+[636,'短暂分开','拇指与食指都留有间距。'],
+[642,'双指贴合','两对指尖同时贴合。原片右手其余三指的收拢与模型仍有差异。'],
+[653,'松开','两手松开，注意食指和拇指的分离。']];
+let mode='',f=642,version=0;
+const num=(x,s)=>x==null?'—':x.toFixed(1)+s;
+function readout(k){
+ f=Math.max(0,Math.min(674,k));timeline.value=f;let d=data[f];
+ $('clock').textContent='F'+String(f).padStart(3,'0')+'  /  674     '+(f/30).toFixed(2)+' s';
+ for(let j=0;j<3;j++)$(['source','before','after'][j]).textContent=num(d[j],'°');
+ $('gap').textContent=d[3]==null?'—':d[3].toFixed(2)+' / '+d[4].toFixed(2)+' mm';
+ $('diag').textContent='C01　左手 '+d[5]+'　·　右手 '+d[6]+'　·　'+(d[7]?'检出同手穿插':'未检出同手穿插');
+ $('diag').className=d[7]?'warn':'';
+ const character=mode==='aa'||mode==='manny';
+ document.querySelector('.summary').style.display=character?'none':'flex';
+ $('diag').style.display=character?'none':'block';
+ $('hint').textContent=(picks.find(p=>p[0]===f)||[])[2]||'使用左右方向键逐帧查看。选取慢放范围外的画面会切换到双机全片。';
+ if(character)$('hint').textContent=mode==='aa'?'左侧默认 TAA，右侧 FXAA。两次回放记录的关节变换完全一致，F642 食指接缝的清晰度不同。':'Manny 使用角色自身的绑定骨架。F642 的食指在默认渲染下仍能看见细缝，可切换抗锯齿对照。';
+ for(const b of $('keys').children)b.setAttribute('aria-pressed',Number(b.dataset.f)===f)
+}
+function go(k,m=mode){
+ k=Math.max(0,Math.min(674,k));if(k<modes[m][1]||k>modes[m][2])m='all';
+ let [src,lo,hi,speed,msg]=modes[m];player.pause();const v=++version;
+ const seek=()=>{if(v===version){player.currentTime=((k-lo)*speed+.32)/30;readout(k)}};
+ if(m!==mode){mode=m;player.src=src;player.load()}
+ if(player.readyState>=1)seek();else player.addEventListener('loadedmetadata',seek,{once:true});
+ $('view').textContent=msg;readout(k);
+ for(const n in modes)$(n).setAttribute('aria-pressed',m===n)
+}
+for(const [k,title] of picks){let b=document.createElement('button');b.textContent='F'+k+' '+title;b.dataset.f=k;b.onclick=()=>go(k);$('keys').append(b)}
+for(const m in modes)$(m).onclick=()=>go((m==='closeup'||m==='aa')?642:f,m);
+$('prev').onclick=()=>go(f-1);$('next').onclick=()=>go(f+1);timeline.oninput=()=>go(Number(timeline.value));
+document.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();go(f+(e.key==='ArrowLeft'?-1:1))}});
+function sync(){let [src,lo,hi,speed]=modes[mode];readout(Math.min(hi,lo+Math.floor(player.currentTime*30/speed+.0001)))}
+player.addEventListener('timeupdate',()=>{if(!player.seeking)sync()});player.addEventListener('seeked',sync);
+player.addEventListener('error',()=>{$('hint').textContent='请直接打开页面下方的本地视频。'});
+go(642,'closeup');
+</script></html>

@@ -1,10 +1,8 @@
 // Headless UI test against the desktop's loopback service. Pass --submit to run one new raw-video conversion.
 const {chromium}=require(process.env.PLAYWRIGHT_CORE||"playwright-core");
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
-const lab=path.resolve(__dirname,'../../..'), proof=path.join(lab,'Project/Next/UI03');
-const port=+fs.readFileSync(path.join(lab,'FlowHMR/.cache/desktop-port.txt'),'utf8');
-const origin='http://127.0.0.1:'+port;
-fs.mkdirSync(proof,{recursive:true});
+const desktopCheck = require('../../../Project/Tools/desktop_check.cjs');
+const {lab, origin, report: proof} = desktopCheck('UI03', path.resolve(__dirname, '../../../Project/Next/UI03'));
 (async()=>{
  const b=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',
    args:['--disable-background-networking','--disable-sync','--disable-gpu','--enable-unsafe-swiftshader']});

@@ -1,12 +1,12 @@
-# FlowLab 阶段总结 · 2026-12-21
+# 8.2 与 LensLab 历史基准 · 2026-12-21
 
-[新会话分工](Next.md)　·　[项目首页](../Project.html)　·　[目录说明](Map.md)　·　[清理结果](Cleanup.md)
+[模块与测试](Next.md)　·　[项目首页](../Project.html)　·　[目录说明](Map.md)　·　[清理结果](Cleanup.md)
 
-> **阅读顺序**　先看根目录 [项目开发总计划书](../项目开发总计划书.md)。本页保留较早的 8.2 与 LensLab 数据。后续已增加 [统一工作台与一键 UE](Next/UI02/README.md)、[全身防滑](Next/UI03/README.md)、[20 条游戏动作](Next/D-Evaluation/Game01/README.md) 与 [双机实验](Next/D-Evaluation/Dual01/README.md)。
+> 本页保留当时的单机测试数据。桌面功能见 [试用指南](../使用与验收.md)，实验状态见 [项目总计划](../项目开发总计划书.md#next)。
 
 ## 一句话结论
 
-当前的 AutoHands 8.2 预览版能在本机把单机位视频转成可编辑的第一人称手部动作，并录制 UE 同步对比。**最大的精度损失来自抓握被道具遮挡和手腕深度偏差。** 广角能减少出画，但没有相应幅度的指尖精度提升。现阶段适合自动提取和查错，精细接触动作仍需研发。
+当时的 AutoHands 8.2 预览版能在本机把单机位视频转成可编辑的第一人称手部动作，并录制 UE 同步对比。**最大的精度损失来自抓握被道具遮挡和手腕深度偏差。** 广角能减少出画，但没有相应幅度的指尖精度提升。现阶段适合自动提取和查错，精细接触动作仍需研发。
 
 建议先看 [21 秒同一游戏视角对照](../Deliveries/NightShift-FOV/Clips/GameView.mp4)、[16.8 秒有无道具对照](../Deliveries/NightShift-FOV/Clips/ItemTest.mp4)、[43 秒普通游戏实测](../Deliveries/NightShift-Outlast/Clips/Outlast-43s.mp4)。
 
@@ -57,8 +57,8 @@
 
 [《逃生》报告](../Deliveries/NightShift-Outlast/实测说明.md)　·　[初测](../Deliveries/NightShift-Outlast/Checks/Initial/Assessment.json)　·　[近景版](../Deliveries/NightShift-Outlast/Checks/Assessment.json)　·　[《战地 1》预览](../Deliveries/NightShift-08/Preview/Campaign-Compare-160s.mp4)
 
-## 下一阶段建议
+## 双机对照的适用范围
 
-现优先推进 [Dual02 双机位选位](Next/D-Evaluation/Dual02/README.md)。[Dual01](../Deliveries/NightShift-Dual01/Report.md) 两条 UE 换弹中，同一算法的主机受挡指尖从 148 / 930 达标提高至 441 / 930。步枪右食指仍为 0 / 132。先比较副机位置，再验证同步、融合与真实录像。保留单片入口，复杂推断和自动精修后置。
+[Dual01](../Deliveries/NightShift-Dual01/Report.md) 两条 UE 换弹中，同一算法的主机受挡指尖从 148 / 930 达标提高至 441 / 930。步枪右食指仍为 0 / 132。后续 [Dual02 R01](Next/D-Evaluation/Dual02/R01.md) 已完成三位置受控比较。
 
-双机尚未部署到桌面。A01 仅已建副本。当前顺序和分项门槛以 [总计划书](../项目开发总计划书.md) 为准，具体目录见 [下一阶段分工](Next.md)。
+桌面已支持 [双机配对](Next/UI06/README.md) 和 [指尖校正](Next/UI07/README.md)。上面的受控评分不能直接用作真人桌面精度。
