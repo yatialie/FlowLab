@@ -1,0 +1,63 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlowLab · 动捕回归测试库</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 "Segoe UI","Microsoft YaHei UI",sans-serif;color:#e6edf4;background:#10151b;--line:#2c3540;--dim:#a3b1c0;--sea:#7ce2c7;--hot:#ffab8b;color-scheme:dark}button,input,select{font:inherit;color:inherit}button,a,select{cursor:pointer}button,select,input{background:#202933;border:1px solid #34404c;border-radius:7px;padding:7px 12px;white-space:nowrap}button:hover,a:hover{color:#fff;border-color:#7293a1}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--sea)}a{color:#bbccdb;text-decoration:none;border-bottom:1px solid #536470}button[aria-pressed=true]{color:var(--sea);background:#173633;border-color:#438472}.wrap{width:min(96%,1760px);margin:auto}header{border-bottom:1px solid var(--line);background:#131b23}.flex,header .wrap,nav,.switch,#links,.controls,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header .wrap{padding:14px 0;gap:18px}strong.logo{font-size:21px;letter-spacing:-.6px;color:var(--sea)}.logo:before{content:"";display:inline-block;width:10px;height:17px;border:solid var(--sea);border-width:0 4px;transform:skew(-20deg);vertical-align:-1px;margin-right:9px}header small{color:var(--dim);font-weight:500}.push{margin-left:auto}.summary{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;background:#18212a;border:1px solid var(--line);border-radius:10px;margin:18px auto}.summary section{padding:12px 20px;border-left:1px solid var(--line)}.summary section:first-child{border:0}small,.quiet{color:var(--dim);font-size:13px}em{color:var(--sea);font-style:normal}.summary b{display:block;margin-top:3px;font-size:clamp(17px,1.65vw,27px);font-weight:580;letter-spacing:-.4px;font-variant-numeric:tabular-nums}.summary .warn{color:var(--hot)}main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:stretch}.panel{background:#161e27;border:1px solid var(--line);border-radius:10px;overflow:hidden}.title{padding:15px 18px}.title h1{font-size:20px;line-height:1.3;margin:0}.title button{font-size:13px;padding:6px 10px}code{font-family:Consolas,monospace;color:var(--sea);font-size:15px}video{display:block;width:100%;height:clamp(260px,24vw,440px);background:#080e14;object-fit:contain}.controls{padding:12px 16px}.controls button{min-height:34px;padding:5px 10px}.controls input{flex:1;min-width:75px;accent-color:var(--sea);cursor:pointer;padding:0}#pos{font-variant-numeric:tabular-nums;font-size:13px;min-width:76px;text-align:center}.controls select{padding:5px 7px}#play{min-width:64px;background:var(--sea);color:#0a2a28;font-weight:650;border:0}aside{padding:16px}aside h2{font-size:15px;margin:0 0 10px}.row{justify-content:space-between;font-variant-numeric:tabular-nums;font-size:13px;gap:4px;border-top:1px solid var(--line);padding:7px 0}.row span{color:var(--dim)}aside p{line-height:1.7;color:#cbdae7;margin:12px 0;overflow-wrap:anywhere}.risk{color:var(--hot)!important}#links{font-size:12px;padding-top:4px}#origin{font-size:12px;display:block;overflow-wrap:anywhere;margin-top:12px}nav{margin:22px 0 14px;gap:8px}nav button{font-size:13px}nav input{width:min(285px,100%);background:#10161f;padding:8px 12px}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(206px,1fr));gap:13px;padding:8px 0 38px}.card{min-width:0;text-align:left;padding:0 0 11px;overflow:hidden;border:1px solid var(--line);background:#19232e;border-radius:9px}.card.active{border-color:var(--sea);box-shadow:0 0 0 1px var(--sea)}.pic{position:relative;background:#25303c;display:block;aspect-ratio:2.22;overflow:hidden;border-bottom:1px solid var(--line);margin-bottom:10px}.pic img{height:100%;width:100%;object-fit:cover;object-position:50% 44%}.pic span{position:absolute;left:8px;top:8px;color:#e0f5ff;background:#071420d9;padding:2px 7px;font:12px/1.5 Consolas;border-radius:4px}.card b,.card small{display:block;text-overflow:ellipsis;overflow:hidden;margin:0 12px}.card b{font-size:15px;font-weight:560}.card small{margin-top:4px;font-size:12px}.card i{font-style:normal;float:right;color:var(--sea)}#error{margin:0 16px;color:var(--hot)}.lower{gap:16px;margin-bottom:6px}.lower button{padding:0;border:0;color:var(--hot);background:none;font-size:13px}.lower small:first-child{margin-right:auto}.switch{gap:6px}#search{margin-left:auto}#list{margin-top:22px}
+@media(max-width:1100px){main{grid-template-columns:minmax(0,1fr) 260px}.wrap{width:96%}.summary section{padding:11px}.switch{margin-left:0}.controls{gap:6px;padding:10px}#search{margin:0}}
+@media(max-width:870px){main{display:block}aside{margin-top:12px}#stats{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}#grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}.summary{grid-template-columns:1fr 1fr}.summary section:nth-child(3){border:0}header .wrap{gap:12px}video{height:clamp(145px,36vw,300px)}.controls input{order:-1;flex-basis:100%}.card b{font-size:13px}.title{padding:10px}.push{margin-left:0}.row{font-size:12px}}
+</style></head>
+<body><header><div class="wrap"><strong class="logo">FlowLab</strong><b>动捕回归测试库</b><small>Game01　/　Motion Fidelity 01</small><a class="push" href="Game01-compare.mp4">16 段连续对照</a><a href="game.csv">同片评分表</a><a href="field.csv">迁入实测表</a><a href="catalog.csv">全部索引</a></div></header>
+<div class="wrap">
+<div class="summary"><section><small>UE 全身 · 15 点达标率</small><b>40.91% → <em>73.43%</em></b></section><section><small>路线中位误差 · 毫米</small><b>344.4 → <em>92.0</em></b></section><section><small>滑步提醒 · 497 个支撑间隔</small><b>170 → <em>21</em></b></section><section><small>无效帧 · 733 帧中</small><b>1 → <span class="warn">6</span></b></section></div>
+<main id="top"><div class="panel"><div class="flex title"><code id="code"></code><h1 id="name"></h1><div class="switch push" id="modes"></div></div><video id="player" preload="auto" muted playsinline></video>
+<div class="controls"><button id="play">播放</button><button id="prev" title="左方向键">上一帧</button><button id="next" title="右方向键">下一帧</button><input type="range" min="0" step="1" value="0" id="seek" aria-label="视频位置"><output id="pos"></output><button id="mark">观察帧</button><select id="speed" aria-label="播放速度"><option value="1">1 ×</option><option value=".5">0.5 ×</option><option value=".25">0.25 ×</option></select><button id="full">全屏</button></div><p id="error" role="alert"></p></div>
+<aside class="panel"><h2 id="side"></h2><div id="stats"></div><p id="note"></p><div id="links"></div><small id="origin"></small></aside></main>
+<div id="list"><nav id="filters"><input id="search" type="search" placeholder="搜索动作、编号或旧代号" aria-label="搜索案例"></nav>
+<div class="flex lower"><small id="count"></small><button data-goto="B07">冲刺漏帧</button><button data-goto="mftumble">后手翻</button><button data-goto="mflegs">下肢特写</button><button data-goto="blank">无人误生成</button></div>
+<div id="grid"></div></div></div>
+<script>
+'use strict';
+const data=/* DATA */;
+const $=q=>document.getElementById(q),v=$('player'),init=(tag,str,cls)=>{const e=document.createElement(tag);if(str!=null)e.textContent=str;if(cls)e.className=cls;return e};
+let current,mode,seq=0,frame=0,active='all',points=[],waiting=false;
+function selectFrame(i){frame=Math.max(0,Math.min(points.length-1,i));$('pos').value=frame+' / '+(points.length-1);$('seek').value=frame}
+function at(t){let a=0,b=points.length;while(a+1<b){let i=(a+b)>>1;if(points[i]<=t+.00001)a=i;else b=i}return a}
+function jump(i){if(waiting)return;v.pause();selectFrame(i);v.currentTime=points[frame]+.0008}
+function change(idx,sec){
+ const rev=++seq;v.pause();waiting=true;mode=idx;const entry=current.modes[mode];points=entry[2];$('seek').max=points.length-1;selectFrame(at(sec));$('error').textContent='';
+ for(const [i,b] of Array.from($('modes').children).entries())b.setAttribute('aria-pressed',i===idx);
+ v.onloadedmetadata=()=>{if(seq!==rev)return;waiting=false;v.playbackRate=+$('speed').value;jump(at(sec))};
+ v.onerror=()=>{if(seq===rev){$('error').textContent='无法读取所选视频，请检查本地文件。';waiting=false}};
+ v.src=entry[1];v.load()
+}
+function choose(key,scroll=true){
+ const c=data.find(x=>x.key===key);if(!c)return;current=c;$('code').textContent=c.id;$('name').textContent=c.title;$('side').textContent=c.group+' · '+c.status;
+ $('modes').replaceChildren();c.modes.forEach(([n],i)=>{const b=init('button',n);b.onclick=()=>change(i,points[frame]||0);$('modes').append(b)});
+ $('stats').replaceChildren();for(const [label,value] of c.stats){const r=init('div',null,'row');r.append(init('span',label),init('b',value));$('stats').append(r)}
+ $('note').textContent=c.note;$('note').className=c.risk?'risk':'';$('links').replaceChildren();
+ for(const [n,loc] of c.links){const e=init('a',n);e.href=loc;e.target='_blank';e.rel='noopener';$('links').append(e)}
+ $('origin').textContent=c.source;$('origin').title=c.digest;
+ document.querySelectorAll('.card').forEach(b=>b.classList.toggle('active',b.dataset.key===key));
+ change(0,0);history.replaceState(null,'','#'+key);if(scroll)window.scrollTo(0,0)
+}
+const tabs=[['all','全部',c=>true],['body','同片对比',c=>c.kind==='body'],['hands','第一人称',c=>c.kind==='hands'],['legacy','旧版案例',c=>c.kind==='legacy'],['negative','拦截测试',c=>c.kind==='negative'],['field','迁入实测',c=>c.fresh&&c.key!=='legsVis'],['pair','握持分支',c=>c.modes.some(m=>m[0]==='旧版视觉')]];
+function show(){
+ const scope=tabs.find(t=>t[0]===active)[2],term=$('search').value.trim().toLowerCase(),items=data.filter(c=>scope(c)&&[c.id,c.key,c.title,c.group,c.note,c.status].join(' ').toLowerCase().includes(term));
+ $('grid').replaceChildren();$('count').textContent=items.length+' 个条目　·　共 75 份不同输入　·　上方汇总仅统计 16 条 UE 全身动作，旧版 → FlowLab';
+ document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.scope===active));
+ for(const c of items){
+  const b=init('button',null,'card'+(current&&c.key===current.key?' active':'')),p=init('div',null,'pic'),im=init('img');im.loading='lazy';im.src=c.thumb;im.alt='';p.append(im,init('span',c.id));const small=init('small');small.append(init('i',c.status,c.risk?'risk':''),document.createTextNode(c.group));
+  b.append(p,init('b',c.title),small);b.title=c.title+' · '+c.key;b.dataset.key=c.key;b.onclick=()=>choose(c.key);$('grid').append(b)
+ }
+ if(!items.length){const b=init('button','无匹配，清除搜索与筛选');b.onclick=()=>{active='all';$('search').value='';show()};$('grid').append(b)}
+}
+for (const [id,n,test] of tabs){const b=init('button',n+'  '+data.filter(test).length);b.dataset.scope=id;b.onclick=()=>{active=id;show()};$('filters').insertBefore(b,$('search'))}
+$('search').oninput=show;document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>{choose(b.dataset.goto);const old=v.onloadedmetadata;v.onloadedmetadata=()=>{old();jump(at(current.mark))}});
+function toggle(){if(waiting)return;if(!v.paused)return v.pause();if(v.ended||frame===points.length-1)v.currentTime=0;v.play().catch(()=>{})}
+$('play').onclick=toggle;v.onclick=toggle;v.onplay=()=>{$('play').textContent='暂停'};v.onpause=()=>{$('play').textContent='播放'};
+$('prev').onclick=()=>jump(frame-1);$('next').onclick=()=>jump(frame+1);$('mark').onclick=()=>jump(at(current.mark));
+$('seek').oninput=()=>jump(+$('seek').value);$('speed').onchange=()=>v.playbackRate=+$('speed').value;
+$('full').onclick=()=>{v.controls=true;v.requestFullscreen().catch(()=>v.controls=false)};document.onfullscreenchange=()=>v.controls=!!document.fullscreenElement;
+document.addEventListener('keydown',e=>{if(['INPUT','SELECT'].includes(e.target.tagName))return;if(e.key===' '||e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();if(e.key===' ')toggle();else jump(frame+(e.key==='ArrowRight'?1:-1))}});
+function tick(){if(!waiting&&!v.paused&&!v.seeking)selectFrame(at(v.currentTime));requestAnimationFrame(tick)}v.onended=()=>selectFrame(points.length-1);
+show();choose(data.find(c=>c.key===location.hash.slice(1))?.key||'B11',false);tick();
+</script></body></html>

@@ -1,0 +1,41 @@
+<section id="hands"><div class="over">03　/　UE 手部回放</div><h2>镜头对齐之后，手部还原改善了多少？</h2>
+<p>使用完全相同的两路原片，比较主机 A、固定副机 B、沿用首帧关系的双机、逐帧更新的双机。每种方案独立求解，再在 UE 游戏视口回放并回读骨骼。下表把 252 帧换弹和 228 帧压力段分开。</p>
+<div class="wrap"><table><thead><tr><th>手部方案</th><th>步枪 / 1,320</th><th>手枪 / 1,200</th><th>两条换弹</th><th>主机受挡 / 914</th><th>压力段 / 2,280</th></tr></thead><tbody>
+{% for r in hands %}<tr class="{{r.cls}}"><td>{{r.name}}</td><td>{{r.rifle}}</td><td>{{r.pistol}}</td><td>{{r.total}}</td><td>{{r.occ}}</td><td>{{r.turn}}</td></tr>{% endfor %}
+</tbody></table></div>
+<p class="note">同帧同侧同指，各扣自身腕部平移，指尖误差严格小于 20 mm 才计达标。缺失计失败。末端由手模末节估算。受挡组按当前移动镜头重新计算，只检查道具遮挡。B 先独立解算，再用估计的相机关系转到 A 坐标评分。压力段复用步枪动作，不算第三条独立动作。</p>
+<p>两条换弹共有 504 个有效单手帧。腕部位置误差中位数从 <b>28.97 mm 降至 9.92 mm</b>，手指屈伸平均绝对误差从 16.95° 降到 16.64°。指尖有 689 个从错误变为达标，同时丢掉了 85 个原本达标的点。全部 26 个退出双机的帧均实际回退到 A，260 个指尖的达标判断与 A 完全一致。</p>
+<div class="notice amber"><b>定位可靠，手也可能跟错。</b>手枪第 0 帧两组标记一致，右腕仍偏了 370.9 mm，主机单独为 28.3 mm。步枪第 38 帧左手五指全部出画，两路都没有该手候选，推算腕偏了 484.7 mm。步枪右食指只有 2 / 132 帧达标，两条换弹十指同时达标只有 2 / 252 帧。</div>
+<div class="controls"><button data-hand="3">步枪 003 · 改善</button><button data-hand="38">步枪 038 · 左手出画</button><button data-hand="132">手枪 000 · 右腕大偏差</button><button data-hand="218">手枪 086 · 两路冲突</button><button data-hand="437">压力 185 · 回退单机</button></div>
+<p class="note"><a href="Checks/hand-frames.csv">逐帧左右手与指尖</a> · <a href="Checks/hands.json">分组及各指得失</a> · <a href="Checks/replayed.json">UE 回读检查</a></p></section>
+<section id="field"><div class="over">04　/　下一轮实拍</div><h2>第一轮用两台普通相机怎么拍</h2>
+<ol><li><b>固定副机，兼顾头部与双手。</b>这次沿用主机初始位置左侧 50 cm、前方 100 cm 的副机，朝操作中心回看。真人按取景调整，先让人最大幅度转头、低头、举手，确认至少两面支架码与手部细节可辨。</li>
+<li><b>把标记和镜头固定为同一件刚体。</b>三面码装在相机框架上，避免只贴在会滑动的帽子上。按实际尺寸制作板并复尺，锁定镜头、焦距、裁切，关闭会动态改变画幅的电子防抖。检查两台相机在该模式下的内参和畸变。</li>
+<li><b>起拍先对时，再标定。</b>保留原始时间戳，在两机都看得见的位置做同步闪光。先尝试采集 24–36 对清晰、差异足够的多方向姿态，另留未参与计算的姿态复核。重复正对镜头静止不能代替多方向运动。中间和结束时再检查时间漂移。</li>
+<li><b>标定后正常表演。</b>能在环境保留标记时优先留着。只保留头戴支架时，副机没有看清支架就无法可靠更新。标记盒松动、副机移位、画幅改变时停下来重标。两路都丢失时优先保留主机，不强行拼接。</li></ol>
+<h3>如果画面里完全不能出现标记</h3>
+<p>可另测头戴设备自身的视觉惯性追踪，把带时间戳的相机轨迹先对齐到副机坐标。<a href="https://developers.google.com/ar/develop/fundamentals">ARCore 运动追踪</a>与 <a href="https://docs.openvins.com/gs-calibration">OpenVINS 标定说明</a>提供了相关技术路线。本轮没有测试这种方案，也没有证明仅凭两段无标记 RGB 录像可以稳定恢复相机关系。</p>
+<p class="note">所有数值来自 UE 5.9 受控合成。未测真人支架形变、滚动快门、运动模糊、时钟漂移、实机畸变及接触真值。没有接入桌面版或替换原单机入口。</p></section></main>
+<footer>FlowLab　·　Dual03 / Head01　 <a href="Report.md">完整技术记录</a>　<a href="Checks/camera-3840.csv">空间轨迹评分</a>　<a href="Checks/hand-frames.csv">手部评分</a>　<a href="#top">返回页首 ↑</a></footer>
+<script>
+const v=document.getElementById('v'),modes=[...document.querySelectorAll('[data-film]')],desc=document.getElementById('desc');
+let film='Spatial',ticket=0;
+const labels={284:'转头第 32 帧，头戴标记关闭，靠环境定位。',332:'转头第 80 帧，环境标记关闭，固定副机仍能读出头戴折板。',359:'转头第 107 帧，两路短时消失，使用前后有效帧离线插值。',396:'转头第 144 帧，头部大幅转动，首帧关系明显偏离。',437:'转头第 185 帧，两组标记同时消失，暂停双机融合，保留主机结果。',449:'转头第 197 帧，标记重新出现，恢复当帧定位。',3:'步枪第 3 帧，动态双机多达标 8 个指尖。',38:'步枪第 38 帧，左手出画，两路均无该手候选，腕部推算失败。',132:'手枪第 0 帧，相机定位一致，双机右腕仍有严重偏差。',218:'手枪第 86 帧，两路定位冲突，程序回退至 A。'};
+const tips={Spatial:'红线沿用开头的相机关系，绿线随头部更新，白圈是 UE 实际镜头指向的参考点。',Hands:'上排为两路完整原片，下排为主机单独还原和动态双机还原。手部回放共用当前主机视角，不接入原道具动作。'};
+function show(next,at,play=false,frame=undefined){
+ const id=++ticket;v.pause();
+ if(next!==film){
+  film=next;v.poster='Proof/'+film+'-Pistol20.jpg';
+  document.getElementById('open').href='Clips/'+film+'.mp4';
+  v.src='Clips/'+film+'.mp4';
+  modes.forEach(b=>b.setAttribute('aria-pressed',String(film===b.dataset.film)));
+ }
+ desc.textContent=frame!==undefined&&labels[frame]?labels[frame]:tips[film];
+ function apply(){if(id!==ticket)return;v.currentTime=Math.min(39.99,at);if(play)v.play().catch(()=>{})}
+ if(v.readyState>=1)apply();else v.addEventListener('loadedmetadata',apply,{once:true})
+}
+modes.forEach(b=>b.addEventListener('click',()=>show(b.dataset.film,v.currentTime,!v.paused)));
+document.querySelectorAll('[data-frame]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.frame;show(i?film:'Spatial',i?(480+i*4+.5)/60:0,!i,i)}));
+document.querySelectorAll('[data-hand]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.hand;show('Hands',(480+i*4+.5)/60,false,i);document.getElementById('video').scrollIntoView({block:'start'})}));
+v.addEventListener('play',()=>{desc.textContent=tips[film]});
+</script></body></html>

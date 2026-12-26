@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FlowLab · 动画工作台</title>
+  <link rel="stylesheet" href="/workflow/board.css">
+  <link rel="stylesheet" href="/workflow/player.css">
+  <script defer src="/workflow/player.js"></script>
+  <script defer src="/workflow/board.js"></script>
+</head>
+<body>
+  <header class="top">
+    <svg class="logo" aria-hidden="true" viewBox="0 0 30 30" fill="currentColor">
+      <path d="M2 8.4 5.4 3H29l-3.4 5.4H2Zm2 4H23l-3.5 5.4H10L4 27H.6V17.7Z"/>
+    </svg>
+    <strong>FlowLab</strong><h1>动画工作台</h1>
+    <div class="space"></div>
+    <span id="sync" role="status">正在连接本机</span>
+    <button class="iconBtn" data-do="reload" aria-label="刷新" title="刷新" data-icon="refresh"></button>
+    <button class="btn" data-do="close" data-icon="back">返回动捕</button>
+    <button class="btn primary" data-do="create" data-icon="plus" disabled>新建需求</button>
+  </header>
+  <div id="notice" role="alert" hidden></div>
+  <main id="list" hidden>
+    <section class="tools" aria-label="需求工具栏">
+      <div class="line summary">
+        <h2>需求清单</h2><span id="total"></span>
+        <div id="counters" class="line" role="group" aria-label="按动作筛选"></div>
+      </div>
+      <div class="line controls">
+        <label class="search"><span data-icon="search"></span><input id="query" type="search" placeholder="搜索需求、动作或卡点" aria-label="搜索需求、动作或卡点" autocomplete="off"></label>
+        <div id="filters"></div>
+        <button class="linkBtn" data-icon="clear" data-do="clear" title="清空全部筛选">重置</button>
+      </div>
+    </section>
+    <div id="grid" tabindex="0" aria-label="需求和动作">
+      <table class="tasks">
+        <colgroup><col class="name"><col class="rank"><col class="count"><col class="phase"><col class="state"><col class="person"><col><col class="date"><col class="more"></colgroup>
+        <thead><tr>
+          <th>需求 / 项目 · 场景</th>
+          <th><button data-do="sort" data-key="priority">优先级<span data-icon="sort"></span></button></th>
+          <th>已验收 / 动作</th><th>当前工序</th><th>制作 / 验收</th><th>负责人</th><th>卡点 / 下一步</th>
+          <th><button data-do="sort" data-key="updated">最后变更<span data-icon="sort"></span></button></th>
+          <th><span class="sr">操作</span></th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty" id="empty" hidden></div>
+    </div>
+    <footer class="bottom line"><span id="range"></span><span class="space"></span><span>只统计当前版本已验收的动作</span></footer>
+  </main>
+  <main id="work" hidden>
+    <div id="heading"></div>
+    <div class="split">
+      <section class="bench" aria-label="审片与资料">
+        <nav id="tabs" class="line" aria-label="动作资料"></nav>
+        <div id="viewer"></div>
+        <div id="panel" hidden></div>
+      </section>
+      <aside id="info" aria-label="动作详情"></aside>
+    </div>
+  </main>
+  <div class="empty" id="loading" role="status">正在读取本机工作台…</div>
+  <dialog id="modal" aria-labelledby="dialogTitle">
+    <form id="editor" autocomplete="off">
+      <div class="line modalHead"><h2 id="dialogTitle"></h2><span class="space"></span><button type="button" class="iconBtn" data-do="cancel" data-icon="x" aria-label="关闭"></button></div>
+      <div id="fields"></div>
+      <div id="failure" role="alert" hidden></div>
+      <div class="line modalFoot">
+        <button type="button" class="btn" data-do="cancel">取消</button>
+        <button type="submit" class="btn primary" id="save">保存</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

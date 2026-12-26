@@ -1,0 +1,45 @@
+<section id="use"><div class="over">03　/　补拍指南</div><h2>下一次最有价值的是同步副机</h2>
+<p>现有两段足够完成手机单机验证。如果要测真实双机，建议同一人、同一只手、同一次动作，另架一台普通相机拍手和墙面，先录 15–20 秒。选不透明哑光杯子，和这次透明水瓶作对照。</p>
+<ol><li>从<a href="Wall-A4.pdf">双页 A4 墙码</a>按实际大小打印。确认黑色外框宽 110 mm。箭头朝上，左页 31、32，右页 33、34，纸张中心相距 700 mm、同高、共面。贴平，避免反光。模拟墙面约在主机前 1.08 米，实际距离按两机视野调整。</li>
+<li>17 Pro Max 用 <a href="https://apps.apple.com/cn/app/stray-scanner/id1557051662">Stray Scanner</a>，本次优先推荐 30 fps。后置摄像头朝前、横屏、均匀照明。副机先试左侧偏前并略高，能同时看见两手和墙码，固定焦段、画幅及机位，记录实际镜头参数。模拟副机在左 73、前 10、上 18 cm，供试摆参考。</li>
+<li>开头让两机拍全两页码，静止两秒。画面内拍手一次，手贴桌面时让头部缓慢左右移动，随后张合、捏合、拿放杯子。结尾再拍手一次。只要拍摄区域有变化，检查两台相机还能看到多少码。</li>
+<li>从记录详情点 Share，交付完整 ZIP 并单独保留副机原片。不要剪辑、重新编码或只发 rgb.mp4。Windows USB 传输参阅 <a href="https://support.apple.com/zh-cn/120402">Apple 文件共享</a>。注意画面里的屏幕和旁人隐私。</li></ol>
+<p class="note">实拍这两份文件未提供副机。双设备对时、固定副机内参测量和真实墙码误差仍待验证。当前使用独立实验工具，没有替换桌面 01。</p></section>
+<section id="data"><div class="over">04　/　本机输出</div><h2>轨迹和原始评分</h2>
+<div class="wrap"><table><thead><tr><th>基于采集时间的左手轨迹</th><th>表格</th><th>数组</th><th>回放</th></tr></thead><tbody>
+{% for k,label in [('Cup','第二条 · 39.40 秒'),('Phone','第一条 · 8.52 秒')] %}<tr><td>{{label}}</td><td><a href="Cases/{{k}}/tracked.csv">21 点 CSV</a></td><td><a href="Cases/{{k}}/tracked.npz">NPZ</a></td><td><a href="Clips/{{k}}.mp4">MP4</a></td></tr>{% endfor %}</tbody></table></div>
+<p>轨迹按米输出，包含相机坐标与 ARKit 局部世界坐标。0 为腕部，1–20 按拇、食、中、环、小指排列，每指 4 点。每次录制的世界原点独立。无输出保留空值。深度状态表示整只手的位置修正来源，不代表该指尖被雷达直接测出。UE 播放的前臂方向仅供显示。</p>
+<div class="links"><a href="Checks/hands.json">手部评分</a>　<a href="Checks/spatial.json">空间评分</a>　<a href="Checks/hand-frames.csv">逐帧明细</a>　<a href="Checks/rigid-UE.json">掌部修正复验</a>　<a href="First.md">第一轮简报</a>　<a href="Report.md">完整记录</a></div>
+<p class="note">接口与数据格式参阅 <a href="https://developer.apple.com/documentation/arkit/ardepthdata">Apple ARDepthData</a>、<a href="https://developer.apple.com/documentation/arkit/understanding-world-tracking">ARKit 追踪说明</a>和 <a href="https://github.com/strayrobots/scanner/blob/main/docs/format.md">Stray Scanner 规格</a>。本机保存的实拍片含私人环境，请勿公开转发。</p></section>
+</main><footer>FlowLab Head03　/　UE 5.9　·　离线实拍与模拟对照　 <a href="#top">回到顶部</a></footer>
+<script>
+const V=document.querySelector('#v'),desc=document.querySelector('#desc'),buttons=[...document.querySelectorAll('[data-clip]')],clips={{clips|tojson}};
+let current='Cup',ticket=0;
+function seek(name,ts=0,autoplay=false){
+ const id=++ticket;V.pause();
+ if(current!==name){current=name;V.poster='Proof/'+clips[name].poster+'.jpg';V.src='Clips/'+name+'.mp4';document.querySelector('#open').href='Clips/'+name+'.mp4'}
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.clip===name)));
+ desc.textContent=clips[name].tip;
+ const bar=document.querySelector('#keys');bar.replaceChildren();
+ for(const [t,s] of clips[name].marks){const b=document.createElement('button');b.textContent=s;b.dataset.time=t;b.onclick=()=>seek(name,t,t===0);bar.append(b)}
+ function ready(){if(id!==ticket)return;V.currentTime=ts;if(autoplay)V.play().catch(()=>{})}
+ if(V.readyState>=1)ready();else V.addEventListener('loadedmetadata',ready,{once:true})
+}
+buttons.forEach(b=>b.onclick=()=>seek(b.dataset.clip));
+seek('Cup')
+const chart=document.querySelector('#plot'),cur=document.querySelector('#cursor'),raw={{chart|tojson}};
+const tx=i=>54+888*i/399,ty=v=>200-v*8.5;
+let code='<rect x="'+tx(170.5)+'" y="16" width="22" height="184" fill="#d9e1df"/>';
+for(const q of [0,5,10,15,20])code+='<path stroke="#cad7d6" d="M54 '+ty(q)+'H942"/><text text-anchor="end" x="49" y="'+(ty(q)+5)+'" font-size="15">'+q+'</text>';
+for(const t of [0,2,4,6,8,10,12])code+='<text x="'+tx(t*30)+'" y="226" font-size="15">'+t+'s</text>';
+for(const j of [1,2]){
+ let s='',breakup=true;
+ raw.forEach((pt,i)=>{if(pt[j]===null){breakup=true;return}s+=(breakup?'M':'L')+tx(i)+' '+ty(pt[j]);breakup=false});
+ code+='<path stroke="'+(j===1?'#ce753b':'#008777')+'" fill="none" stroke-width="2.3" d="'+s+'"/>';
+}
+chart.innerHTML=code+'<path id="bar" stroke="#143849" stroke-width="2"/>';
+function select(){const i=+cur.value,d=raw[i];document.querySelector('#value').textContent=d[0].toFixed(2)+' 秒　'+(d[1]===null?'无输出':d[1].toFixed(2)+' → '+d[2].toFixed(2)+' mm');document.querySelector('#bar').setAttribute('d','M'+tx(i)+' 16V200')}
+cur.oninput=select;select();
+chart.onclick=e=>{const r=chart.getBoundingClientRect();cur.value=Math.max(0,Math.min(399,Math.round(((e.clientX-r.left)*960/r.width-54)*399/888)));select()};
+document.querySelector('#toFrame').onclick=()=>{seek('Cup',(Math.round(raw[+cur.value][0]*30)+.25)/30);document.querySelector('#movie').scrollIntoView({block:'start'})};
+</script></body></html>

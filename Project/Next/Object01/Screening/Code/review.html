@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src file:; script-src file:; style-src file:; base-uri 'none'; form-action 'none'">
+  <title>FlowLab · 牙缸拿放审片</title>
+  <link rel="stylesheet" href="ReviewAssets/review.css">
+  <script defer src="ReviewAssets/review.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <svg class="logo" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 8.4 5.4 3H29l-3.4 5.4H2Zm2 4H23l-3.5 5.4H10L4 27H.6V17.7Z"/></svg>
+      <b>FlowLab</b><h1>牙缸拿放审片</h1>
+      <a id="old" href="@@OLD@@">返回旧版审片 <span>↗</span></a>
+    </header>
+    <nav aria-label="对照组">
+      <button id="current" aria-pressed="true"></button>
+      <button id="interactive" aria-pressed="false">按 E 交互实录</button>
+      <button id="legacy" aria-pressed="false">剧情 08 · 悬空失败</button>
+      <span id="clock"></span>
+    </nav>
+    <section id="studio" aria-label="同帧对照">
+      <div class="screens">
+        <article>
+          <div class="label"><i></i><h2>原片</h2><span id="origin"></span><select id="camera" aria-label="原片机位"></select></div>
+          <canvas id="left" aria-label="原片画面"></canvas>
+        </article>
+        <article>
+          <div class="label"><i></i><h2>独立 UE 实机</h2><span id="version"></span><select id="take" aria-label="实机条件"></select></div>
+          <canvas id="right" aria-label="实机画面"></canvas>
+        </article>
+      </div>
+      <div id="loading" role="status">正在对齐画面…</div>
+      <div id="warning" role="alert" hidden><span></span><button id="retry">重新加载</button></div>
+      <fieldset id="transport" disabled>
+        <input type="range" id="seek" min="0" value="0" aria-label="同步定位">
+        <div class="controls">
+          <button id="home" aria-label="首帧" title="首帧 · Home"><svg viewBox="0 0 20 20"><path d="M3 4v12M16 4 7 10l9 6z"/></svg></button>
+          <button id="prev" aria-label="上一帧" title="上一帧 · ←"><svg viewBox="0 0 20 20"><path d="M6 4v12m9-12-6 6 6 6"/></svg></button>
+          <button id="play" aria-label="播放" title="播放 / 暂停 · 空格"><svg viewBox="0 0 20 20"><path d="M6 4v12l10-6z"/><path d="M6 4h2v12H6zm6 0h2v12h-2z"/></svg></button>
+          <button id="next" aria-label="下一帧" title="下一帧 · →"><svg viewBox="0 0 20 20"><path d="M14 4v12M5 4l6 6-6 6"/></svg></button>
+          <label>F <input id="frame" type="number" min="0" value="0" step="1" aria-label="跳转帧号"></label>
+          <span id="last"></span><output id="time"></output>
+          <span id="status"></span>
+          <button id="loop" title="循环播放" aria-label="循环播放" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="m12 2 3 3-3 3M3 10V8a3 3 0 0 1 3-3h9m-7 7-3 3 3 3m9-8v2a3 3 0 0 1-3 3H5"/></svg></button>
+          <select id="speed" aria-label="播放速度"><option value="1">1 ×</option><option value=".5">0.5 ×</option><option value=".25">0.25 ×</option></select>
+          <button id="full" aria-label="全屏对照" title="全屏对照"><svg viewBox="0 0 20 20"><path d="M3 8V3h5M12 3h5v5m0 4v5h-5m-4 0H3v-5"/></svg></button>
+        </div>
+        <div id="marks" aria-label="关键时刻"></div>
+      </fieldset>
+    </section>
+    <section id="solo" aria-label="独立时钟交互实录" hidden>
+      <video id="demo" muted playsinline controls preload="metadata" aria-label="交互实录"></video>
+      <p id="demoError" role="alert" hidden>无法读取交互实录。请检查本机视频后重新选择交互页签。</p>
+    </section>
+    <section class="note">
+      <strong id="badge"></strong>
+      <div><h2 id="summary"></h2><p id="limit"></p></div>
+    </section>
+    <footer>
+      <span id="tips">空格 播放 / 暂停　← → 逐帧　切换机位或实机条件保留帧号</span>
+      <details><summary>打开与操作</summary>
+        <p>在本机用 Chrome 或 Edge 双击打开 Review.html。保留 FlowLab 目录结构，视频从原位置读取。无需启动服务。</p>
+        <p>点击画面播放或暂停，在 F 后输入帧号并回车定位。Home 和 End 跳到首尾。关键时刻仅供审片定位。</p>
+        <p id="launch"></p>
+      </details>
+    </footer>
+  </main>
+  <script id="data" type="application/json">@@DATA@@</script>
+</body>
+</html>

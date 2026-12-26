@@ -1,0 +1,100 @@
+:root {
+  color-scheme:dark; --bg:#13171b; --pane:#1b2127; --line:#323b44; --muted:#a8b5c1;
+  --mint:#76e1bd; --warn:#ffbd79; --accent:var(--mint); --type:#e5ecf2;
+  font:14px/1.55 "Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+  background:var(--bg); color:var(--type); font-variant-numeric:tabular-nums;
+}
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body,h1,h2,p { margin:0 }
+body.legacy { --accent:var(--warn) }
+main { width:min(96%,1650px); margin:auto; padding:0 0 18px }
+header,nav,.label,.controls,#marks,.note,footer,#warning { display:flex; align-items:center; gap:10px }
+header { min-height:62px; border-bottom:1px solid var(--line) }
+header b { font-size:21px; letter-spacing:-.6px }
+.logo { width:27px; fill:var(--mint); margin-right:-5px }
+h1 { font-size:16px; margin-left:5px; padding-left:17px; border-left:1px solid #414952 }
+h2 { font-size:14px; font-weight:600 }
+button,select,input { font:inherit; color:inherit; margin:0; min-width:0 }
+button,select,summary,a { cursor:pointer }
+button,select,#frame { background:#202830; border:1px solid #3a4550; padding:5px 11px; border-radius:6px; font-size:13px }
+button:enabled:hover,select:hover { background:#2c353f; border-color:#556371 }
+:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+button:disabled { opacity:.5; cursor:default }
+a,summary { color:var(--muted); text-decoration:none; font-size:13px }
+a:hover,summary:hover { color:var(--mint) }
+#old,#clock,.label select,#status,details { margin-left:auto }
+#old span { font-size:16px; margin-left:3px }
+nav { margin:17px 0 14px; gap:8px }
+nav button { padding:6px 15px; color:var(--muted); background:none; border-color:transparent }
+button[aria-pressed=true],button.active { background:#213934; color:var(--mint); border-color:#3b675b }
+.legacy button[aria-pressed=true],.legacy button.active { color:var(--warn); border-color:#765436; background:#382c21 }
+#clock,.label span,#last,footer,.note p,#loading { color:var(--muted); font-size:13px }
+#studio { background:var(--pane); border:1px solid var(--line); border-radius:10px; overflow:hidden; position:relative }
+#studio:fullscreen { display:flex; flex-direction:column; justify-content:center; overflow:auto; background:var(--bg); border:0; border-radius:0 }
+.screens { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px; background:var(--line) }
+article { min-width:0; background:#080c10 }
+.label { padding:9px 15px; background:var(--pane); gap:9px }
+.label i { display:block; width:7px; height:7px; border-radius:50%; background:#96b8e8 }
+article+article .label i { background:var(--mint) }
+#solo { display:grid; place-items:center; background:#080c10; border:1px solid var(--line); border-radius:10px; overflow:hidden }
+#demo { display:block; width:100%; max-height:64vh; background:#080c10 }
+#demoError { color:var(--warn); padding:12px }
+.label h2 { white-space:nowrap }
+.label select { max-width:50%; text-overflow:ellipsis; padding:4px 9px; background:#14191f }
+canvas { display:block; width:100%; height:auto; aspect-ratio:16/9; max-height:59vh; object-fit:contain; cursor:pointer }
+.native43 main { width:min(96%,max(700px,(100vh - 472px)*8/3),1650px) }
+.native43 canvas { aspect-ratio:4/3; max-height:none }
+.native43 #studio:fullscreen .screens { width:min(100%,(100vh - 228px)*8/3); margin:0 auto }
+#loading,#warning { position:absolute; top:34%; left:50%; transform:translate(-50%,-50%); border:1px solid var(--line); border-radius:6px; padding:9px 16px; background:#13171bee }
+#warning { color:var(--warn); width:max-content; max-width:95% }
+#warning button { white-space:nowrap }
+fieldset { border:0; padding:12px 18px 15px; margin:0; min-width:0 }
+#seek { width:100%; accent-color:var(--accent); display:block; cursor:pointer; height:18px }
+.controls { padding:10px 0 13px; gap:5px }
+.controls button { background:none; border-color:transparent; padding:6px; display:grid; place-items:center }
+.controls svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linejoin:round; stroke-linecap:round }
+#play { width:37px; height:37px; background:var(--accent); color:#12211f; border-radius:50% }
+#play:hover { filter:brightness(1.08) }
+#play svg { fill:currentColor; stroke:none }
+#play:not(.playing) path+path,#play.playing path:first-child { display:none }
+#loop[aria-pressed=true] { color:var(--accent) }
+.controls label { margin-left:10px }
+#frame { width:60px; padding:3px 2px; background:#10151a; text-align:center; appearance:textfield }
+#frame::-webkit-inner-spin-button { appearance:none }
+.controls label,#last,#time,#marks b { font:14px Consolas,monospace }
+#time { margin-left:13px }
+#status { font-size:12px; color:var(--muted); padding-right:10px }
+#marks { border-top:1px solid var(--line); padding-top:13px; flex-wrap:wrap; gap:8px }
+#marks b { margin-right:8px; color:var(--accent); font-size:12px }
+#marks button { padding:5px 10px }
+.note { gap:14px; background:#1a1f25; margin-top:14px; border-radius:7px; padding:14px 16px }
+.note strong { color:var(--accent); border:1px solid var(--line); padding:5px 10px; border-radius:5px; font-size:12px; white-space:nowrap }
+.note p { margin-top:3px; line-height:1.7 }
+footer { font-size:12px; padding:14px 2px 0; align-items:flex-start; flex-wrap:wrap }
+details { max-width:100% }
+details[open] { width:100%; padding:12px 0; border-top:1px solid var(--line) }
+details p { margin-top:6px }
+@media (max-height:805px), (max-width:1050px) {
+  main { padding-bottom:6px }
+  .native43 main { width:min(96%,max(700px,(100vh - 376px)*8/3)) }
+  .native43 #marks button { padding-inline:5px }
+  .native43 #marks b { margin-right:4px }
+  header { min-height:46px } nav { margin:10px 0 } .label { padding:6px 11px }
+  fieldset { padding:7px 12px 10px } .controls { padding:5px 0 8px } #marks { padding-top:8px; gap:6px }
+  .note { margin-top:9px; padding:9px 12px } .note p, #marks button { font-size:12px }
+  footer { padding:9px 0 0 }
+}
+@media (max-height:670px) {
+  .native43 header { min-height:39px }
+  .native43 nav { margin:6px 0 }
+  .native43 .label { padding-block:4px }
+  .native43 .note { margin-top:5px; padding:6px 10px }
+  .native43 footer { padding-top:5px }
+}
+@media (max-width:760px) {
+  .label span,#status,header b,#clock { display:none }
+  .controls,.label,.note { flex-wrap:wrap } .label select { max-width:100% }
+  .note { gap:7px } .label h2 { font-size:12px } h1 { padding:0; border:none; margin:0 }
+  nav button { padding:5px 7px } .controls label,#time { margin-left:2px }
+}

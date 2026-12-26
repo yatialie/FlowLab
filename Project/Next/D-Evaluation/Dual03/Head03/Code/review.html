@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iPhone 17 Pro Max 手部动捕实测｜FlowLab Head03</title>
+<style>{% include 'report.css' %}
+video{aspect-ratio:16/13;max-height:77vh;object-fit:contain}
+.metrics div:nth-child(3){background:#e2ecf5;border-color:#4985ab}
+.metrics div:nth-child(3) b{color:#19466d}
+.switch [aria-pressed=true]{color:#0e413a;background:#a7f0d7}
+.chart{border:1px solid var(--line);background:white;border-radius:9px;padding:18px}
+.chart svg{width:100%;display:block;cursor:pointer}.chart label{margin-right:20px;font-size:14px}.chart i{display:inline-block;width:20px;height:4px;vertical-align:middle;margin-right:6px}
+.chart input{width:100%;accent-color:var(--teal)}.chart output{font-weight:700}
+.chart .flex{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+th,td{padding:10px 12px}.muted{color:var(--dim);font-size:14px}
+@media(max-width:740px){.metrics{grid-template-columns:1fr}.metrics div{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.metrics b{font-size:20px}.switch a{margin-left:0}.chart{padding:10px}video{max-height:none}}
+</style></head><body>
+<header><strong>FLOWLAB　/　HEAD 03　·　2026.12.22</strong><nav><a href="#movie">看对照</a><a href="#real">实拍结果</a><a href="#sim">UE 精度</a><a href="#use">拍摄布置</a><a href="#data">轨迹下载</a></nav></header>
+<main><section id="top">
+<div class="over">iPhone 17 Pro Max　/　2 条实录　＋　3 组 UE 5.9 受控动作</div>
+<h1>手机在移动，手能留在桌面原处吗？</h1>
+<p class="intro"><b>能明显减小画面移动造成的手部漂移。</b>两份 ZIP 都已读入，真实相机位姿和 LiDAR 深度已参与计算。第二条左手放在电脑上、手机左右移动的片段最能说明效果。还原时保留 RGB 解出的手型，只用可信深度修正整只手的位置。</p>
+<div class="metrics"><div>第二条保留的左手轨迹<b>1,172 / 1,182 帧</b><small>10 帧位于画面边缘，未强行补手</small></div><div>同批近似静止帧的掌部波动<b>7.46 → 3.83 mm</b><small>ARKit 房间坐标中，加入保守的掌部深度修正</small></div><div>UE 模拟双机的操作区误差<b>3.76 mm</b><small>墙码与模拟位姿联合定位，独立于真人成绩</small></div></div>
+<p class="note">真人只有手机单路记录，没有同步副机及外部三维真值。波动衡量位置的一致程度，不能当作真人手指误差。UE 的传感器模型使用假设噪声，不能代表苹果硬件的保证精度。</p>
+<div class="media" id="movie"><div class="switch">
+<button data-clip="Cup" aria-pressed="true">第二条 · 拿水瓶</button><button data-clip="Phone" aria-pressed="false">第一条 · 翻掌</button><button data-clip="Pose" aria-pressed="false">UE · 位姿收益</button><button data-clip="UE" aria-pressed="false">UE · 全部传感器</button><a href="Clips/Cup.mp4" id="open">单独打开 ↗</a></div>
+<video id="v" controls playsinline preload="metadata" src="Clips/Cup.mp4" poster="Proof/Cup700.jpg"></video></div>
+<div id="keys" class="controls"></div><p id="desc"></p>
+<p class="note">真人片上排为原片和深度，白圈标出掌部投影，低置信区域调暗。下排为相同主体筛选下的两次 UE 游戏视口回放，左侧仅 RGB，右侧加入掌部深度。外观差别可能很小，主要变化沿镜头前后方向。UE 手臂为展示用简化方向，未重建水瓶、键盘或接触约束。</p>
+</section>
+<section id="real"><div class="over">01　/　实拍证据</div><h2>第二条更适合做后续标定</h2>
+<div class="wrap"><table><thead><tr><th>原始数据</th><th>第一条 · 翻掌</th><th>第二条 · 水瓶</th></tr></thead><tbody>
+<tr><td>位姿时间跨度</td><td>8.52 秒</td><td>39.40 秒</td></tr>
+<tr><td>RGB / 深度 / 置信图 / 位姿</td><td>各 415 帧</td><td>各 1,182 帧</td></tr>
+<tr><td>典型帧率 / 有效平均帧率</td><td>60 / 48.59 fps</td><td>30 / 29.98 fps</td></tr>
+<tr><td>较长间隔 / 最大间隔</td><td>92 次 / 66.7 ms</td><td>1 次 / 50.0 ms</td></tr>
+<tr><td>IMU 样本 / 陀螺与位姿角速度相关系数</td><td>845 / 0.999</td><td>3,928 / 0.996</td></tr>
+<tr><td>保留的左手帧</td><td>261</td><td>1,172</td></tr>
+<tr><td>当帧深度 / 邻帧深度 / 仅彩色</td><td>177 / 41 / 43</td><td>836 / 66 / 270</td></tr>
+<tr><td>上半幅背景点位移中位数，补偿前 → 后</td><td>14.30 → 0.59 px</td><td>7.02 → 0.39 px</td></tr>
+</tbody></table></div>
+<p>两份 HEVC 文件的普通解码都漏掉了第一个编码帧。按原始视频流重新封装后，全部 1,597 个画面与深度及位姿序号一一对应。画面播放按位姿时间戳恢复节奏。较长间隔定义为大于本段中位间隔的 1.5 倍。IMU 用于检查相机运动，与 ARKit 已融合的运动信息不能视为独立真值。</p>
+<div class="notice amber"><b>第一段不能当成同一只手的连续运动。</b>画面转向别人后，原始检测仍给出了左手候选。在约 0.20 秒的间隔内，候选掌部在房间坐标里跳了约 47 厘米。本次保留至第 267 帧，后半段不接回原轨迹。第二条第 171–180 帧留空，第 181 帧恢复。</div>
+<h3>手放在电脑上，手机最大偏离起点 26.15 cm</h3>
+<p>取第二条第 0–399 帧（约 0–13.31 秒）作为复查区间。剔除上述 10 个缺失帧后，以下各行共用同一批 390 帧。掌部中心定义为腕部与四个非拇指掌指关节位置的均值，分别统计它到各方法自身三维中位中心的距离。</p>
+<div class="chart"><div class="flex"><div><label><i style="background:#ce753b"></i>RGB ＋ 位姿</label><label><i style="background:#008777"></i>再加保守深度</label></div><output id="value"></output></div>
+<svg viewBox="0 0 960 238" id="plot" aria-label="掌部到中位中心的距离，单位毫米，灰色是缺失区间"></svg>
+<input type="range" min="0" max="399" id="cursor" value="80" aria-label="选择帧号"><div class="flex"><span class="note">灰色表示没有输出。滑动查看各帧。</span><button id="toFrame">在实拍视频中定位</button></div></div>
+<div class="wrap"><table><thead><tr><th>掌部位置的计算方法</th><th>中位数 mm</th><th>P90 mm</th><th>最远 mm</th></tr></thead><tbody>
+{% for row in windows %}<tr class="{{row.cls}}"><td>{{row.name}}</td><td>{{row.a}}</td><td>{{row.b}}</td><td>{{row.c}}</td></tr>{% endfor %}
+</tbody></table></div>
+<p>初版掌部修正的静止段中位数最低，但遇到手握透明水瓶、深度暂时失效时，连续有效帧间的最大位置变化达到 56.6 mm。新版参考手掌朝向、张合幅度、局部深度一致性和采集时间降低权重，第二条全片最大帧间变化为 27.3 mm。这个指标也包含真实动作，不能直接当成抖动误差。新版保留了原有指形。</p>
+<p class="note">初报的 7.86 和 4.63 mm 使用前 400 帧的全部候选。此表统一采用筛选后的 390 帧，另加入第二、三版算法。这两条样本参与了调试，请用新动作评估推广性。</p>
+</section>
+<section id="sim"><div class="over">02　/　UE 受控试验</div><h2>相机定位和手指精度分别看</h2>
+<p>在独立场景中，头戴主机移动，固定副机从左侧观察。主机 1920 × 1440、水平视野 74°，副机 2560 × 1440、86°，60 Hz，输入已对时。两条既有换弹和一条新空手动作共 360 帧。副机通过实际画面识别墙码求一次位姿，主机由模拟 ARKit 位姿和墙面标记共同定位。未使用头戴识别码。</p>
+<div class="wrap"><table><thead><tr><th>相机关系</th><th>有效帧</th><th>光心 mm</th><th>旋转 °</th><th>操作区 mm</th><th>操作区 P90 mm</th></tr></thead><tbody>{% for row in camera %}<tr class="{{row.cls}}"><td>{{row.label}}</td><td>{{row.n}}</td><td>{{row.p}}</td><td>{{row.r}}</td><td>{{row.z}}</td><td>{{row.p90}}</td></tr>{% endfor %}</tbody></table></div>
+<p class="note">各列除 P90 外为有效帧中位数，操作区在主机前 50 cm 取中心和周围四点计算三维均方根误差。墙码单独定位的 84 个缺口在手部对照中退回主机。现实拍摄如两台设备没有同步，模拟精度可能无法达到。</p>
+<div class="wrap"><table><thead><tr><th>手部输入</th><th>步枪 / 1,320</th><th>手枪 / 1,200</th><th>换弹合计</th><th>空手 / 1,080</th><th>总计 / 3,600</th></tr></thead><tbody>{% for row in hands %}<tr class="{{row.cls}}"><td>{{row.label}}</td><td>{{row.r}}</td><td>{{row.p}}</td><td>{{row.z}}</td><td>{{row.f}}</td><td>{{row.all}}</td></tr>{% endfor %}</tbody></table></div>
+<p>UE 同帧、同侧指尖扣除各自腕部位置后误差严格小于 20 mm 才达标，缺失计失败。模板指尖由末节方向和长度估算。上表来自 18 段独立游戏视口回读。直接对各关节加深度约束时，两条换弹的达标指尖少了 66 个，空手少了 30 个。步枪右食指在位姿组仍然是 0 / 132。</p>
+<div class="notice"><b>建议把墙码和相机位姿用于定位，深度只在可靠时帮助掌部平移。</b>新方案保持指尖相对手腕的位置不变。空手单机的腕部中位误差由 12.77 降至 9.23 mm，但单机步枪由 17.74 升至 18.89 mm，单机手枪由 16.13 升至 18.98 mm。现有双机几何可靠时优先使用它。</div>
+<details><summary>模拟数据来自哪里，哪些地方没有复现真机？</summary>
+<p>UE 用同位 SceneCapture2D 读取逐帧可见表面深度，512 × 384 降到 256 × 192。加入边缘混合、近距离无效、空间相关噪声、3 mm 偏差和随机丢点。ARKit 代理由 UE 摄像机运动转换到任意局部坐标系，加入 0.5% 尺度误差、约 2 mm 和 0.15° 的抖动、8 mm 和 0.6° 的累计漂移。双页都清楚时估计墙面到追踪原点的变换，再按观测时间和可靠度纠偏。</p>
+<p>上述参数用于敏感性试验，不是 Apple 提供的误差规格。没有复现苹果内部算法、完整光学噪声或真实防抖。两条实录的全画面高置信深度像素约 52%，合成画面约 84%–92%，不能直接把模拟成绩套到真人。UE 相机参考值仅用于生成传感器代理与评分，未把关节真值传入算法。</p></details></section>

@@ -1,0 +1,17 @@
+!.gitignore
+!*.ps1
+!*.cmd
+!*.uproject
+!Source/**/*.cs
+!Source/**/*.cpp
+!Source/**/*.h
+!Source/*.cs
+!Config/DefaultEngine.ini
+!Config/DefaultInput.ini
+!Code/*.py
+!S3/*.cpp
+!S3/*.h
+!S3/*.cmd
+!S4/*.cmd
+!Code/review.html
+!*.md

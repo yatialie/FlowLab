@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>只用两段无标记视频，头戴镜头能自动定位吗？｜FlowLab Head02</title><style>
+{% include "review.css" %}
+.metrics div:nth-child(2){background:#f8e9d9;border-color:#b16b39}.metrics div:nth-child(2) b{color:#923e21}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}.controls[role=group]{gap:7px}
+#gallery{padding:16px;border-radius:9px;background:#132e3a;color:white}#gallery figcaption{color:#c6dadf}#gallery p{margin:10px 0 0;font-size:15px}
+.scale{padding:20px;border-radius:9px;background:#183641;color:#eef6ef;margin:20px 0}.scale label{color:#c0dbd9}.scale p{color:#dcebea;margin-top:10px;margin-bottom:0}.scale b,.scale strong,.scale output{color:#8ce9cf}#factor{width:100%;accent-color:#64d7b4}.scale .metrics div{background:#102c37;border-color:#709f9f}.scale .metrics b{color:#fff;font-size:25px}.scale .metrics small{color:#c0dbd9}.scale output{font-weight:bold}
+@media(max-width:750px){.scale{padding:12px}.scale .metrics{grid-template-columns:1fr}.scale .metrics div{display:flex;align-items:center;justify-content:space-between}.scale .metrics b{font-size:20px}#gallery{padding:10px}#gallery .col2{gap:8px}}
+</style></head><body>
+<header><strong>FLOWLAB　／　HEAD 02　·　2026.12.22</strong><nav><a href="#video">演示</a><a href="#views">机位对照</a><a href="#scale">真实距离</a><a href="#hands">手部结果</a><a href="#method">方法与限制</a></nav></header>
+<main>
+<section id="top">
+<div class="over">UE 5.9　/　头戴主机移动　＋　固定副机　/　仅双路 RGB</div>
+<h1>不放任何标记，能自动标定吗？</h1>
+<p class="intro"><b>有足够共同背景时，能自动跟踪相对位置和朝向；真实距离仍然不可靠。</b>书架、桌角和箱子的边缘能帮程序判断头部怎么动。不过，只靠这两段画面，无法唯一确定两台相机相隔多少厘米。</p>
+<div class="metrics"><div>成功求出相对位姿<b>472 / 480 帧</b><small>仅统计侧后方、正常照明的三段主测试</small></div><div>只用视频估计实际距离<b>101.0 mm</b><small>操作区误差中位数，使用手部模型估尺度</small></div><div>额外给一次机间距离<b>3.97 mm</b><small>同一批有效帧，仅供对照，不属于纯视频结果</small></div></div>
+<p class="note">重录 7 组条件。头戴外壳无标记，房间无标定板、二维码或参考网格。主实验不读 UE 镜头参数、相机位置、骨骼或道具轨迹。画面彩点全部在评分后叠加。未测试真人、真实畸变、运动模糊和时钟漂移。</p>
+<div class="media" id="video"><div class="switch"><button data-film="Spatial" aria-pressed="true">空间标定演示</button><button data-film="Hands" aria-pressed="false">4K 手部对照</button><a href="Clips/Spatial.mp4" id="open">单独打开 ↗</a></div>
+<video id="v" controls preload="metadata" playsinline src="Clips/Spatial.mp4" poster="Proof/Spatial-Room12.jpg"></video></div>
+<div class="controls"><button data-frame="0">从头播放</button><button data-frame="12">共同背景</button><button data-frame="152">两种镜头</button><button data-frame="396">大幅转头</button><button data-frame="451">跟踪丢失</button><button data-frame="457">重新捕获</button></div>
+<p id="desc">红线是只从视频估计的偏差。绿线沿用同一条轨迹，只在每段首个有效帧额外给一次真实机间距离。两条曲线均来自 UE 事后评分。</p>
+<p class="note">两片均为 8 秒原速和 32 秒四分之一速，支持保留播放位置切换。帧号从 0 起。<a href="Clips/Spatial.mp4">空间演示</a> · <a href="Clips/Hands.mp4">手部四格片</a> · <a href="Report.md">完整技术记录</a> · <a href="Checks/camera.csv">逐帧相机数据</a></p>
+</section>
+<section id="views"><div class="over">01　/　机位与房间</div><h2>关键在于两机能否看见同一批静止物体</h2>
+<p>头戴主机 A 看向前方，副机 B 保持固定。下方可切换同一动作第 12 帧的完整取景，比较机位、照明和房间布置。后三组会暴露共同背景不足时的问题。</p>
+<div class="controls" role="group" aria-label="选择机位">{% for r in gallery %}<button data-view="{{r.key}}" aria-pressed="{{'true' if loop.first else 'false'}}">{{r.label}}</button>{% endfor %}</div>
+<div id="gallery"><div class="col2"><figure><img src="Proof/Room-A.jpg" id="a" alt="头戴主机原画面"><figcaption>A　头戴主机</figcaption></figure><figure><img src="Proof/Room-B.jpg" id="b" alt="固定副机原画面"><figcaption>B　固定副机</figcaption></figure></div><p id="galleryText">{{gallery[0].desc}}</p></div>
+<div class="wrap"><table><thead><tr><th>UE 取景</th><th>有效位姿</th><th>朝向误差</th><th>机间方向误差</th><th>自估视野 A / B</th><th>真值 A / B</th></tr></thead><tbody>
+{% for r in scenes %}<tr class="{{r.cls}}"><td>{{r.name}}</td><td>{{r.count}}</td><td>{{r.angle}}</td><td>{{r.direction}}</td><td>{{r.fov}}</td><td>{{r.true}}</td></tr>{% endfor %}
+</tbody></table></div>
+<p class="note">角度均为度，误差取有效帧中位数。朝向误差指两镜头相对旋转的偏差，机间方向误差指副机看向主机光心的方向偏差。破折号表示未建成可靠的共同地图。七组含复用的镜头及动作，不合并成一个成功率。</p>
+<div class="notice"><b>侧后方最适合本次无标记定位。</b>相对主机初始位置，B 向左 52 cm、向后 20 cm、向上 14 cm，回看手部操作区。该机位能拍到相同的书架和部分桌面。前一轮的左前方机位可以绕开手部遮挡，但两机朝向相差约 135°，背景很少重合，这次 132 帧都未建立可靠定位。</div>
+<p><b>有结果也可能不准。</b>近侧面方案返回了 113 帧，机间方向误差中位数仍达 5.64°。即使再给一次真实距离，操作区误差中位数仍有 74.7 mm。照度较低的一组只有 45 帧通过，不能把有效帧上的误差当成整段表现。</p>
+</section>
+<section id="scale"><div class="over">02　/　为什么距离会错</div><h2>相同的画面，可以对应不同大小的空间</h2>
+<p>把相机之间的距离、房间和运动轨迹同时放大，物体在镜头中的投影不变。下面用第一组实际重建点演示。拖动滑块，看看三维距离和画面坐标如何变化。</p>
+<div class="scale"><label for="factor">将全部三维坐标乘以　<output id="factorValue">1.00</output></label><input type="range" id="factor" min=".5" max="2" value="1" step=".01">
+<div class="metrics"><div><small>两机距离示例</small><b id="length">—</b></div><div><small>背景点距副机</small><b id="depth">—</b></div><div><small>投影位置变化</small><b id="pixel">—</b></div></div><p class="note">起始比例采用手部模型的估计。程序对全部有效帧的可投影重建点做 0.5、1.8、2 倍缩放，最大像素差小于 0.000001。这里验证投影关系，不是重新跑了三次 UE。</p></div>
+<p>在完全不量尺寸的条件下，我用预训练手部模型给出的三维手腕和掌指关节作为距离线索。三组机间距离均被低估，偏差为 12.6%–19.9%。视野和旋转估得很准，仍可能把整只手放错位置。</p>
+<div class="wrap"><table><thead><tr><th>主测试</th><th>机距估计 / 真值 cm</th><th>只用视频 mm</th><th>额外给一次距离 mm</th><th>额外距离后 P90 mm</th></tr></thead><tbody>
+{% for r in metric %}<tr><td>{{r.label}}</td><td>{{r.baseline}}</td><td>{{r.auto}}</td><td>{{r.extra}}</td><td>{{r.p90}}</td></tr>{% endfor %}
+<tr class="pick"><td>合计 472 帧</td><td>—</td><td>101.04</td><td>3.97</td><td>5.78</td></tr>
+</tbody></table></div>
+<p class="note">每段的机距列使用有效帧的中位数。以主机前方 50 cm 的中心及周围四点进行评分，计算每帧三维均方根误差后再取中位数。额外距离对照仅在评分端使用第一有效帧的两镜头光心实际间距，不用后续真值调位置、旋转、时序或比例。</p>
+<div class="notice amber"><b>用尺子量一次有帮助，但量错也会传递到结果中。</b>同一批 472 帧，纯视频组没有一帧低于 10 mm。给一次准确机距后有 465 帧低于 10 mm。人为让这次机距多 2%，只剩 132 帧低于 10 mm。该对照使用理想 UE 数字，真人测量未验证。</div>
+</section>

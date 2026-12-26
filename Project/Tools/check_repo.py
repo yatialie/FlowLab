@@ -15,7 +15,8 @@ GAME = "Project/Next/D-Evaluation/Game01/"
 SOURCE = {".py", ".pyw", ".cs", ".h", ".cpp", ".cjs", ".cmd", ".ps1",
           ".html", ".js", ".css", ".uproject"}
 TEXT = SOURCE | {".md", ".txt", ".csv", ".json", ".ini", ".example", ".patch"}
-SPECIAL = {".gitignore", ".gitattributes", ".ignore", "FlowHMR/LICENSE", "LICENSE"}
+SPECIAL = {".gitignore", ".gitattributes", ".ignore", "FlowHMR/LICENSE", "LICENSE",
+           "Project/Next/Object01/UE/.gitignore"}
 EXCLUDED = re.compile(
     r"(?i)(?:^|/)(?:models?|weights?|mano|runtime|deps|FAH-main|assets|content|"
     r"binaries|intermediate|saved|blenderuser|archive|logs?|results|runs?|userruns|"
@@ -26,6 +27,12 @@ SECRET = re.compile(
     r"|-----BEGIN (?:\w+ )*PRIVATE KEY-----|(?:gh[pousr]_|github_pat_|hf_|sk-proj-)[\w-]{22,}"
     r"|https?://[^/\s:@]+:[^/\s@]+@|(?:Bearer |[?&](?:access_token|signature|token)=)[\w.+/=-]{18,}"
     r"|[a-z]:[/\\]+users[/\\]+(?!public[/\\])[^/\\\s]+[/\\]"
+)
+
+
+# Object01/Capture is a source module. Never admit recordings or run folders.
+OBJECT_CAPTURE_SOURCE = re.compile(
+    r"Project/Next/Object01/Capture/(?:(?:README|S3|Boundary)\.md|Code/[A-Za-z0-9_]+\.py)"
 )
 
 
@@ -48,7 +55,8 @@ def read_index():
         mode, oid, stage = head.split()
         path = name.decode("utf-8")
         require(stage == b"0" and mode in (b"100644", b"100755"), f"Review mode: {path}")
-        require(not EXCLUDED.search(path), f"Local path: {path}")
+        require(not EXCLUDED.search(path) or OBJECT_CAPTURE_SOURCE.fullmatch(path),
+                f"Local path: {path}")
         require(path in SPECIAL or Path(path).suffix.lower() in TEXT, f"Review type: {path}")
         entries.append((path, oid))
     # Report only names, never file contents or matching credential values.

@@ -5,6 +5,7 @@
 | 目标 | 入口 | 适合的检查 |
 |---|---|---|
 | Windows 安装版 | [安装器](../Tools/Package/README.md) · [UI08 快速动捕](Next/UI08/README.md) | 新目录验证联网与缓存安装、CPU 识别、回放与三类导出 |
+| 动画工作台 · 完整开发版 | [UI09 使用说明](Next/UI09/README.md) · [本机接口](Next/UI09/API.md) · [桌面入口](../Tools/Desktop/UI09/host.js) | 从 [01](../01_FlowHMR.cmd) 顶部进入。核对需求、动作、任务关联、同步审片、版本与验收。用[宿主检查](Next/UI09/Code/host.cjs)在独立目录验证三种动捕模式往返。 |
 | 桌面启动、历史与导出 | [启动器](../Tools/LaunchFlowLab.py) · [桌面扩展](../Tools/Desktop/sitecustomize.py) · [UI01](Next/UI01/README.md) | [后端检查](../Tools/Desktop/UI01/check_backend.py) 检查任务隔离、时间轴、骨架和已完成的导出 |
 | 全身、Blender 防滑、UE | [UI02 转换](Next/UI02/README.md) · [UI03 防滑](Next/UI03/README.md) · [FlowBridge](../UE_UI02/FlowBridge.uproject) | 短片验证受影响的导入、支撑或导出。Body01 冲刺开头及移动路线参考 [Game01 的 B07、B03、B06](Next/D-Evaluation/Game01/Report/Report.md) |
 | 自定义角色 | [UI05 角色库与绑定](Next/UI05/README.md) | [隔离导入检查](Next/UI05/Code/check.py)。检查原件、骨架和重载。顶部一键 UE 仍用 Manny |
@@ -12,6 +13,8 @@
 | 单机 LiDAR | [UI04 识别与导出](../Tools/Desktop/UI04/worker.py) · [实测](Next/UI04/README.md) | [传感器检查](Next/UI04/Code/check_sensor.py) 验证录制包、时间轴、深度与主体选择 |
 | 手机加普通副机 | [UI06 配对与融合](Next/UI06/README.md) · [UI07 指尖与接触](Next/UI07/README.md) | [配对与回退](Next/UI06/Code/guards.py) · [指尖约束](Next/UI07/Code/check.py)。用同次表演复核同步、贴合、松开和坏副机回退 |
 | 个人手模 | [C01 问题](Next/C-Fingers/C01.md) · [R01 档案与复测](Next/C-Fingers/C01/R01/README.md) | R01 已单独做过 UE 回放，未并入桌面。用尺标和独立动作复核右手比例、食指跳变与握拳穿插 |
+| 道具交互动画 | [Object01 拿放与历史试验](Next/Object01/README.md) · [双机识别](Next/Object01/Capture/S3.md) · [接管边界](Next/Object01/Capture/Boundary.md) · [S4 握姿与导出](Next/Object01/Grip/S4.md) · [UE 交互验证](Next/Object01/UE/S4/README.md) | 在完整开发机用 [Play.cmd](../Project/Next/Object01/UE/S4/Play.cmd) 按 E 拿放，用 [Replay.cmd](../Project/Next/Object01/UE/S4/Replay.cmd) 逐帧比较杯径和摆位。复查 F152–153 撤手加速。保留 [S3 对照](Next/Object01/Grip/S3.md)。 |
+| 全身回归 | [Motion Fidelity 迁移与对照](Next/D-Evaluation/MotionFidelity01/README.md) | 核对输入、角色重定向和同片评分。历史原片、工程和审片包需另备。 |
 | 机位和评测 | [D01 对照](Next/D-Evaluation/README.md) · [Dual02 选位结果](Next/D-Evaluation/Dual02/R01.md) · [Dual03 标定](Next/D-Evaluation/Dual03/README.md) | 分开报告 A、B、A+B。Dual04 的独立动作复验和桌面已有的一组实拍分开判断 |
 
 ## 运行检查
@@ -29,6 +32,6 @@
 
 ## 旧版兼容
 
-[单机 A01](../Hands/Dev_A01/RunNear.cmd) 已有独立副本。只有需要另建 8.2 副本时才用 [prepare_session.py](Tools/prepare_session.py)。传空闲编号先预览，`--create` 创建副本，`--no-player` 可省略播放器。它不建立双机或桌面环境。根目录 07 仍指向封存的 8.2。
+单机 A01（本机 `Hands/Dev_A01/RunNear.cmd`） 已有独立副本。只有需要另建 8.2 副本时才用 [prepare_session.py](Tools/prepare_session.py)。传空闲编号先预览，`--create` 创建副本，`--no-player` 可省略播放器。它不建立双机或桌面环境。根目录 07 仍指向封存的 8.2。
 
 LensLab 原脚本可能写入旧交付或复用缓存。新测使用独立任务与输出，保留原始签名。评分输入与识别输入分开。历史数据见 [8.2 与 LensLab](Summary.md)，其他案例见 [案例索引](Cases.md)。

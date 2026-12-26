@@ -1,5 +1,15 @@
 # FlowLab 更新记录
 
+## 2026.12.26.1 · 动画工作台与道具交互源码
+
+[快速上手](QUICKSTART.md) · [本次源码差异](https://github.com/yatialie/FlowLab/compare/desktop-v2026.12.24.2...source-v2026.12.26.1) · [Windows 安装版](https://github.com/yatialie/FlowLab/releases/tag/desktop-v2026.12.24.2)
+
+- **UI09** 在完整桌面顶部接入[动画工作台](Project/Next/UI09/README.md)。可以按项目和场景拆分动作，关联动捕任务，同步审片，记录问题、退回和复验，保留版本历史。提供[独立看板预览](QUICKSTART.md#board)与[接口说明](Project/Next/UI09/API.md)。
+- **Object01** 公开[双机识别](Project/Next/Object01/Capture/S3.md)、[接管边界](Project/Next/Object01/Capture/Boundary.md)、[握姿适配](Project/Next/Object01/Grip/S4.md)和 [CupLab UE 交互](Project/Next/Object01/UE/S4/README.md)源码。受控实验仍需圈选杯口，F152–153 撤手偏快，真人和其他道具尚待验证。
+- **回归工具** 补齐 [Dual02](Project/Next/D-Evaluation/Dual02/Code/)、[Dual03](Project/Next/D-Evaluation/Dual03/README.md) 与 [Motion Fidelity 01](Project/Next/D-Evaluation/MotionFidelity01/README.md) 的评测实现。桌面双机仍用 UI06、UI07。
+- **验证** [69 项单元测试](QUICKSTART.md#tests)通过，独立浏览器验证了需求创建与刷新重读。索引检查覆盖 Object01 采集模块的源码路径、敏感内容以及历史基准。未重跑模型推理、UE 或异机安装。
+- **发布范围** 标签为 `source-v2026.12.26.1`。安装包保持 2026.12.24.2。私人任务、录制、模型、运行结果和 UE 内容留在本机。
+
 ## 2026.12.24.2 · Windows 在线安装版
 
 - 增加[单文件安装器](Tools/Package/README.md)，按清单下载并校验独立 Windows 运行环境和 CPU 识别模型，安装后可离线完成基础识别。

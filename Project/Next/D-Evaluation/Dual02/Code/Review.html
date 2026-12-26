@@ -1,0 +1,49 @@
+<section id="review"><div class="kicker">03　/　REPLAY</div><h2>看同一帧的原片和 UE 还原</h2>
+<p>上排是主、副机原片，下排是主机单路和双机还原，均从主机视角播放。手部还原没有使用参考道具轨迹。先放两条完整原速，再放四分之一速。切换机位可保留当前时间。</p>
+<div class="flex" id="views">{% for v,label in [('B1','左前方'),('B0','右前方'),('B2','前上方')] %}<button data-v="{{v}}" aria-pressed="{{'true' if v=='B1' else 'false'}}">{{v}}　{{label}}</button>{% endfor %}<a id="film" href="B1/Clips/Compare.mp4">单独打开 4K 片</a></div>
+<video controls preload="metadata" playsinline id="movie" poster="B1/Compare.jpg" src="B1/Clips/Compare.mp4"></video>
+<div class="flex" id="frames"><button data-i="3">步枪 003 · 改善</button><button data-i="36">步枪 036 · 左手出画</button><button data-i="114">步枪 114 · 退步</button><button data-i="238">手枪 106 · 掉点</button></div>
+<p class="muted">定位按钮切到 B1 慢放，帧号从 0 起。左前方双机在步枪第 31–41 帧、手枪第 106–119 帧，左手都没有一个指尖达标。状态指当帧有没有手部候选，不代表每根指尖都清楚。</p>
+</section>
+<section id="fault"><div class="kicker">04　/　SYNC &amp; FAILURE</div><h2>空间和时间要分开检查</h2>
+<p>把自动标定结果代替 UE 已知坐标，再用同一算法离线求解。B1 从 1,695 个达标变成 1,694 个，腕误差中位数从 7.82 变成 7.95 毫米。自动标定在这组理想镜头中可用。下表换回右前方 B0，每次只注入一种故障，查看不拦截时的后果。</p>
+<div class="wrap"><table><thead><tr><th>副机输入</th><th>全片 / 2,520</th><th>受挡 / 930</th><th>腕误差中位</th><th>腕误差 P90</th></tr></thead><tbody>
+{% for row in errors %}<tr class="{{row.cls}}"><td>{{row.label}}</td><td>{{row.hit}}</td><td>{{row.occ}}</td><td>{{row.med}} mm</td><td>{{row.p90}} mm</td></tr>{% endfor %}
+</tbody></table></div>
+<p class="muted">CPU 测试使用已锁定的两路检测，保留主机时长。正数表示主机第 i 帧误配副机第 i + 偏移量帧，越界副机缺失。此表为三维求解输出评分，故障阶段未另录 UE。<a href="Checks/stress.json">全量数据</a> · <a href="Checks/blind.json">自动校时曲线</a></p>
+<div class="callout warn"><b>错开 4 帧，双机会输给单机。</b>在 60 帧/秒下相当于约 67 毫秒。只偏转 3° 时，指尖得分仍高于单机，但腕误差中位数已达 49.74 毫米。仅凭手型分数容易漏掉整只手错位。</div>
+<p>已知两机关系后，在前后各 8 帧内比较同名关键点的两条空间视线距离。3 种摆位 × 2 条动作，每组分别注入 −4、−2、−1、0、+1、+2、+4 帧，均找回对应整数偏移。42 次试验来自同样的 6 组画面。未测试自动校正真实漂移、快门差、亚帧延迟及长时间静止。整路断开时直接走 A，输出与单机一致。自动识别坏路并拒绝仍需开发。</p>
+</section>
+<section id="use"><div class="kicker">05　/　FIELD TEST</div><h2>真人第一轮怎么拍</h2>
+<ol><li><b>先固定相机。</b>主机架在接近眼睛的固定位置，副机先试左前方。让两机都能拍到手伸出去和收回来的范围，检查拇指、食指在画面里是否足够大。换惯用手或道具时用右前方复拍一组。</li>
+<li><b>锁定镜头和画幅。</b>按实际拍摄模式单独做镜头标定，固定焦距、对焦、分辨率和裁切，避免动态防抖改变画面。两机相对位置一旦变化就要重新标定。头戴主机与固定副机的组合需要连续追踪机位。</li>
+<li><b>让程序认板。</b>量好实际码边长、两面间距和方向。在手活动的中心、边缘及前后不同深度，举板停稳并转动几次，预留几组独立检查。若副机只见板边，转板直到两边都能读到足够完整的码。用独立尺长检查真实比例。</li>
+<li><b>另做时间同步。</b>在首、中、尾各给一次两机都看得见的闪光，保留原始时间戳。首尾估计起点与漂移，用中间事件检查残差。先把半帧以内当成待验证目标。明显错片、相机移位或时间关系无法核实时应退回可靠单路。</li>
+<li><b>再决定能否保留该布局。</b>短拍拿放、旋转、遮挡后松开、双手交接。复看原片和还原，再与右前方比较。缺少独立参考时只报可辨性与明显错误，不给真人毫米精度。</li></ol>
+<p><b>研发判断</b>　0.1 选出左前方作为复验候选。0.2 证实固定机位可以用双面板自动求相对位姿，但真人、独立新动作、可靠失效回退尚未验收。单路游戏录像保留原工作流。</p>
+</section>
+</main><footer>FlowLab · Dual02 / Dual03 R01　<a href="Report.md">完整实验记录</a>　<a href="Checks/paired.csv">逐指 CSV</a>　<a href="Checks/geometry.json">几何筛查</a>　<a href="Checks/batch.json">UE 帧映射</a><br>
+方法参考　<a href="https://docs.opencv.org/4.13.0/d5/dae/tutorial_aruco_detection.html">OpenCV 标记检测</a>　<a href="https://docs.opencv.org/4.13.0/db/da9/tutorial_aruco_board_detection.html">多标记板位姿</a>　<a href="https://docs.opencv.org/4.9.0/d9/d0c/group__calib3d.html">标定与三维重建</a>。数字均来自本机 UE 场景和离线复算。</footer>
+<script>
+const movie=document.getElementById('movie'),buttons=Array.from(document.querySelectorAll('[data-v]'));
+let active='B1',ticket=0;
+function jump(next,t,play){
+ const id=++ticket;
+ movie.pause();
+ function seek(){
+  if(id!==ticket)return;
+  movie.currentTime=Math.min(20.99,t);
+  if(play)movie.play().catch(()=>{});
+ }
+ if(next!==active){
+  active=next;
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===next)));
+  movie.poster=next+'/Compare.jpg';
+  document.getElementById('film').href=next+'/Clips/Compare.mp4';
+  movie.src=next+'/Clips/Compare.mp4';
+ }
+ if(movie.readyState>=1)seek();else movie.addEventListener('loadedmetadata',seek,{once:true})
+}
+buttons.forEach(b=>b.addEventListener('click',()=>jump(b.dataset.v,movie.currentTime,!movie.paused)));
+document.querySelectorAll('[data-i]').forEach(b=>b.addEventListener('click',()=>jump('B1',(252+4*Number(b.dataset.i)+.5)/60,false)));
+</script></html>

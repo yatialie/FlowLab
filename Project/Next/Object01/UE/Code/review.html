@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlowLab · 拿起牙缸 | Object01</title>
+<style>
+:root{color-scheme:dark;--jade:#87e5d4;--fg:#f0f4ef;--sub:#a0afb4;--hair:#303d41;--gold:#f3be82}
+*{box-sizing:border-box}body{margin:0;background:#0e1416;color:var(--fg);font:14px/1.6 "Microsoft YaHei UI",system-ui,sans-serif}
+main{max-width:1670px;padding:20px clamp(16px,3vw,48px) 32px;margin:auto}header,.bar,.row,nav,.legend,.note{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand,.index,.digits{font:600 12px/1.5 Consolas,monospace;letter-spacing:.08em}.brand{color:var(--jade);font-size:14px}.brand i{display:inline-block;width:22px;height:12px;border:solid currentColor;border-width:2px 0;transform:skew(-25deg);margin-right:8px}
+.index{color:var(--sub)}h1{margin:0;font-size:clamp(19px,2vw,26px);font-weight:600}h1 small{font-size:14px;font-weight:400;color:var(--sub);margin-left:10px}
+button,select,a{font:inherit;color:inherit;text-decoration:none}button,select{border:1px solid var(--hair);background:#172124;padding:7px 15px;cursor:pointer;border-radius:6px}button:hover,a:hover{color:var(--jade)}button:disabled{cursor:default;color:#819097}
+nav{margin-top:14px;border-bottom:1px solid var(--hair);gap:24px}nav button{border:0;background:none;color:var(--sub);padding:10px 0 11px;border-bottom:2px solid transparent;border-radius:0}nav button.active{color:var(--jade);border-color:var(--jade)}
+.push{margin-left:auto}.hair{width:1px;height:22px;background:var(--hair)}.actions{gap:6px;margin:16px 0}
+.actions button,.mini{font-size:13px;padding:6px 12px}.actions .active{background:#19332f;color:var(--jade);border-color:#407970}
+.bar{justify-content:space-between}.muted{color:var(--sub)}figure{margin:0;background:#070a0b;position:relative;border-radius:8px;overflow:hidden}
+.labels{display:flex;font-size:13px;background:#1a2427;color:#e8f0ef}
+.labels div{width:50%;padding:9px 15px}.labels div+div{border-left:1px solid #435155}.labels b{font:12px Consolas,monospace;color:var(--jade);margin-right:10px}
+video{width:100%;display:block;aspect-ratio:32/9;object-fit:contain;background:#080b0c}figure.single video{aspect-ratio:16/9;max-height:56vh}figure.single .labels div{width:100%}figure.single .labels div+div{display:none}
+.controls{background:#141d20;border:1px solid var(--hair);border-top:none;padding:12px 16px 15px;border-radius:0 0 8px 8px}.progress{position:relative;height:24px;display:flex;align-items:center;margin:2px 0 8px}
+#track{position:absolute;top:9px;height:6px;inset-inline:0;overflow:hidden;border-radius:3px;background:#566167}#track i{position:absolute;inset-block:0}
+#seek{appearance:none;position:absolute;width:100%;margin:0;height:22px;background:transparent;cursor:pointer}
+#seek::-webkit-slider-thumb{appearance:none;width:5px;height:20px;background:#fff;border-radius:3px;box-shadow:0 1px 5px #091417}
+#play{background:var(--jade);color:#0d2622;border-color:var(--jade);font-weight:600;min-width:83px}.row{gap:8px}.digits{font-size:14px;color:#f7fbfc;letter-spacing:.01em}
+#frame{min-width:96px}.legend{font-size:12px;color:var(--sub);gap:14px}.legend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;background:var(--c)}
+#pins{margin:14px 0}#pins button{font-size:13px;padding:5px 12px;border-radius:20px}#pins b{color:var(--jade);font:13px Consolas,monospace;margin-right:7px}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:18px;padding-top:16px;border-top:1px solid var(--hair)}h2{font-size:15px;margin:0 0 4px}p{margin:0;color:#bac6c7}#flag{color:var(--gold)}#now{font-size:13px}
+footer{margin-top:18px;padding:12px 0;border-top:1px solid var(--hair);font-size:12px;color:var(--sub)}footer a{color:#a4d6d2}#fault{color:var(--gold)}
+@media(max-width:780px){article{grid-template-columns:1fr;gap:10px}.hair,.index,h1 small{display:none}.push{margin-left:0}.controls{padding:10px}nav{gap:15px}button,select{padding:6px 9px}.labels div{padding:7px 8px}.labels b{display:none}.legend{gap:8px}.brand{font-size:12px}}
+</style>
+<main>
+<header><span class="brand"><i></i>FLOWLAB</span><span class="hair"></span><h1>拿起牙缸 <small>现有 UE 表演的动捕与握姿复核</small></h1><span class="index push">OBJECT 01　/　UE 5.9</span></header>
+<nav id="tabs" aria-label="试验环节"></nav>
+<div class="bar"><div class="actions row" id="variants"></div><span class="muted" id="desc"></span></div>
+<figure id="box">
+<div class="labels"><div><b>01</b><span id="left"></span></div><div><b>02</b><span id="right"></span></div></div>
+<video id="video" playsinline preload="auto" muted></video>
+</figure>
+<div class="controls">
+<div class="bar"><div class="legend" id="legend"></div><span id="now"></span></div>
+<div class="progress"><div id="track"></div><input aria-label="当前帧" type="range" min="0" value="0" id="seek"></div>
+<div class="row">
+<button id="play">播放</button><button id="prev" aria-label="上一帧">−1 帧</button><button id="next" aria-label="下一帧">+1 帧</button>
+<span id="frame" class="digits"></span><select aria-label="播放速度" id="speed"><option value=".25">0.25 倍</option><option value=".5" selected>0.5 倍</option><option value="1">原速</option></select>
+<button class="push mini" id="seg">循环手部段</button><button class="mini" id="all">从头看全片</button><button class="mini" id="fs">全屏</button>
+</div></div>
+<div class="row" id="pins"></div><div id="fault" role="alert"></div>
+<article><section><h2>看这一段</h2><p id="what"></p></section><section><h2 id="flag">证据边界</h2><p id="limit"></p></section></article>
+<footer class="row"><a id="direct">单独打开视频 ↗</a><a href="../../Project/Next/Object01/UE/README.md">实验记录 ↗</a><a href="Play.cmd">本机 UE 入口 ↗</a><span class="push">空格播放或暂停　← → 逐帧　帧号从 0 开始　全片无声</span></footer>
+</main>
+<script>
+const D=__DATA__;
+const $=id=>document.getElementById(id), v=$("video");
+const colors=["#4a565c","#e7ae6e","#67c9b7"],names=["无输出","推算","直接检出"];
+const label=["S1　视频还原","S2　换杯测试","可操作样机","手电筒对照"];
+let group=1,key="S2-Normal",edit,current=0,loop=false;
+function button(name,action,active=false){const b=document.createElement("button");b.textContent=name;b.onclick=action;b.className=active?"active":"";b.setAttribute("aria-pressed",String(active));return b}
+function jump(f,keep=false){if(!keep)v.pause();f=Math.min(edit.n-1,Math.max(0,f));v.currentTime=(f+.05)/edit.fps;tick(f)}
+function tick(f){
+ current=Math.max(0,Math.min(edit.n-1,f));$("frame").textContent="F"+String(current).padStart(3,"0")+" / "+(edit.n-1);$("seek").value=current;
+ let msg=edit.phase?edit.phase[current]:"";
+ if(edit.hand)msg="右手 "+names[+edit.hand[current]]+(msg?"　·　"+msg:"");
+ $("now").textContent=msg;
+}
+function render(){
+ if(v.readyState>=2&&!v.seeking&&!v.paused){
+  let f=Math.floor(v.currentTime*edit.fps+.001);
+  if(loop&&(f>edit.end||f<edit.start)){jump(edit.start,true)}else tick(f);
+ }
+ requestAnimationFrame(render)
+}
+function choose(k,at){
+ v.pause();const item=D[k];edit=item;key=k;group=item.group;loop=false;
+ $("tabs").replaceChildren(...label.map((t,i)=>button(t,()=>choose(Object.keys(D).find(j=>D[j].group===i)),group===i)));
+ $("variants").replaceChildren(...Object.keys(D).filter(j=>D[j].group===group).map(j=>button(D[j].name,()=>choose(j,current),j===k)));
+ for(const field of ["desc","left","right","what","limit"])$(field).textContent=edit[field];
+ $("box").className=group===2?"single":"";$("seek").max=edit.n-1;
+ $("pins").replaceChildren(...edit.pins.map(([f,s])=>{let b=button(s,()=>jump(f));let x=document.createElement("b");x.textContent="F"+f;b.prepend(x);return b}));
+ $("legend").replaceChildren();$("track").replaceChildren();
+ if(edit.hand){
+    [2,1,0].forEach(i=>{let a=document.createElement("span");a.textContent=names[i]+" "+[...edit.hand].filter(x=>Number(x)===i).length;a.style.setProperty("--c",colors[i]);$("legend").append(a)});
+    let x=0;for(let i=1;i<=edit.n;i++)if(edit.hand[i]!==edit.hand[x]){let p=document.createElement("i");p.style.left=x*100/edit.n+"%";p.style.width=(i-x)*100/edit.n+"%";p.style.background=colors[+edit.hand[x]];$("track").append(p);x=i}
+ }else $("legend").textContent="程序控制测试　·　运行时按键逻辑回放";
+ $("fault").textContent="";$("seg").textContent=group===2?"循环拿放":"循环手部段";
+ v.onloadedmetadata=()=>{v.playbackRate=+$("speed").value;jump(Number.isFinite(at)?at:edit.open)};
+ $("direct").href=v.src="Clips/"+key+".mp4";v.load();
+}
+v.onerror=()=>{$("fault").textContent="视频不可用，请检查同目录的 Clips 文件夹。"};
+v.onplay=()=>{$("play").textContent="暂停"};v.onpause=()=>{$("play").textContent="播放"};
+v.onseeked=()=>tick(Math.floor(v.currentTime*edit.fps+.001));
+v.onended=()=>{if(loop){jump(edit.start);v.play()}};
+$("prev").onclick=()=>jump(current-1);$("next").onclick=()=>jump(current+1);
+$("play").onclick=()=>v.paused?v.play():v.pause();v.onclick=$("play").onclick;
+$("speed").onchange=()=>v.playbackRate=+$("speed").value;
+$("seek").oninput=e=>jump(+e.target.value);
+$("all").onclick=()=>{loop=false;jump(0);v.play()};
+$("seg").onclick=()=>{loop=true;jump(edit.start);v.play()};
+$("fs").onclick=()=>v.requestFullscreen();
+document.onkeydown=e=>{if(["INPUT","SELECT","BUTTON"].includes(e.target.tagName))return;if(["ArrowLeft","ArrowRight"," "].includes(e.key)){e.preventDefault();if(e.key===" ")$("play").click();else jump(current+(e.key==="ArrowLeft"?-1:1))}};
+const id=location.hash.slice(1);choose(Object.hasOwn(D,id)?id:key);render();
+</script></html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>双机怎样摆，软件能自动标定吗？｜FlowLab 0.1–0.2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f2;color:#172c35;font:16px/1.8 "Microsoft YaHei UI","Microsoft YaHei",sans-serif}main,header,footer{max-width:1080px;padding:0 32px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#53646a;padding-top:22px;padding-bottom:19px}nav{display:flex;flex-wrap:wrap;gap:19px}
+a{color:#006c67;text-underline-offset:4px}nav a{text-decoration:none}header strong{color:#15313b;letter-spacing:1px}
+h1,h2,h3,p{margin:0 0 14px}h1{font-size:clamp(28px,4.1vw,46px);line-height:1.34;letter-spacing:-1.6px}h2{font-size:clamp(23px,3vw,32px);line-height:1.4;letter-spacing:-.6px}h3{font-size:20px;line-height:1.4;margin-top:27px}
+.kicker{letter-spacing:2px;color:#00726c;font:bold 13px/1.6 Consolas,"Microsoft YaHei";margin-bottom:12px}
+section{padding:38px 0;border-top:1px solid #c0cecd}#intro{border-top:2px solid #214149}
+.lede{font-size:19px;line-height:1.78;max-width:940px}.muted,figcaption,footer{font-size:14px;color:#4f646c}
+.cover{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#0a1c26;border-radius:10px;overflow:hidden;margin:22px 0 9px}figure{position:relative;margin:0;overflow:hidden}figure img{display:block;width:100%}.caption{position:absolute;left:12px;top:12px;background:#0d2634e6;color:white;font-size:13px;padding:3px 12px;border-radius:3px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.callout{background:#e0efea;padding:18px 22px;border-left:4px solid #058175;border-radius:0 6px 6px 0;margin:20px 0}.warn{background:#f8ecdb;border-color:#af6720}
+.wrap{overflow:auto;margin:18px 0 11px;border-radius:7px;background:white;border:1px solid #d5dfdd}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}th,td{padding:10px 13px;text-align:right;border-bottom:1px solid #e4eae8}th{background:#18343e;font-weight:500;color:#fff}th:first-child,td:first-child{text-align:left}tr:last-child td{border:none}tr.pick{background:#daf0e8;font-weight:bold;color:#00534e}tr.flag{color:#944719;background:#fff6ea}
+.flex{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0}
+button{border:1px solid #9fb5b6;color:#224650;padding:9px 15px;border-radius:6px;cursor:pointer;background:#fff;font:inherit;font-size:15px}button[aria-pressed=true]{color:#fff;background:#006b65;border-color:#006b65}button:hover{border-color:#006b65;box-shadow:0 0 0 2px #70ada855}
+video{display:block;aspect-ratio:16/9;width:100%;background:#0c202c;border-radius:8px}
+ol{margin:10px 0;padding-left:24px}li{padding:5px 0}strong,b{color:#073e44}.metric{font-size:20px}
+footer{padding-bottom:48px;padding-top:16px}details{margin:18px 0}summary{cursor:pointer;color:#006c67;font-weight:bold}
+.bar{display:flex;align-items:center;gap:10px;margin:6px 0;font-variant-numeric:tabular-nums}.bar span{min-width:82px}.bar div{flex:1;background:#dae4e1;border-radius:3px;overflow:hidden}.bar i{display:block;background:#5f7a88;height:14px}.bar b{width:66px;text-align:right}
+@media(max-width:720px){main,header,footer{padding-left:17px;padding-right:17px}header{align-items:flex-start;flex-direction:column;gap:8px}nav{gap:13px}section{padding:26px 0}.lede{font-size:17px}.grid{grid-template-columns:1fr;gap:4px}.caption{left:3px;top:3px;font-size:10px;padding:1px 4px}button{font-size:14px;padding:7px 10px}th,td{font-size:14px;padding:8px 11px}}
+@media print{body{background:white;font-size:12px}button,nav,video{display:none}.wrap{overflow:visible}th,td{color:#122;font-size:11px;background:white}section{padding:18px 0}.cover,.wrap{break-inside:avoid}}
+</style>
+<header><strong>FLOWLAB　/　研发实测　2026.12.21</strong><nav><a href="#space">空间标定</a><a href="#position">机位比较</a><a href="#review">UE 回放</a><a href="#fault">故障测试</a><a href="#use">试拍建议</a></nav></header>
+<main>
+<section id="intro">
+<div class="kicker">UE 5.9　/　0.1 机位选择　＋　0.2 同步与融合</div>
+<h1>双机怎样摆，软件能自动标定吗？</h1>
+<p class="lede"><b>可以先自由选位，拍摄期间要固定两台相机的相对位置。</b>用户无需量出角度。让两台相机一起拍一块尺寸已知的双面板，程序就能算出副机相对主机的位置、朝向和距离。只给两段普通视频，目前还不能可靠做到这一点。</p>
+<div class="cover"><figure><img src="Proof/A.jpg" alt="UE 主机拍到标定板正面"><div class="caption">主机 A　／　正面</div></figure><figure><img src="Proof/B1.jpg" alt="左前副机拍到板背面"><div class="caption">副机 B1　／　背面</div></figure></div>
+<figcaption>同一块 UE 实体标定板，正反两面使用不同编号。上图为同一时刻的游戏视口中央裁图。<a href="Proof/A-full.jpg">看 A 全图</a> · <a href="Proof/B1-full.jpg">看 B1 全图</a></figcaption>
+<div class="callout"><b>这两条换弹先试左前方。</b>主机单独还原有 40.2% 的指尖达标，加左前方副机后为 67.3%。步枪右食指仍只有 14 / 132 帧达标。<a href="#review">看四格同步片 ↓</a></div>
+<p class="muted">范围为同一 UE 人物、两条已用于研发的动作。空间标定测了 7 个固定副机位，只有 3 个做了手部还原。没有使用真人、手机或头戴录像，也没有更改桌面版。实验误差不能当作实拍精度承诺。</p>
+</section>
+<section id="space">
+<div class="kicker">01　/　SPACE</div><h2>先把两台相机放进同一个坐标系</h2>
+<p>把主机镜头中心设为原点，向右、向下、向前分别为三个正方向。两台相机各自拍到手指时，像素给出一条视线。知道副机在哪里、朝哪里看，就可以把两条视线变换到同一个空间，联合估计手指位置。要把整套动作放进房间或 UE 关卡，还要另定地面与世界原点。</p>
+<ol><li><b>先确定镜头参数。</b>本次 4K 主机水平视野 110°，对应焦距约 1,344 像素，UE 使用无畸变模型。真机应在实际分辨率、镜头档位和裁切设置下，分别标定焦距、主点和畸变。</li>
+<li><b>再自动识别两机位置。</b>24 × 18 厘米刚性板，每面 12 个 ArUco 标记，码边长 45 毫米，两面码平面相距 4 毫米。两面编号、方向、厚度已知，两机即使各看一面，也能通过板坐标系建立联系。每台相机先独立求板姿，再联合优化多个姿态的角点误差。</li>
+<li><b>用没参与计算的板姿复查。</b>每机 16 个姿态，前 12 个用来拟合，后 4 个用于验证。每对图两边至少各检出 3 个码。测试时仅从主机推算板姿，预测副机画面中的角点，与实际检测值比较。UE 相机数值只用于事后评分。</li></ol>
+<div class="wrap"><table><thead><tr><th>副机与主机</th><th>光轴夹角</th><th>水平视野</th><th>拟合 / 留验</th><th>位置误差</th><th>旋转误差</th><th>留验 P90</th></tr></thead><tbody>
+{% for row in positions %}<tr class="{{row.cls}}"><td>{{row.name}}</td><td>{{row.axis}}°</td><td>{{row.fov}}°</td><td>{{row.train}} / {{row.test}}</td><td>{{row.mm}}</td><td>{{row.deg}}</td><td>{{row.px}}</td></tr>{% endfor %}
+</tbody></table></div>
+<p class="muted">夹角为两条镜头朝向的夹角。位置误差为副机光心与 UE 真值之间的三维距离。P90 表示留验角点中约九成误差不超过该像素数。S 组沿用场景原有镜头设置，只验证标定。<a href="Checks/calibration.json">主组原始数据</a> · <a href="Checks/angles.json">补充角度</a></p>
+<div class="cover"><figure><img src="Proof/B3.jpg" alt="倾斜机位拍到标定板"><div class="caption">B3　／　滚转 11°</div></figure><figure><img src="Proof/lost.jpg" alt="标定板几乎侧对镜头"><div class="caption">B3　／　姿态编号 04 未检出</div></figure></div>
+<p>七个固定机位都能用多张画面完成标定，但侧面 S1 有 5 / 16 张读不到码。前三个副机都朝操作中心回拍，光轴夹角同为 135°，只有方向不同。B3 改成约 109.7°，再倾斜 11°，仍能标定，但其中一帧完全没读到码。遇到这种情况应转动板或换用多面标定物。两机接近平行或相向时，还要检查手部视线的交会条件。<b>能标定并不保证适合拍手。</b></p>
+<h3>能否连标定板也省掉？</h3>
+<p>尝试把两路手部检测中同侧、同指、同帧的 2D 关键点配对，估计相机关系。六组的旋转误差为 <b>1.05°–9.77°</b>，只能确定平移方向，缺少真实距离。换用标定板且镜头参数已知，B0–B3 的旋转误差为 0.010°–0.031°，位置误差为 0.62–0.92 毫米。连焦距和主点也从板图求解时，位置误差增至 3.39–6.82 毫米。两种板实验都假设零畸变。</p>
+<div class="callout warn"><b>画面重合也可能把距离算错。</b>把板的全部尺寸误填大 5%，B0–B3 留验像素误差几乎不变，位置却错了 50.8–56.8 毫米。建议用实测长度复核比例。若忽略板厚，位置误差也有 2.58–3.59 毫米。</div>
+</section>
+<section id="position"><div class="kicker">02　/　PLACEMENT</div><h2>绕开道具最多的角度，未必还原得最准</h2>
+<p>固定主机、动作、骨架和求解器。操作中心距主机正前方 50 厘米。三个副机均向前放 100 厘米，再分别向右、向左、向上偏 50 厘米，镜头朝操作中心。下表每次只增加一个副机。</p>
+{% include 'Layout.html' %}
+<div class="grid">
+<div><h3>主机受挡时，副机视线绕开道具</h3>{% for row in layouts %}<div class="bar"><span>{{row.name}}</span><div><i style="width:{{row.clear/930*100}}%;background:{{'#008176' if row.v=='B0' else '#607985'}}"></i></div><b>{{row.clear}} 个</b></div>{% endfor %}</div>
+<div><h3>同一批受挡指尖中，双机还原达标</h3>{% for row in layouts %}<div class="bar"><span>{{row.name}}</span><div><i style="width:{{row.occ/930*100}}%;background:{{'#008176' if row.v=='B1' else '#607985'}}"></i></div><b>{{row.occ}} 个</b></div>{% endfor %}</div></div>
+<p class="muted">两图均以 930 为分母。视线绕开道具后仍可能被手掌、身体或其他手指遮住。未绕开道具的点，也可能因腕部与掌面估计改善而达标。</p>
+<div class="wrap"><table><thead><tr><th>取景</th><th>只用该机</th><th>与 A 融合</th><th>受挡达标</th><th>腕误差中位</th><th>步枪右食指</th><th>十指全对</th></tr></thead><tbody>
+<tr><td>A 第一人称</td><td>1,013 · 40.2%</td><td>—</td><td>148 / 930</td><td>{{aw}} mm</td><td>0 / 132</td><td>{{at}} / 252</td></tr>
+{% for row in layouts %}<tr class="{{'pick' if row.v=='B1' else ''}}"><td>{{row.name}}</td><td>{{row.single}}</td><td>{{row.hit}}</td><td>{{row.occ}} / 930</td><td>{{row.wrist}} mm</td><td>{{row.index}} / 132</td><td>{{row.ten}} / 252</td></tr>{% endfor %}</tbody></table></div>
+<p class="muted">A、B、A+B 各自独立求解后在 UE 游戏进程播放和回读。252 帧共 2,520 个指尖，扣同侧手腕位置后误差严格小于 20 毫米才达标，漏失计失败。腕误差对比用 A 与双机共有的 490 个有效单手帧。指尖由末节方向及固定长度估算。</p>
+<p>左前方比右前方新增 338 个达标指尖，同时失去 205 个，净增 133 个，其中手枪贡献 117 个，步枪只贡献 16 个。步枪右食指在左前方只有 2 帧能从几何上绕开道具，却有 14 帧达标。<b>这些结果包含模型推断，不能当成直接看清手指。</b>左前方双机的手指屈伸平均绝对误差为 {{b1bend}}°，同批主机为 {{abend}}°。不同指标需要分开看。</p>
+<details><summary>查看各摆位新增达标、退步与持续失败</summary>
+<div class="wrap"><table><thead><tr><th>与 A 比较</th><th>全片新增 / 丢失</th><th>受挡</th><th>主机清楚¹</th><th>主机出画</th><th>检出 / 推算 / 缺失</th></tr></thead><tbody>{% for row in layouts %}<tr><td>{{row.name}}</td>{% for cell in row.delta %}<td>{{cell}}</td>{% endfor %}<td>{{row.state}}</td></tr>{% endfor %}</tbody></table></div><p>¹ 主机清楚组按画内且未被道具挡住划分。手部状态按 504 个单手帧计，主机为 473 / 17 / 14。B1 步枪右食指最长连续未达标为 {{failtext}}。<a href="Checks/paired.csv">逐指明细</a> · <a href="Checks/comparison.json">分组与最长失败段</a></p></details>
+</section>

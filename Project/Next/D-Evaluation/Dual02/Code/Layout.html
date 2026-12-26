@@ -1,0 +1,17 @@
+<div class="grid" style="margin:20px 0" aria-label="机位尺寸图">
+{% for overhead in [false,true] %}
+<svg style="width:100%;background:#fff;border-radius:8px;border:1px solid #d5dfdd" viewBox="0 0 480 318" role="img" aria-label="{{ '侧视机位' if overhead else '俯视机位' }}">
+<defs><marker id="head{{loop.index}}" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 Z" fill="#087c72"/></marker></defs>
+<g fill="#244554" font-size="15"><text x="21" y="30" font-weight="bold">{{ '侧视　／　B2 前上方' if overhead else '俯视　／　左右两个候选' }}</text>
+{% if not overhead %}
+<path d="M130,58 H350 M130,58 V278 H350 V58" stroke="#cbd9d6" stroke-dasharray="4 4" fill="none"/>
+<path d="M130 58L226 154 M350 58L254 154 M240 278V188" stroke="#087c72" stroke-width="3" marker-end="url(#head1)"/>
+<g fill="#087c72"><circle cx="130" cy="58" r="7"/><circle cx="350" cy="58" r="7"/></g>
+<text x="24" y="64">B1 左前</text><text x="372" y="64">B0 右前</text><text x="57" y="175">100 cm</text><text x="262" y="173">操作中心</text><text x="158" y="268">50 cm</text><text x="273" y="268">50 cm</text><circle cx="240" cy="168" r="9" fill="#d38d42"/><circle cx="240" cy="278" r="7" fill="#244554"/><text x="240" y="305" text-anchor="middle">主机 A</text>
+{% else %}
+<path d="M105,221H325V111" stroke="#a2bab7" stroke-dasharray="4 4" fill="none"/>
+<path d="M105 221H197 M325 111L228 208" stroke="#087c72" stroke-width="3" marker-end="url(#head2)"/>
+<circle cx="105" cy="221" r="7"/><circle cx="215" cy="221" r="9" fill="#d38d42"/><circle cx="325" cy="111" r="7" fill="#087c72"/>
+<text x="42" y="226">主机 A</text><text x="325" y="85" text-anchor="middle">B2 前上</text><text x="344" y="174">50 cm</text><text x="215" y="255" text-anchor="middle">操作中心</text><text x="136" y="205">50 cm</text><text x="214" y="296" text-anchor="middle">主机向前 100 cm，再升高 50 cm</text>
+{% endif %}</g></svg>{% endfor %}
+</div>

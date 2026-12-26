@@ -1,0 +1,78 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>头戴相机一直在动，怎样对齐固定副机？｜FlowLab Head01</title>
+<style>
+:root{--ink:#112f39;--teal:#006e61;--dim:#48636c;--line:#cfdbd9;--back:#f4f6f3}
+*{box-sizing:border-box}html{scroll-padding-top:12px}body{margin:0;color:var(--ink);background:var(--back);font:16px/1.78 "Microsoft YaHei UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer{width:min(1160px,100%);margin:auto;padding:0 33px}header,nav,.links,.controls,.switch{display:flex;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;padding-top:19px;padding-bottom:17px}header strong,.over{font:700 15px/1.5 Consolas,"Microsoft YaHei";letter-spacing:1.2px}
+nav{gap:21px;font-size:14px}a{color:var(--teal);text-underline-offset:4px}nav a{text-decoration:none}a:hover{text-decoration:underline}
+section{border-top:1px solid #aebfbe;padding:34px 0}#top{border-top:2px solid var(--ink)}h1,h2,h3,p{margin:0 0 13px}
+h1,h2,h3{line-height:1.4;letter-spacing:-.65px}h1{font-size:clamp(29px,4vw,46px)}h2{font-size:clamp(23px,3.4vw,32px)}h3{font-size:20px;margin-top:24px}
+.over{color:var(--teal);margin-bottom:10px}.intro{font-size:19px;max-width:1020px}.note,figcaption,footer{font-size:14px;color:var(--dim)}
+strong,b{color:#004f48}.metrics,.col2{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.metrics{padding:12px 0 14px}
+.metrics div{background:#e1ede7;border-top:3px solid #2b8276;padding:12px 18px 14px;border-radius:4px}
+.metrics b{font-size:31px;line-height:1.3;display:block;margin-top:3px}.metrics small{display:block;color:var(--dim);font-size:14px}
+.col2{grid-template-columns:1fr 1fr}.col2 figure{margin:0}.col2 img{width:100%;display:block;border-radius:6px;margin:0 0 10px}
+.notice{background:#e0efeb;border-left:4px solid #178375;padding:16px 20px;margin:18px 0;border-radius:0 5px 5px 0}.amber{background:#fff0d9;border-color:#ae6622}
+.media{border:1px solid #183b46;background:#071520;border-radius:10px;overflow:hidden;margin-top:16px}.switch{background:#0f2834;gap:7px;padding:10px 15px}
+.switch button{background:transparent;color:#bbd2db;border-color:#436372}.switch [aria-pressed=true]{background:#d1f0e5;color:#0e3c39;border-color:#d1f0e5;font-weight:700}
+.switch a{color:#a9edda;margin-left:auto;font-size:14px;white-space:nowrap}.controls,.links{gap:8px;margin:13px 0}
+button{font:inherit;border:1px solid #adbfbd;color:var(--ink);border-radius:6px;padding:7px 13px;cursor:pointer;font-size:14px;background:#fff}
+button:hover,button:focus-visible{border-color:var(--teal);box-shadow:0 0 0 2px #1f817537}
+video{background:#071520;display:block;width:100%;aspect-ratio:16/9}
+.wrap{overflow:auto;border:1px solid var(--line);background:white;border-radius:7px;margin:15px 0 12px}
+table{font-size:15px;width:100%;white-space:nowrap;border-collapse:collapse}td,th{padding:10px 14px;text-align:right;border-bottom:1px solid #e1e8e6}td:first-child,th:first-child{text-align:left}th{background:#173944;color:#fff;font-weight:500}
+tr:last-child td{border-bottom:none}tr.pick{background:#d6f0e6;color:#00554d;font-weight:700}
+ol{padding-left:22px}li{padding:4px 0}details{background:white;border-radius:7px;border:1px solid var(--line);padding:14px 18px;margin:14px 0}summary{cursor:pointer;color:var(--teal);font-weight:700}details[open] summary{margin-bottom:12px}
+code{font-size:15px;font-family:Consolas,monospace;background:#edf3ef;padding:1px 5px;border-radius:3px}footer{padding-top:17px;padding-bottom:38px;border-top:1px solid var(--line)}
+#desc{font-size:15px;background:#e5ece9;border-radius:5px;padding:10px 14px;margin:10px 0}
+@media(max-width:750px){header,main,footer{padding-left:16px;padding-right:16px}header{gap:12px}nav{gap:14px}.intro{font-size:17px}
+section{padding:23px 0}.metrics{gap:6px}.metrics div{padding:8px 7px}.metrics div,.metrics small{font-size:12px}.metrics b{font-size:clamp(16px,4.3vw,22px)}.col2{grid-template-columns:1fr}.switch{padding:7px;gap:5px}.switch button,button{font-size:13px;padding:6px 8px}.switch a{font-size:12px}.controls{gap:6px}th,td{font-size:14px;padding:9px 11px}}
+@media print{.media,button,nav,#desc,.controls{display:none}section{padding:16px 0}.wrap{overflow:visible}.wrap,.col2{break-inside:avoid}th,td{color:#111;font-size:11px;padding:5px}body{font-size:12px}}
+</style></head><body>
+<header><strong>FLOWLAB　/　HEAD 01　·　2026.12.22</strong><nav><a href="#video">看实测</a><a href="#setup">怎样标定</a><a href="#data">精度与失效</a><a href="#hands">手部效果</a><a href="#field">真人试拍</a></nav></header>
+<main><section id="top"><div class="over">UE 5.9　/　双机研究　·　主机移动，副机固定</div>
+<h1>头戴相机一直在动，怎样对齐固定副机？</h1>
+<p class="intro"><b>只在开拍前标定安装关系，拍摄中逐帧追踪镜头的位置和方向。</b>让头戴主机看固定环境标记，让固定副机看头戴支架上的标记。两台相机可以各看一组标记，也不用人手量出相机夹角。</p>
+<div class="metrics"><div>直接定位<b>449 / 480 帧</b><small>另有 5 帧插值，26 帧退出融合</small></div><div>操作区空间误差中位数<b>2.78 mm</b><small>同一批 454 帧，首帧固定为 171.0 mm</small></div><div>换弹指尖达标率<b>42.0% → 66.0%</b><small>单机对比动态双机，2,520 个指尖</small></div></div>
+<p class="note">独立 UE 5.9 游戏进程，4K、60 帧/秒。两条既有换弹加一次转头与遮挡压力测试。空间误差以镜头前方 50 厘米处的五个测试点计算，不能直接当作手指误差或真人精度。当前为离线研究。</p>
+<div class="media" id="video"><div class="switch"><button data-film="Spatial" aria-pressed="true">空间标定演示</button><button data-film="Hands" aria-pressed="false">手部四格回放</button><a href="Clips/Spatial.mp4" id="open">打开原片 ↗</a></div>
+<video id="v" preload="metadata" playsinline controls src="Clips/Spatial.mp4" poster="Proof/Spatial-Pistol20.jpg"></video></div>
+<div class="controls"><button data-frame="0">从头播放</button><button data-frame="284">只看环境</button><button data-frame="332">只看头戴</button><button data-frame="359">短时插值</button><button data-frame="396">快速转头</button><button data-frame="437">丢失定位</button><button data-frame="449">重新捕获</button></div>
+<div id="desc">红线沿用开头的相机关系，绿线随头部更新，白圈是 UE 实际镜头指向的参考点。用上方按钮切换两部视频，保留同一时刻。</div>
+<p class="note">两片均先播放 8 秒原速，再完整播放四分之一速。按钮定位到慢放，帧号从 0 起。空间演示右侧放大了副机局部，四格片保留两台相机的全部画幅。<a href="Clips/Spatial.mp4">空间演示</a> · <a href="Clips/Hands.mp4">4K 四格片</a> · <a href="Report.md">技术报告</a></p></section>
+<section id="setup"><div class="over">01　/　安装与自动求解</div><h2>两个固定关系，合起来就能追踪头戴镜头</h2>
+<div class="col2"><figure><img src="Proof/Room.jpg" alt="主机拍到的环境板和双手"><figcaption><b>A 看环境。</b>8 个已知位置的方码固定在操作区外围，手和道具可以挡住一部分。画面中的码边长为 11 厘米。</figcaption></figure><figure><img src="Proof/Crown.jpg" alt="从固定副机放大看相机上方的三面标记支架"><figcaption><b>B 看相机。</b>模拟头戴相机上方装一块三面折板，每面一个 6.4 厘米方码。两翼向后折 48°。图为固定副机局部。</figcaption></figure></div>
+<ol><li><b>设置一次镜头参数。</b>用实际分辨率与焦段分别标定两台镜头。本次使用 UE 已知的 110° 水平视野，无镜头畸变。固定副机沿用上轮左前方布局，镜头同时拍到头戴支架和双手。</li>
+<li><b>开拍前转头、点头、侧倾和前后移动。</b>程序自动寻找两边都能可靠识别的同步姿态。4K 下 36 对初始化图中用了 33 对，联合估计“头戴标记到主机镜头”和“环境标记到固定副机”两项固定关系。程序不需要预先知道这两项数值。</li>
+<li><b>拍摄中每帧计算两次。</b>主机由环境标记算出自己相对房间的位置，副机由支架标记算出主机镜头在哪里。两者一致时优先用分布较宽的环境标记。只有一路可用时由它定位，明显冲突时停止双机融合。</li>
+<li><b>把副机观察到的手变换到该帧的主机坐标。</b>镜头随头转动，手可以留在原处。只有两路空间与时间对应可靠，才将它们一起送入手部求解器。</li></ol>
+<div class="notice"><b>拍摄期间可以不在墙上留码吗？</b>可以在初始化后单靠副机追踪头戴支架，但双手会挡住它。两条普通换弹里，这条路线有 239 / 252 帧可以定位，空间误差中位数 5.57 mm。两路互补后有 250 帧直接定位，另有 1 帧插值、1 帧拒绝融合。纯头戴路线是从同一批视频只取副机标记计算的对照。</div>
+<details><summary>坐标关系与标定程序</summary>
+<p>以固定副机 B 为统一坐标系。记 A 为主机，W 为环境标记坐标，H 为头戴折板坐标。箭头左侧是目标坐标系。主机读到 <code>U = A ← W</code>，副机读到 <code>V = B ← H</code>。两项固定量为 <code>X = H ← A</code> 与 <code>Y = B ← W</code>。</p>
+<p>同步采集多个姿态，求解 <code>V X = Y U⁻¹</code>。每一帧的主机到副机变换因此有两种算法，即 <code>V(t) X</code> 和 <code>Y U(t)⁻¹</code>。先用 <a href="https://docs.opencv.org/4.13.0/db/da9/tutorial_aruco_board_detection.html">OpenCV 多标记板与 PnP</a> 从角点估计 U、V，再使用 <a href="https://docs.opencv.org/4.13.0/d9/d0c/group__calib3d.html">机器人世界与手眼标定</a> 初始化，按 B 图中头戴标记的角点残差做稳健最小二乘优化。UE 相机位姿只在评分和演示时读取。</p>
+<p>需要事先知道方码大小及每块板内各码的相对位置。板固定在房间什么位置、朝哪边，支架相对镜头装偏了多少，都由画面估计。36 对初始化图是不同静止姿态，未模拟真人在 0.6 秒内快速完成这些动作。</p>
+</details></section>
+<section id="data"><div class="over">02　/　相机误差</div><h2>固定第一帧会产生多大偏差？</h2>
+<p>主机做平移、转头、俯仰与侧倾。压力段最大转角 63.5°，光心离起点最远 18.5 厘米，峰值角速度约 204°/秒。固定副机保持不动。每帧比较同一组空间点在副机坐标下的位置。</p>
+<div class="wrap"><table><thead><tr><th>拍摄时使用的信息</th><th>有效帧 / 480</th><th>光心中位</th><th>朝向中位</th><th>操作区中位</th><th>操作区 P90</th><th>小于 10 mm</th></tr></thead><tbody>
+{% for r in poses %}<tr class="{{r.cls}}"><td>{{r.name}}</td><td>{{r.n}}</td><td>{{r.origin}}</td><td>{{r.angle}}</td><td>{{r.probe}}</td><td>{{r.p90}}</td><td>{{r.ok}} / 480</td></tr>{% endfor %}
+</tbody></table></div>
+<p class="note">位置单位为 mm，角度单位为 °。在镜头前方 50 cm 取中心和上下左右各偏 10 cm 的五个点，先算每帧三维均方根误差，再统计有效帧。P90 为第 90 百分位。最后一列把缺失算失败。单面与三面均使用完整支架做初始化，区别在拍摄期间允许读哪些码。</p>
+<p><b>单个平面码偶尔会把方向算错。</b>只看头戴支架正面一个码，最坏朝向误差达 28.5°。三面折板要求至少两面同时读到，最大朝向误差为 4.0°。双路互补后，最大为 1.44°。在全部 480 帧里，319 帧可双路比对，其中 3 帧冲突，另外 70 帧只靠环境，63 帧只靠头戴。</p>
+<h3>实际丢失与恢复</h3>
+<div class="wrap"><table><thead><tr><th>转头压力段帧号</th><th>UE 中的干扰</th><th>程序实际行为</th></tr></thead><tbody>
+<tr><td>25–47</td><td>关闭头戴标记</td><td>23 帧均由环境定位</td></tr>
+<tr><td>68–93</td><td>关闭环境标记</td><td>26 帧均由头戴支架定位</td></tr>
+<tr><td>106–109</td><td>同时关闭两组，持续 4 帧</td><td>离线使用前后观测插值，明确标为推算</td></tr>
+<tr><td>179–196</td><td>同时关闭两组，持续 18 帧</td><td>0.30 秒只用主机，第 197 帧重新定位</td></tr>
+<tr><td>200–204</td><td>标记已开启，画面证据仍不足</td><td>再次退出双机，第 205 帧恢复</td></tr>
+</tbody></table></div>
+<p>故障通过 UE 渲染开关控制，另有手、道具自然遮挡。压力段共 228 帧，199 帧直接定位，4 帧插值，25 帧退出。普通手枪片第 86 帧也因两路冲突退出。<a href="Checks/camera-3840.csv">查看逐帧原因</a></p>
+<div class="notice amber"><b>支架松动比整组码消失更难察觉。</b>离线模拟安装朝向偏 2°，头戴标记单路的操作区误差中位数从 5.57 增至 19.00 mm，319 个可交叉检查帧中只拦下了 4 个。即使标记一直在画面里，相机与支架之间也不能发生滑动。</div>
+<details><summary>分辨率、校时和初始化姿态数量试验</summary>
+<p>将本批 4K 画面缩到 1080p，重新识别和标定。混合方案可用 455 / 480 帧，操作区误差中位数 7.47 mm，P90 为 8.64 mm。这里没有模拟真实手机的曝光、滚动快门或运动模糊。</p>
+<p>在 60 帧/秒下，把已求出的相机位姿错用前后相邻一帧，操作区误差中位数上升到 12.26–12.81 mm。另在初始化已同步的前提下，比较两路标记独立估计的镜头运动，搜索前后各 8 帧。对 3 段分别注入 0、±1、±2、±4 帧的整帧偏移，21 次均找回。未验证真实硬件时钟漂移、亚帧偏差或静止时校时。</p>
+<p>从 33 组有效初始化图随机抽 8、16、24 组，各抽 20 次。两条换弹上只用环境码定位，各次操作区误差中位数再取中位数，依次为 5.23、3.52、3.16 mm。使用全部 33 组一次为 2.53 mm。样本重复使用，不能据此确定最低所需帧数。</p>
+<p><a href="Checks/spatial.json">完整空间结果</a> · <a href="Checks/sensitivity.json">错时与支架偏移</a> · <a href="Checks/camera-1920.csv">1080p 数据</a></p>
+</details></section>

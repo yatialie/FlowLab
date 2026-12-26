@@ -1,0 +1,54 @@
+<section id="hands"><div class="over">03　/　手部还原</div><h2>相机能追踪，手指也能更准吗？</h2>
+<p>这两条换弹上，直接加入副机使指尖达标率从 <b>{{ah}} 降到 {{dh}}</b>。两组使用同一个自动估计的镜头参数，差别是手部解算时是否加入副机。额外给一个准确距离后重新离线求解，达标率为 {{kh}}。距离有影响，视角遮挡和手部识别误差仍在。</p>
+<div class="wrap"><table><thead><tr><th>输入与处理</th><th>步枪 / 1,320</th><th>手枪 / 1,200</th><th>合计 / 2,520</th><th>主机受挡 / 893</th><th>转头 / 2,280</th></tr></thead><tbody>{% for r in hands %}<tr class="{{r.cls}}"><td>{{r.name}}</td><td>{{r.rifle}}</td><td>{{r.pistol}}</td><td>{{r.total}}</td><td>{{r.occ}}</td><td>{{r.turn}}</td></tr>{% endfor %}</tbody></table></div>
+<p class="note">前五行经过 UE 回放与骨骼回读。首行只给 A，统一设水平视野 90° 做独立单机参考。其后各行共用从两段视频的背景估得的镜头参数。B 手部独立求解后另做坐标变换。最后一行使用真实首帧机距做离线对照，未作为纯视频结果或四格片输入。</p>
+<p>指尖相对同侧手腕的三维误差严格小于 20 mm 才达标，缺失计失败。模板没有独立指尖骨，使用固定末节长度估算。受挡组只判定主机画内的道具遮挡，不能据此判断指尖一定可见。压力段重复了步枪动作，单列统计。</p>
+<div class="notice amber">两段换弹中，相同镜头参数下加入副机新增 {{gain}} 个达标指尖，同时失去 {{loss}} 个。共有 {{shared}} 个有效单手帧上的腕部位置误差中位数从 {{aw}} mm 变为 {{dw}} mm。快速转头时，第 197–204 帧因无法定位而退回主机手部解算，第 205 帧恢复。</div>
+<div class="controls"><button data-hand="12">看步枪</button><button data-hand="152">看手枪</button><button data-hand="{{lossFrame}}">看退步帧</button><button data-hand="451">看单路回退</button><button data-hand="457">看恢复</button></div>
+<p class="note"><a href="Checks/hand-frames.csv">逐帧左右手和指尖</a> · <a href="Checks/hands.json">UE 手部评分</a> · <a href="Checks/summary.json">尺度与对时</a></p>
+</section>
+<section id="method"><div class="over">04　/　怎么实现与使用</div><h2>只给两段视频，程序实际做了什么</h2>
+<ol><li><b>先匹配静止背景。</b>从固定副机提取时间中值背景，排除变化明显的区域。匹配书、柜角、桌边等自然特征。两机只拍到同一双手，不能保证形成足够的背景地图。</li>
+<li><b>估计镜头和轨迹。</b>通过多帧对应点估算每台相机各自的焦距，在同一三维地图中联合优化相机和背景点。逐帧检查匹配数量、分布和误差，证据不足时不输出定位。这里假定主点在画面中央、方形像素、针孔无畸变、镜头固定焦段。</li>
+<li><b>从手的运动估计时间差。</b>在前后各 10 帧内搜索最一致的对应关系。对三段重复注入 0、±1、±2、±4 帧共 21 次，均找回整帧偏移。测试在已检测的观测上做移位，未证明长片漂移或亚帧同步可靠。</li>
+<li><b>最后尝试推算真实尺度。</b>从预训练手部模型的手腕和掌指关节深度获得估计值。这个值会受手型、视角、遮挡与模型偏差影响。上面的红线保留这一步造成的实际误差。</li></ol>
+<details><summary>为什么背景匹配很好，仍然量不准厘米？</summary><p>透视投影只用到三维坐标的比值。把两机平移和场景中所有点同时乘以正数，这些比值不变。<a href="https://docs.opencv.org/4.13.0/d9/d0c/group__calib3d.html">OpenCV 双视图位姿恢复说明</a>也给出相同限制。<a href="https://openaccess.thecvf.com/content_cvpr_2016/papers/Schonberger_Structure-From-Motion_Revisited_CVPR_2016_paper.pdf">多视图重建</a>可以把不同帧联系起来，但仍需要真实长度或其他尺度线索来确定整个模型有多大。</p>
+<p>当前程序用首个可定位帧的真实镜头间距做额外对照，只改变整条轨迹的统一比例，没有根据答案修正朝向、角度、平移方向或帧号。使用同一条轨迹的目的是分离尺度因素。实拍中从外壳边缘量得的距离未必就是镜头光心距离。</p></details>
+<details><summary>对时成功是否能证明两段视频拍的是同一次动作？</summary><p>不能。特意把两条不同换弹错配时，一致性明显变差。但转头压力段复用步枪动作，拿另一段步枪副机画面的手部观测配对，也得到了很低的误差。重复动作是误配风险，需要单独检查录像是否属于同次表演。</p></details>
+<h3>给实拍的建议</h3><p>如果坚持只用两段视频，副机优先放在能拍到双手和共同背景的侧后方，保留有远近层次的固定物体。避免只有白墙、暗场、反光表面或两机相向拍摄。使用固定画幅和焦段，尽量避免电子防抖引起的动态裁切。无标记模式适合先估相机相对运动，缺少可靠尺度时应保留单机手部输出和不确定提示。</p>
+<p>如果要求厘米级绝对空间精度，可另试开拍时量一次两镜头光心间距。这个方案仍然无需贴码，但已经多用了一项视频之外的数据。实机测量误差、运动模糊、滚动快门、镜头畸变和长片需另行验证。</p>
+<p class="note">本轮为 UE 5.9 离线研究。没有接入桌面版，没有在用户的其他游戏中部署。上轮 <a href="../NightShift-Head01/Review.html">有标记 Head01</a> 的机位和图像条件不同，不能直接用两轮分数相减。</p></section>
+</main><footer>FlowLab　·　Dual03 / Head02　<a href="Report.md">技术记录</a>　<a href="Checks/spatial.json">空间数据</a>　<a href="Checks/summary.json">补充实验</a>　<a href="#top">返回页首 ↑</a></footer>
+<script>
+const data={{gallery|tojson}},v=document.querySelector('#v'),desc=document.querySelector('#desc'),modes=[...document.querySelectorAll('[data-film]')];
+let film='Spatial',ticket=0;
+const tips={Spatial:'红线是只用视频估距的结果，绿线是额外给出一次真实机距的对照。画面彩点仅用于审片。',Hands:'上排为两段原片，下排左侧只用 A 手部观测，右侧加入 B。两边共用相同的自动估计焦距。'};
+const marks={12:'步枪第 12 帧，左右画面同色点来自背景自然特征。',152:'手枪第 20 帧，两台镜头的水平视野不同。',396:'转头第 144 帧，手部大面积出画。',451:'转头第 199 帧，未定位，双机融合暂停。',457:'转头第 205 帧，重新定位。',{{lossFrame}}:'{{lossLabel}}'};
+function show(next,at,play=false,frame){
+ const id=++ticket;v.pause();
+ if(film!==next){
+  film=next;v.poster='Proof/'+film+'-Room12.jpg';document.querySelector('#open').href='Clips/'+film+'.mp4';
+  v.src='Clips/'+film+'.mp4';modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.film===film)));
+ }
+ desc.textContent=marks[frame]||tips[film];
+ function seek(){if(id!==ticket)return;v.currentTime=Math.min(39.99,at);if(play)v.play().catch(()=>{})}
+ if(v.readyState>=1)seek();else v.addEventListener('loadedmetadata',seek,{once:true})
+}
+modes.forEach(b=>b.addEventListener('click',()=>show(b.dataset.film,v.currentTime,!v.paused)));
+document.querySelectorAll('[data-frame]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.frame;show(i?film:'Spatial',i?(480+4*i+.5)/60:0,!i,i)}));
+document.querySelectorAll('[data-hand]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.hand;show('Hands',(480+4*i+.5)/60,false,i);document.getElementById('video').scrollIntoView({block:'start'})}));
+v.addEventListener('play',()=>desc.textContent=tips[film]);
+const views=[...document.querySelectorAll('[data-view]')];
+views.forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.view;views.forEach(z=>z.setAttribute('aria-pressed',String(z===b)));document.getElementById('a').src='Proof/'+k+'-A.jpg';document.getElementById('b').src='Proof/'+k+'-B.jpg';document.getElementById('galleryText').textContent=data.find(z=>z.key===k).desc}));
+const probe={{probe|tojson}},knob=document.getElementById('factor');
+function refresh(){
+ const s=+knob.value;
+ document.getElementById('factorValue').textContent=s.toFixed(2);
+ document.getElementById('length').textContent=(s*probe.baseline).toFixed(2)+' cm';
+ document.getElementById('depth').textContent=(s*probe.depth).toFixed(2)+' cm';
+ const pixel=q=>[probe.f*(q*probe.x)/(q*probe.z),probe.f*(q*probe.y)/(q*probe.z)];
+ const a=pixel(s),b=pixel(1);
+ document.getElementById('pixel').textContent=Math.hypot(a[0]-b[0],a[1]-b[1]).toFixed(6)+' px'
+}
+knob.addEventListener('input',refresh);refresh()
+</script></body></html>
