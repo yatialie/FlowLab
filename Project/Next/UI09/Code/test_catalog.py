@@ -518,6 +518,43 @@ class Discovery(unittest.TestCase):
         with patch.object(Path, "lstat", junction):
             self.assertEqual(self.snapshot()["jobs"], [])
 
+    def test_anonymous_report_does_not_create_a_requirement(self):
+        key = "ab"*16
+        base = f"Results/Interaction01/Published/{key}"
+        text = "参考作业，尚未验证。".encode()
+        self.write(base + "/review.md", text)
+        doc = dict(schema="Interaction01.1", id=key, status="failed", mode="hands",
+                   files={"review.md": dict(sha256=hashlib.sha256(text).hexdigest(), bytes=len(text))})
+        self.write(base + "/manifest.json", doc)
+        self.write(base + "/unknown.mp4")
+        self.write("Results/Interaction01/Published/not-a-job/manifest.json", doc)
+        first = self.snapshot()
+        self.assertFalse(first["requirements"])
+        job, = first["jobs"]
+        self.assertEqual((job["id"], job["statusLabel"]), ("interaction01-" + key, "失败"))
+        item, = job["evidence"]
+        self.assertTrue(item["reference"])
+        self.assertEqual(item["path"], base + "/review.md")
+        self.write(base + "/review.md", b"x"*len(text))
+        invalid = self.snapshot()
+        self.assertEqual(invalid["jobs"], [])
+        self.assertTrue(invalid.get("warnings"))
+
+    def test_published_manifest_rejects_extra_paths_in_isolation(self):
+        self.write("Results/UI09/Imports/morning.json", dict(requirements=[
+            requirement("morning-01", action("morning-01-01"))]))
+        for i, extra in enumerate(({"url": "file:///test"}, {"path": "elsewhere"},
+                                   {"files": {"../input.mp4": {}}}, {"id": "wrong"},
+                                   {"mode": []}, {"status": ["failed"]}, {"files": []})):
+            key = f"{i:032x}"
+            doc = dict(schema="Interaction01.1", id=key, status="failed", files={"review.md": {}})
+            self.write(f"Results/Interaction01/Published/{key}/manifest.json", {**doc, **extra})
+        state = self.snapshot()
+        self.assertEqual(len(state["requirements"]), 1)
+        self.assertEqual(state["jobs"], [])
+        self.assertTrue(state["warnings"])
+        self.assertNotIn("elsewhere", str(state))
+
 
 if __name__ == "__main__":
     unittest.main()

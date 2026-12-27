@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>FlowLab · 交互动画审片</title>
+  <style>@@CSS@@</style>
+</head>
+<body>
+<main>
+  <header>
+    <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M2 8.4 5.4 3H29l-3.4 5.4H2Zm2 4H23l-3.5 5.4H10L4 27H.6V17.7Z"/></svg>
+    <b>FlowLab</b><h1>交互动画审片</h1><strong id="result"></strong>
+    <a id="demo" target="_blank" rel="noopener" hidden>交互实录 · 独立时钟 ↗</a>
+  </header>
+  <nav id="progress" aria-label="批处理进度"></nav>
+  <section id="message" role="status"></section>
+  <section id="studio" aria-label="同帧审片">
+    <div id="panes">
+      <article><div class="label">原片<select id="camera" aria-label="原片机位"></select><small id="clock"></small></div>
+        <canvas id="left" aria-label="原片画面"></canvas></article>
+      <article id="replay"><div class="label">独立 UE 回放<small>原时钟</small></div>
+        <canvas id="right" aria-label="独立 UE 画面"></canvas></article>
+      <article id="absent" hidden><h2>未生成可核对的 UE 回放</h2><p>保留原片和已验证的阶段结果。</p></article>
+    </div>
+    <div id="loading">正在对齐画面…</div>
+    <div id="warning" role="alert" hidden><span></span><button id="retry">重试</button></div>
+    <fieldset id="transport" disabled>
+      <input id="seek" type="range" min="0" value="0" aria-label="时间轴">
+      <div class="buttons">
+        <button id="home" title="首帧 · Home">首帧</button>
+        <button id="prev" title="上一帧 · ←">上一帧</button>
+        <button id="play" title="播放或暂停 · 空格">播放</button>
+        <button id="next" title="下一帧 · →">下一帧</button>
+        <label>F <input id="frame" aria-label="帧号" type="number" min="0" value="0"></label><span id="last"></span>
+        <output id="time"></output><span id="status"></span>
+        <button id="loop" aria-pressed="false">循环</button>
+        <select id="speed" aria-label="速度"><option value="1">1 ×</option><option value=".5">0.5 ×</option><option value=".25">0.25 ×</option></select>
+        <button id="full">全屏</button>
+      </div>
+      <div id="evidence"></div>
+      <div class="buttons events">
+        <span>证据变化</span><button id="prior">上一处</button><select id="marks" aria-label="阶段与缺失定位"></select><button id="after">下一处</button>
+      </div>
+    </fieldset>
+  </section>
+  <footer><span>空格播放 / 暂停　← → 逐帧</span><span id="downloads"></span><details><summary>本批产物</summary><div id="files"></div></details></footer>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>@@JS@@</script>
+</body>
+</html>

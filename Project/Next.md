@@ -4,6 +4,7 @@
 
 | 目标 | 入口 | 适合的检查 |
 |---|---|---|
+| 通用交互动画 · 未发布交接 | [Interaction01](Next/Interaction01/README.md) · [交接边界](Next/Interaction01/CHECKPOINT.md) · [任务契约](Next/Interaction01/Pipeline/Contract.md) | 新题仍未通过；以遮挡恢复、稳定接管为独立复测重点 |
 | Windows 安装版 | [安装器](../Tools/Package/README.md) · [UI08 快速动捕](Next/UI08/README.md) | 新目录验证联网与缓存安装、CPU 识别、回放与三类导出 |
 | 动画工作台 · 完整开发版 | [UI09 使用说明](Next/UI09/README.md) · [本机接口](Next/UI09/API.md) · [桌面入口](../Tools/Desktop/UI09/host.js) | 从 [01](../01_FlowHMR.cmd) 顶部进入。核对需求、动作、任务关联、同步审片、版本与验收。用[宿主检查](Next/UI09/Code/host.cjs)在独立目录验证三种动捕模式往返。 |
 | 桌面启动、历史与导出 | [启动器](../Tools/LaunchFlowLab.py) · [桌面扩展](../Tools/Desktop/sitecustomize.py) · [UI01](Next/UI01/README.md) | [后端检查](../Tools/Desktop/UI01/check_backend.py) 检查任务隔离、时间轴、骨架和已完成的导出 |

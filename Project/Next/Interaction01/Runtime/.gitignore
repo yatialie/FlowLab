@@ -1,0 +1,13 @@
+!.gitignore
+!InteractionLab.uproject
+!Source/*.cs
+!Source/InteractionLab/*.cs
+!Source/InteractionLab/*.h
+!Source/InteractionLab/*.cpp
+!Config/DefaultEngine.ini
+!Config/DefaultInput.ini
+!Code/*.ps1
+!Code/*.py
+!Play.cmd
+!Replay.cmd
+!README.md

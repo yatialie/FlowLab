@@ -18,3 +18,7 @@
 默认记录位于 `C:\FlowLab\Results\UI09\state.json`，备用副本为同目录的 `state.bak.json`。任务和证据从本机目录读取，移动原件可能使链接失效。多个窗口同时编辑时，如提示记录已变化，请保留自己的输入并刷新核对。
 
 [模块索引](../../Next.md) · [本机接口](API.md) · [目录约定](Catalog.md) · [宿主检查](Code/host.cjs)
+
+## Interaction01 匿名证据（未发布研发快照）
+
+工作台仅从本机明确获准的发布区发现匿名资料，不扫描盲测、私有原片和工作区，不自动形成成品验收。详见 [发布契约及验证](../Interaction01/Desk/README.md)。

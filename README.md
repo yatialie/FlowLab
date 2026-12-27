@@ -54,3 +54,7 @@ python -B Project/Tools/check_repo.py
 FlowLab 自有代码和文档采用 [MIT](LICENSE)。FlowHMR 相关文件保留 [Apache-2.0](FlowHMR/LICENSE)，其余组件和资产见[第三方说明](THIRD_PARTY_NOTICES.md)。模型权重、个人录像、角色、UE Content 和运行结果不随本次源码分发。历史文档中的本机路径用于定位开发资料。
 
 反馈问题时请注明源码标签或安装版号、操作系统、输入类型、复现步骤、预期及实际结果。请先隐去用户名、任务编号和凭据，避免附上私人录制与未获授权的模型。
+
+## 未发布研发交接
+
+[Interaction01 技术快照](Project/Next/Interaction01/CHECKPOINT.md) 记录通用交互原型、失败边界和候选路线。需要完整开发环境；不属于快速安装版新增功能。

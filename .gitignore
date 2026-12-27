@@ -244,3 +244,8 @@
 *.dmp
 *.onnx*
 *.spp
+
+# Interaction01 source-only handoff: no private evaluation or game-source harness.
+/Project/Next/Interaction01/Blind/
+/Project/Next/Interaction01/Source/
+!/Project/Next/Interaction01/Launch.cmd

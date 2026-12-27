@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline' 'unsafe-eval'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>FlowLab · 交互动画</title>
+  <style>@@CSS@@</style>
+</head>
+<body>
+<header>
+  <svg class="logo" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 8.4 5.4 3H29l-3.4 5.4H2Zm2 4H23l-3.5 5.4H10L4 27H.6V17.7Z"/></svg>
+  <b>FlowLab</b><h1>交互动画</h1>
+  <span class="space"></span>
+  <button id="overview" class="subtle">审片总览</button>
+  <button id="register" class="subtle">结果录入</button>
+  <button id="calibrate" class="subtle">双机标定</button>
+  <button id="import"><svg viewBox="0 0 20 20"><path d="M3 4h5l2 2h7v10H3zm7 4v6m-2-2 2 2 2-2"/></svg>导入任务 JSON</button>
+</header>
+<div id="error" role="alert" hidden></div>
+<main>
+  <section class="capture">
+    <div class="bar">
+      <h2>输入视频</h2>
+      <div class="switch"><button id="mono" aria-pressed="true">单机</button><button id="stereo" aria-pressed="false">标定双机</button></div>
+      <span class="space"></span>
+      <button id="pick">选择 MP4</button>
+    </div>
+    <div class="bar videoName">
+      <div class="switch" id="cameras" hidden><button data-index="0" aria-pressed="true">机位 1</button><button data-index="1">机位 2</button></div>
+      <strong id="file">尚未选择视频</strong><small id="info"></small>
+    </div>
+    <div id="preview">
+      <button id="pickEmpty">
+        <svg viewBox="0 0 36 36"><path d="M5 13V5h8m10 0h8v8m0 10v8h-8m-10 0H5v-8M18 11v14m-7-7h14"/></svg>
+        <b>选择本机 MP4</b>
+        <small>在首帧拖出矩形，框住要跟踪的道具</small>
+      </button>
+      <canvas id="frame" aria-label="首帧框选道具" hidden></canvas>
+    </div>
+    <div id="roiRow" class="bar">
+      <h3>首帧框选</h3>
+      <label>X<input type="number" min="0" step="1" aria-label="矩形 X"></label>
+      <label>Y<input type="number" min="0" step="1" aria-label="矩形 Y"></label>
+      <label>宽<input type="number" min="6" step="1" aria-label="矩形宽度"></label>
+      <label>高<input type="number" min="6" step="1" aria-label="矩形高度"></label>
+      <small>像素</small><button id="reset" class="subtle">清除</button>
+    </div>
+    <div class="calibration">
+      <div class="bar"><h3>相机标定</h3><small id="cameraHelp"></small></div>
+      <div class="bar">
+        <label>水平视场角 °<input id="fov" type="number" min="10" max="155" step="any" placeholder="自动估计"></label>
+        <label class="grow">固定相机位姿 · UE 厘米与四元数<input id="pose" placeholder="X, Y, Z, qx, qy, qz, qw" autocomplete="off"></label>
+      </div>
+    </div>
+  </section>
+  <aside>
+    <section id="source">
+      <div class="bar"><h2>视频中的道具</h2><span class="space"></span><small>单位 cm</small></div>
+      <div class="switch shape"><button data-shape="box" aria-pressed="true">长方体</button><button data-shape="cylinder">圆柱体</button></div>
+      <div class="dims"></div>
+      <p>填完整尺寸。使用估计值时，空间尺度也会有误差。</p>
+    </section>
+    <section id="target">
+      <div class="bar"><h2>目标道具</h2><span class="space"></span><label class="tick"><input id="same" type="checkbox" checked>沿用源形状与尺寸</label></div>
+      <div class="switch shape"><button data-shape="box" aria-pressed="true">长方体</button><button data-shape="cylinder">圆柱体</button></div>
+      <div class="dims"></div>
+      <div id="colors" class="bar">
+        <label>颜色<input type="color" id="color" value="#75b8ae"></label>
+        <label>R<input type="number" min="0" max="255" step="1"></label>
+        <label>G<input type="number" min="0" max="255" step="1"></label>
+        <label>B<input type="number" min="0" max="255" step="1"></label>
+      </div>
+    </section>
+    <section class="finish">
+      <div class="bar">
+        <label class="grow">视觉版本<select id="edition"><option value="Vision2" selected>Vision2 · 试验</option><option value="Vision">Vision · 原版</option></select></label>
+        <label class="grow">运行至<select id="stage" aria-label="运行至"><option value="transfer">动画适配</option><option value="ue">UE 原时钟回放</option></select></label>
+      </div>
+      <p id="hint"></p>
+      <p id="notice">诊断轨迹需人工复核，不能直接作为成品验收。</p>
+    </section>
+  </aside>
+</main>
+<footer>
+  <div id="summary" class="grow">
+    <b id="status" role="status">正在连接本机…</b>
+    <small id="detail">每次创建独立目录，原文件保持不变</small>
+  </div>
+  <button id="folder" hidden>打开目录</button><button id="review" hidden>打开审片</button>
+  <button id="save" disabled>仅保存任务</button>
+  <button id="run" class="primary" disabled><svg viewBox="0 0 20 20"><path d="M6 4v12l10-6z"/></svg>创建并运行</button>
+</footer>
+<script>@@JS@@</script>
+</body>
+</html>

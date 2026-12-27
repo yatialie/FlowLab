@@ -3,6 +3,7 @@ import csv
 import hashlib
 import io
 import json
+import math
 import os
 import re
 import stat
@@ -198,8 +199,9 @@ class _Evidence:
     def add(self, kind, title, name, *, compare=False, required=False, **attrs):
         if not required and not self.fs.exists(name):
             return
-        key = hashlib.sha256((self.group + "/" + name).encode()).hexdigest()[:20]
-        item = dict(id="e-" + key, title=title, group=self.group, kind=kind, path=name, **attrs)
+        group = attrs.pop("group", self.group)
+        key = hashlib.sha256((group + "/" + name).encode()).hexdigest()[:20]
+        item = dict(id="e-" + key, title=title, group=group, kind=kind, path=name, **attrs)
         if _number(self.fps, 1000) and self.fps:
             item["fps"] = self.fps
         if name.endswith(".ahp"):
@@ -950,13 +952,278 @@ def _game(fs):
         yield _job(e, "Game01", title.strip(), mode, status, clip, "参考基准")
 
 
+# Interaction01 is an opt-in release area. The directory index never visits
+# working material. The Desk publisher shares this contract and these checks.
+INTERACTION_HOME = "Results/Interaction01/Published"
+INTERACTION_ID = r"[0-9a-f]{32}"
+INTERACTION_SCHEMA = "Interaction01.1"
+INTERACTION_FILES = {
+    "input.mp4": ("source", "原片"),
+    "input2.mp4": ("source", "副机原片"),
+    "Performance.ahp": ("skeleton", "手部骨骼"),
+    "UE.mp4": ("ue", "独立 UE 实机"),
+    "compare.mp4": ("report", "同步对照"),
+    "review.json": ("report", "复核数据"),
+    "review.md": ("report", "复核说明"),
+    "reference.mp4": ("report", "独立参考片"),
+}
+INTERACTION_STATUS = {
+    "running": "进行中", "failed": "失败", "partial": "局部结果",
+    "review": "待核", "reference": "只读参考",
+}
+
+
+def _require(ok, reason):
+    if not ok:
+        raise ValueError(reason)
+
+
+def interaction_json(data):
+    """Reject ambiguous duplicate JSON fields, including repeated file slots."""
+    def unique(pairs):
+        result = dict(pairs)
+        _require(len(result) == len(pairs), "清单包含重复键")
+        return result
+
+    def reject(_):
+        raise ValueError("无效的数值")
+
+    obj = json.loads(data.decode("utf-8-sig"), object_pairs_hook=unique, parse_constant=reject)
+    _require(isinstance(obj, dict), "需要 JSON 对象")
+    return obj
+
+
+def _public_text(value, limit):
+    _require(isinstance(value, str) and 0 < len(value) <= limit and value.strip()
+             and not re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\\]|(?:[a-z]{1,16}:|\.{1,2})/"
+                               r"|(?:^|\s)/[^\s/]+/|\b(?:private|blind|source|intake)/"
+                               r"|(?:javascript|data|file):|<\s*(?:script|iframe)|\]\s*\(", value, re.I),
+             "公开说明为空、过长或包含路径或链接")
+    return value.strip()
+
+
+def _review_text(data, name):
+    if name == "review.md":
+        _public_text(data.decode("utf-8-sig"), 262144)
+        return
+
+    def check(value):
+        if isinstance(value, dict):
+            for key, item in value.items():
+                _public_text(key, 96)
+                _require(not re.search(r"path|filename|directory|url|token|password|command|secret", key, re.I),
+                         "请移除复核数据中的内部字段")
+                check(item)
+        elif isinstance(value, list):
+            for item in value:
+                check(item)
+        elif isinstance(value, str) and value:
+            _public_text(value, 8192)
+        elif isinstance(value, float):
+            _require(math.isfinite(value), "复核数据含无效数值")
+
+    check(interaction_json(data))
+
+
+def _subboxes(data, name):
+    pos = 0
+    while pos < len(data):
+        size, tag = struct.unpack_from(">I4s", data, pos)
+        _require(8 <= size <= len(data) - pos, "视频索引已截断")
+        if tag == name:
+            yield data[pos + 8:pos + size]
+        pos += size
+
+
+def _video_clock(stream, length):
+    """Inspect a self-contained constant-rate MP4 without decoding or running a worker."""
+    movie, payload, pos = None, 0, 0
+    while pos < length:
+        stream.seek(pos)
+        size, tag = struct.unpack(">I4s", stream.read(8))
+        header = 8
+        if size == 1:
+            size, = struct.unpack(">Q", stream.read(8))
+            header = 16
+        _require(header <= size <= length - pos and (pos or tag == b"ftyp"), "视频封装不完整")
+        if tag == b"moov":
+            _require(movie is None and size <= 16 * 1024**2, "无效的视频索引")
+            movie = memoryview(stream.read(size - header))
+        elif tag == b"mdat":
+            payload += size - header
+        pos += size
+    _require(movie is not None and payload, "视频缺少索引或数据")
+    tracks = list(_subboxes(movie, b"trak"))
+    _require(len(tracks) == 1, "请使用单视频轨、无音频的公开审片副本")
+    track = tracks[0]
+    media = _mp4_box(track, b"mdia")
+    _require(_mp4_box(media, b"hdlr")[8:12] == b"vide", "缺少主视频轨道")
+    header = _mp4_box(media, b"mdhd")
+    _require(header[0] in (0, 1), "无效的视频时钟")
+    clock, duration = (struct.unpack_from(">IQ", header, 20) if header[0] else
+                       struct.unpack_from(">II", header, 12))
+    info = _mp4_box(media, b"minf")
+    refs = _mp4_box(_mp4_box(info, b"dinf"), b"dref")
+    _require(struct.unpack_from(">I", refs, 4)[0] == 1 and refs[12:16] == b"url "
+             and struct.unpack_from(">I", refs, 16)[0] == 1, "禁止引用外部媒体文件")
+    table = _mp4_box(info, b"stbl")
+    # A B-frame composition offset is allowed only when the container edits
+    # it back to zero. Empty edits would silently offset the shared timeline.
+    edit = next(_subboxes(track, b"edts"), None)
+    start = 0
+    if edit is not None:
+        elst = _mp4_box(edit, b"elst")
+        _require(struct.unpack_from(">I", elst, 4)[0] == 1, "视频含多段时移")
+        start, speed = (struct.unpack_from(">qI", elst, 16) if elst[0] else
+                        struct.unpack_from(">iI", elst, 12))
+        _require(start >= 0 and speed == 65536, "不支持延时或变速轨道")
+    offsets = next(_subboxes(table, b"ctts"), None)
+    first = struct.unpack_from(">I", offsets, 12)[0] if offsets is not None else 0
+    _require(first == start, "视频起始时钟不为零")
+    timing = _mp4_box(table, b"stts")
+    entries, frames, delta = struct.unpack_from(">III", timing, 4)
+    _require(entries == 1 and frames > 0 and clock > 0 and delta > 0 and duration == frames * delta,
+             "请提供完整的恒定帧率视频")
+    sizes = _mp4_box(table, b"stsz")
+    fixed, count = struct.unpack_from(">II", sizes, 4)
+    _require(count == frames and (fixed or len(sizes) == 12 + count * 4), "视频帧数不符")
+    total = fixed * count if fixed else sum(n for n, in struct.iter_unpack(">I", sizes[12:]))
+    _require(0 < total == payload, "视频载荷不完整")
+    desc = _mp4_box(table, b"stsd")
+    _require(desc[12:16] in (b"avc1", b"avc3", b"hvc1", b"hev1", b"vp09", b"av01"),
+             "不支持的视频编码")
+    width, height = struct.unpack_from(">HH", desc, 40)
+    _require(width and height and clock <= delta * 480, "画幅或帧率无效")
+    return dict(frames=frames, fps=clock / delta)
+
+
+def _hand_clock(stream, length):
+    magic, version, frames, bones, fps = struct.unpack("<4sIIIf", stream.read(20))
+    _require(magic == b"AHP1" and version == 1 and bones == 66 and frames > 0 and 0 < fps <= 480
+             and length == (bones + 1) * 32 + frames * (bones * 7 + 1) * 4, "AHP1 头或长度不符")
+    stream.seek(32)
+    names = [stream.read(32).rstrip(b"\0").decode("ascii") for _ in range(bones)]
+    shown = ["wrist", "forearm"] + [f"{finger}0{i}" for finger in ("Index", "Middle", "Ring", "Little", "Thumb")
+                                    for i in (1, 2, 3)]
+    for start, side in ((0, "_R"), (33, "_L")):
+        _require(names[start:start + len(shown)] == [part + side for part in shown], "骨骼顺序与审片器不符")
+    return dict(frames=frames, fps=fps)
+
+
+def interaction_asset(fs, path, name, expected, output=None):
+    """Read exactly the approved file. An optional writer is used offline only."""
+    _require(name in INTERACTION_FILES and isinstance(expected, str) and
+             re.fullmatch("[0-9a-f]{64}", expected), "文件名或签名无效")
+    _require(fs.exists(path), "文件缺失或不允许读取")
+    before = fs.info(path)
+    limit = 1024**3 if name.endswith(".mp4") else 120 * 1024**2 if name.endswith(".ahp") else 262144
+    _require(before.st_size <= limit, "文件超出审片限制")
+    digest = hashlib.sha256()
+    with (fs.root / path).open("rb") as src:
+        current = os.fstat(src.fileno())
+        _require(os.path.samestat(current, before) and current.st_nlink == 1, "文件已替换")
+        while chunk := src.read(1024**2):
+            _require(src.tell() <= before.st_size, "文件长度已变化")
+            digest.update(chunk)
+            if output is not None:
+                output.write(chunk)
+        _require(digest.hexdigest() == expected and src.tell() == before.st_size, "文件签名不符")
+        src.seek(0)
+        meta = dict(sha256=expected, bytes=before.st_size)
+        if name.endswith(".mp4"):
+            meta.update(_video_clock(src, before.st_size))
+        elif name.endswith(".ahp"):
+            meta.update(_hand_clock(src, before.st_size))
+        else:
+            _review_text(src.read(limit + 1), name)
+        final = os.fstat(src.fileno())
+        _require(final.st_mtime_ns == before.st_mtime_ns and final.st_size == before.st_size
+                 and final.st_nlink == 1, "文件正在变化")
+    return meta
+
+
+def interaction_job(fs, folder, key, manifest):
+    """One opaque publication = one reference-only job, never a requirement."""
+    _require(re.fullmatch(INTERACTION_ID, key) and manifest.get("id") == key and
+             manifest.get("schema") == INTERACTION_SCHEMA and
+             not manifest.keys() - {"schema", "id", "status", "mode", "files", "issues", "progress", "note", "label"},
+             "作业编号、版本或字段无效")
+    status, mode = manifest.get("status"), manifest.get("mode", "hands")
+    _require(status in tuple(INTERACTION_STATUS) and mode in ("body", "hands", "lidar"), "任务类型或状态无效")
+    files = manifest.get("files")
+    _require(isinstance(files, dict) and files and files.keys() <= INTERACTION_FILES.keys(), "资料列表无效")
+    _require("input2.mp4" not in files or "input.mp4" in files, "副机缺少配对原片")
+    _require("Performance.ahp" not in files or mode != "body", "全身任务不能使用手部骨骼预览")
+    job_id = "interaction01-" + key
+    e = _Evidence(fs, job_id)
+    clocks, movies = {}, set()
+    for name, (kind, title) in INTERACTION_FILES.items():
+        if name not in files:
+            continue
+        path = folder + "/" + name
+        record = files[name]
+        _require(isinstance(record, dict), "文件记录无效")
+        actual = interaction_asset(fs, path, name, record.get("sha256"))
+        _require(actual == record, "文件头与清单不一致")
+        group = "reference" if name == "reference.mp4" else "main"
+        attrs = dict(reference=True)
+        if "fps" in actual:
+            frames, fps = actual["frames"], actual["fps"]
+            count, rate = clocks.setdefault(group, (frames, fps))
+            _require(count == frames and math.isclose(rate, fps, rel_tol=1e-6), "同组媒体时钟不一致")
+            attrs.update(frames=frames, fps=fps, duration=frames / fps, startFrame=0)
+        if name.endswith(".mp4"):
+            _require(actual["sha256"] not in movies, "同一段视频重复占用轨道")
+            movies.add(actual["sha256"])
+        if group == "reference":
+            attrs.update(group=job_id + "-ref", groupTitle=key[:12] + " · 独立参考")
+        e.add(kind, title, path, compare=name == "compare.mp4", **attrs)
+    issues = manifest.get("issues", [])
+    _require(isinstance(issues, list) and len(issues) <= 200, "问题列表无效")
+    for i, row in enumerate(issues):
+        _require(isinstance(row, dict) and not row.keys() - {"group", "frame", "title", "note"}, "问题字段无效")
+        group, frame = row.get("group", "main"), row.get("frame")
+        _require(group in ("main", "reference") and group in clocks and type(frame) is int
+                 and 0 <= frame < clocks[group][0], "问题帧超出指定时钟")
+        e.issues.append(dict(id=f"{job_id}-{i}", group=job_id + ("-ref" if group == "reference" else ""),
+                             frame=frame, seconds=frame / clocks[group][1], title=_public_text(row.get("title"), 72),
+                             note=_public_text(row["note"], 400) if row.get("note") else ""))
+    view = "双机" if "input2.mp4" in files else "单机" if "input.mp4" in files else "资料"
+    label = INTERACTION_STATUS[status]
+    category = "参考基准" if status == "reference" else "交互动画"
+    caption = _public_text(manifest["label"], 48) if "label" in manifest else view
+    job = _job(e, "Interaction01", f"交互动画 · {caption} · {key[:12]}", mode, status,
+               folder + "/manifest.json", category)
+    job["statusLabel"] = label
+    if "note" in manifest:
+        job["note"] = _public_text(manifest["note"], 400)
+        job["evidence"][0]["note"] = job["note"]
+    if "progress" in manifest:
+        _require(_number(manifest["progress"], 100), "进度必须为 0 到 100 的数值")
+        job["progress"] = manifest["progress"]
+    return job
+
+
+def _interaction_jobs(fs, warnings):
+    rejected = 0
+    for key in fs.folders(INTERACTION_HOME, INTERACTION_ID):
+        folder = INTERACTION_HOME + "/" + key
+        try:
+            manifest = interaction_json(fs.read(folder + "/manifest.json"))
+            yield interaction_job(fs, folder, key, manifest)
+        except (OSError, ValueError, IndexError, struct.error, RecursionError):
+            rejected += 1
+    if rejected:
+        warnings.append(f"{rejected} 条交互动画资料未通过清单、签名或时钟检查，已跳过。")
+
+
 def collect(root):
     """Return a fresh snapshot. Backend owns revisions, user edits and URLs."""
     fs = _Files(root)
-    jobs = [*_desktop(fs), *_other_jobs(fs), *_reviews(fs)]
+    warnings = []
+    jobs = [*_desktop(fs), *_other_jobs(fs), *_reviews(fs), *_interaction_jobs(fs, warnings)]
     jobs.sort(key=lambda job: job["updatedAt"], reverse=True)
     jobs.extend(_game(fs))
-    warnings = []
     result = {"requirements": _requirements(fs, warnings), "jobs": jobs}
     if warnings:
         result["warnings"] = warnings

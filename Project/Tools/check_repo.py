@@ -16,7 +16,8 @@ SOURCE = {".py", ".pyw", ".cs", ".h", ".cpp", ".cjs", ".cmd", ".ps1",
           ".html", ".js", ".css", ".uproject"}
 TEXT = SOURCE | {".md", ".txt", ".csv", ".json", ".ini", ".example", ".patch"}
 SPECIAL = {".gitignore", ".gitattributes", ".ignore", "FlowHMR/LICENSE", "LICENSE",
-           "Project/Next/Object01/UE/.gitignore"}
+           "Project/Next/Object01/UE/.gitignore",
+           "Project/Next/Interaction01/Runtime/.gitignore"}
 EXCLUDED = re.compile(
     r"(?i)(?:^|/)(?:models?|weights?|mano|runtime|deps|FAH-main|assets|content|"
     r"binaries|intermediate|saved|blenderuser|archive|logs?|results|runs?|userruns|"
@@ -33,6 +34,14 @@ SECRET = re.compile(
 # Object01/Capture is a source module. Never admit recordings or run folders.
 OBJECT_CAPTURE_SOURCE = re.compile(
     r"Project/Next/Object01/Capture/(?:(?:README|S3|Boundary)\.md|Code/[A-Za-z0-9_]+\.py)"
+)
+
+
+# Runtime is a narrow source-module exception, never generated content.
+INTERACTION_RUNTIME_SOURCE = re.compile(
+    r"Project/Next/Interaction01/Runtime/(?:(?:README\.md|\.gitignore|InteractionLab\.uproject|Play\.cmd|Replay\.cmd)|"
+    r"Code/[A-Za-z0-9_]+\.(?:py|ps1)|Config/Default(?:Engine|Input)\.ini|"
+    r"Source/(?:InteractionLab(?:Editor)?\.Target\.cs|InteractionLab/[A-Za-z0-9_.]+\.(?:cs|cpp|h)))"
 )
 
 
@@ -55,7 +64,9 @@ def read_index():
         mode, oid, stage = head.split()
         path = name.decode("utf-8")
         require(stage == b"0" and mode in (b"100644", b"100755"), f"Review mode: {path}")
-        require(not EXCLUDED.search(path) or OBJECT_CAPTURE_SOURCE.fullmatch(path),
+        require(not path.startswith(("Project/Next/Interaction01/Blind/", "Project/Next/Interaction01/Source/")),
+                f"Private evaluation or game harness: {path}")
+        require(not EXCLUDED.search(path) or OBJECT_CAPTURE_SOURCE.fullmatch(path) or INTERACTION_RUNTIME_SOURCE.fullmatch(path),
                 f"Local path: {path}")
         require(path in SPECIAL or Path(path).suffix.lower() in TEXT, f"Review type: {path}")
         entries.append((path, oid))
